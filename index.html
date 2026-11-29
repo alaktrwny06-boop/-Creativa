@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#BFE3F5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="دَرْب ١٤٤٨">
-<meta name="description" content="دَرْب ١٤٤٨ — ثلاث مهام كل يوم، والباص يمشي حتى نهاية ١٤٤٨.">
+<meta name="description" content="دَرْب ١٤٤٨ — رحلتي نحو نسخة أفضل. كل إنجاز يقربني من النسخة اللي أحلم فيها.">
 <title>دَرْب ١٤٤٨</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚌%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -15,74 +15,226 @@
 </head>
 <body>
 
+<!-- ============ Top bar ============ -->
 <header class="topbar">
   <div class="brand">
     <span class="brand-bus" aria-hidden="true">🚌</span>
     <div>
       <h1>دَرْب ١٤٤٨</h1>
-      <p class="tagline" id="hijriToday">—</p>
+      <p class="tagline">كل إنجاز يقربني من النسخة اللي أحلم فيها</p>
     </div>
   </div>
-  <button class="icon-btn" id="settingsBtn" aria-label="الإعدادات">⚙️</button>
+  <div class="top-meta">
+    <div class="points-pill" title="رصيد الإنجاز"><span>⭐</span><b id="pointsVal">0</b></div>
+    <button class="icon-btn" id="settingsBtn" aria-label="الإعدادات">⚙️</button>
+  </div>
 </header>
 
-<main>
-  <p class="greeting" id="greeting">أهلًا 🌤️</p>
-  <div id="installSlot"></div>
+<nav class="tabs" id="tabs" aria-label="أقسام الرحلة">
+  <button data-target="sec-journey" class="active"><span>🗺️</span>الرحلة</button>
+  <button data-target="sec-today"><span>☀️</span>اليوم</button>
+  <button data-target="sec-stats"><span>📊</span>الإنجازات</button>
+  <button data-target="sec-calendar"><span>🌙</span>التقويم</button>
+  <button data-target="sec-rewards"><span>🎁</span>الكنوز</button>
+  <button data-target="sec-memories"><span>📔</span>الذكريات</button>
+</nav>
 
-  <!-- the road -->
-  <section class="map-card" aria-label="الطريق">
-    <div class="map-scroller" id="mapScroller"><div class="map-inner" id="mapInner"></div></div>
-  </section>
+<main id="app">
 
-  <!-- distance -->
-  <section class="km-card" aria-label="المسافة">
-    <div class="km-main">
-      <p class="km-label">مشى الباص</p>
-      <p class="km-big"><b id="kmNow">٠</b> <span>كم</span></p>
-      <p class="km-of">من <span id="kmGoal">١٤٤٨</span> كم</p>
+  <!-- ============ JOURNEY / MAP ============ -->
+  <section id="sec-journey" class="section">
+    <div class="hero">
+      <div class="hero-text">
+        <p class="hijri-today" id="hijriToday">—</p>
+        <h2 id="heroGreeting">صباح الخير يا رحّالة 🌤️</h2>
+        <p class="hero-sub" id="heroSub">الباص جاهز، والطريق بانتظارك.</p>
+      </div>
+      <div class="countdown" aria-label="العد التنازلي لنهاية ١٤٤٨">
+        <p class="cd-label">على محطة الوصول — نهاية ١٤٤٨</p>
+        <div class="cd-boxes">
+          <div><b id="cdDays">0</b><span>يوم</span></div>
+          <div><b id="cdHours">0</b><span>ساعة</span></div>
+          <div><b id="cdMins">0</b><span>دقيقة</span></div>
+          <div><b id="cdSecs">0</b><span>ثانية</span></div>
+        </div>
+        <p class="cd-end" id="cdEnd">—</p>
+      </div>
     </div>
-    <div class="km-bar"><i id="kmFill"></i><span id="kmBus">🚌</span></div>
-    <div class="km-facts">
-      <div><b id="factPct">٠٪</b><span>من الهدف</span></div>
-      <div><b id="factToday">٠</b><span>كم اليوم</span></div>
-      <div><b id="factLeft">٠</b><span>يوم متبقٍ</span></div>
+
+    <div class="map-card">
+      <div class="map-head">
+        <div>
+          <h3>خريطة الرحلة</h3>
+          <p class="muted" id="mapCaption">—</p>
+        </div>
+        <div class="map-actions">
+          <button class="chip-btn" id="followBusBtn">📍 إلى الباص</button>
+        </div>
+      </div>
+      <div class="map-scroller" id="mapScroller">
+        <div class="map-inner" id="mapInner"><!-- SVG injected --></div>
+      </div>
+      <div class="road-progress">
+        <div class="rp-track"><div class="rp-fill" id="rpFill"></div><div class="rp-bus" id="rpBus">🚌</div></div>
+        <div class="rp-labels"><span>الانطلاق</span><span id="rpKm">0 كم</span><span>الوصول ١٤٤٨</span></div>
+      </div>
+    </div>
+
+    <div class="stations-strip" id="stationsStrip"></div>
+
+    <div class="companion" id="companion">
+      <div class="companion-avatar" aria-hidden="true">
+        <svg viewBox="0 0 80 80" width="64" height="64"><defs><radialGradient id="cbody" cx="40%" cy="35%"><stop offset="0" stop-color="#FFE29A"/><stop offset="1" stop-color="#F5B83D"/></radialGradient></defs><ellipse cx="40" cy="72" rx="20" ry="4" fill="#0002"/><path d="M14 44c0-16 12-28 26-28s26 12 26 28-12 24-26 24S14 60 14 44z" fill="url(#cbody)"/><path d="M58 40c8-6 14-4 16 0-6 0-10 4-14 8z" fill="#E9A22C"/><circle cx="32" cy="38" r="4.5" fill="#3A2E39"/><circle cx="48" cy="38" r="4.5" fill="#3A2E39"/><circle cx="33.5" cy="36.5" r="1.5" fill="#fff"/><circle cx="49.5" cy="36.5" r="1.5" fill="#fff"/><path d="M37 46l3 4 3-4z" fill="#E0703F"/><circle cx="26" cy="47" r="4" fill="#F7A99A" opacity=".7"/><circle cx="54" cy="47" r="4" fill="#F7A99A" opacity=".7"/><path d="M30 18c2-8 10-10 12-4" stroke="#E9A22C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <div class="companion-bubble">
+        <b>زاد — رفيق الرحلة</b>
+        <p id="companionMsg">أهلًا! أنا زاد، سأرافقك طوال الطريق 💛</p>
+      </div>
+    </div>
+
+    <div class="quick-today">
+      <button class="big-cta" data-goto="sec-today">☀️ سجّلي إنجاز اليوم</button>
     </div>
   </section>
 
-  <!-- today -->
-  <section class="today-card" id="todayCard" aria-label="مهام اليوم">
-    <div class="today-head">
-      <h2>مهام اليوم</h2>
-      <p id="todayHint">كل مهمة تحرّك الباص</p>
+  <!-- ============ TODAY ============ -->
+  <section id="sec-today" class="section">
+    <div class="section-title">
+      <h2>بطاقة اليوم</h2>
+      <p class="muted" id="todayDateLabel">—</p>
     </div>
-    <div class="tasks" id="tasks"></div>
-    <p class="today-msg" id="todayMsg"></p>
+
+    <div class="gentle-note" id="gentleNote" hidden></div>
+
+    <div class="ticket">
+      <div class="ticket-head">
+        <div>
+          <p class="ticket-kicker">تذكرة اليوم رقم <b id="dayNumber">1</b></p>
+          <p class="ticket-title" id="ticketTitle">محطة اليوم</p>
+        </div>
+        <div class="ticket-ring" id="todayRing"></div>
+      </div>
+
+      <div class="habits" id="habitsToday"><!-- habit cards injected --></div>
+    </div>
+
+    <div class="istighfar" id="istighfarCard">
+      <div class="ist-text">
+        <p class="ist-kicker">🤍 رفيق الرحلة اليومي</p>
+        <h3>الاستغفار</h3>
+        <p class="muted" id="istMsg">«أستغفر الله وأتوب إليه» — زادٌ للطريق.</p>
+        <div class="ist-btns">
+          <button class="ist-btn" data-add="1">+١</button>
+          <button class="ist-btn" data-add="10">+١٠</button>
+          <button class="ist-btn" data-add="33">+٣٣</button>
+          <button class="ist-btn" data-add="100">+١٠٠</button>
+          <button class="ist-btn ghost" data-add="-1" aria-label="إنقاص واحد">−١</button>
+        </div>
+      </div>
+      <button class="ist-orb" id="istOrb" aria-label="اضغطي للاستغفار">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="orb-track"/><circle cx="60" cy="60" r="52" class="orb-fill" id="istArc"/></svg>
+        <span class="orb-num" id="istCount">0</span>
+        <span class="orb-goal" id="istGoal">من ١٠٠</span>
+      </button>
+    </div>
+
+    <div class="weekly-challenge" id="weeklyChallenge"></div>
+
+    <div class="note-card">
+      <label for="dayNote">✍️ سطر من يوميات الرحلة (اختياري)</label>
+      <textarea id="dayNote" rows="2" placeholder="شعور، فكرة، أو لحظة حلوة من اليوم…"></textarea>
+    </div>
   </section>
 
-  <!-- istighfar: small daily companion -->
-  <section class="ist" aria-label="الاستغفار">
-    <div class="ist-text"><b>🤍 الاستغفار اليوم</b><span id="istSub">من ١٠٠</span></div>
-    <button class="ist-num" id="istBtn" aria-label="اضغطي للاستغفار"><span id="istCount">٠</span></button>
-    <button class="ist-add" data-add="10">+١٠</button>
-    <button class="ist-add" data-add="100">+١٠٠</button>
+  <!-- ============ STATS ============ -->
+  <section id="sec-stats" class="section">
+    <div class="section-title">
+      <h2>لوحة الإنجازات</h2>
+      <p class="muted">أرقام رحلتك الحقيقية، تتحدث مباشرة.</p>
+    </div>
+
+    <div class="stat-grid" id="statGrid"></div>
+
+    <div class="habit-progress" id="habitProgress"></div>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <h3>تطوّري أسبوعيًا</h3>
+        <p class="muted">نسبة تحقيق الهدف الأسبوعي لكل عادة — آخر ٨ أسابيع</p>
+      </div>
+      <div class="legend" id="weeklyLegend"></div>
+      <div class="chart-wrap" id="weeklyChart"></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <h3>ساعات الدراسة شهريًا</h3>
+        <p class="muted">حسب الأشهر الهجرية</p>
+      </div>
+      <div class="chart-wrap" id="monthlyChart"></div>
+    </div>
+
+    <div class="me-card" id="meCard"></div>
   </section>
 
-  <!-- history -->
-  <section class="history-card" aria-label="رحلتي">
-    <h2>رحلتي</h2>
-    <div class="hist-stats" id="histStats"></div>
-    <div class="hist-list" id="histList"></div>
+  <!-- ============ CALENDAR ============ -->
+  <section id="sec-calendar" class="section">
+    <div class="section-title">
+      <h2>التقويم الهجري</h2>
+      <p class="muted">اضغطي على أي يوم سابق لعرضه أو تعديله.</p>
+    </div>
+    <div class="cal-card">
+      <div class="cal-nav">
+        <button class="icon-btn" id="calPrev" aria-label="الشهر السابق">→</button>
+        <h3 id="calTitle">—</h3>
+        <button class="icon-btn" id="calNext" aria-label="الشهر التالي">←</button>
+      </div>
+      <div class="cal-week" id="calWeek"></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <span><i class="dot body"></i>تمرين</span>
+        <span><i class="dot food"></i>أكل صحي</span>
+        <span><i class="dot study"></i>دراسة</span>
+        <span><i class="sq empty"></i>بلا تسجيل</span>
+        <span><i class="sq full"></i>يوم كامل</span>
+      </div>
+    </div>
+    <div class="history" id="historyList"></div>
   </section>
+
+  <!-- ============ REWARDS ============ -->
+  <section id="sec-rewards" class="section">
+    <div class="section-title">
+      <h2>صندوق الكنوز</h2>
+      <p class="muted">المفاجآت مخفية… تنكشف فقط حين تصلين إليها 🤫</p>
+    </div>
+    <div class="reward-summary" id="rewardSummary"></div>
+    <div class="rewards-grid" id="rewardsGrid"></div>
+    <div class="secret-zone" id="secretZone"></div>
+  </section>
+
+  <!-- ============ MEMORIES ============ -->
+  <section id="sec-memories" class="section">
+    <div class="section-title">
+      <h2>دفتر ذكريات الرحلة</h2>
+      <p class="muted">كل محطة، كل كنز، وكل سطر كتبتِه.</p>
+    </div>
+    <div class="letter-card" id="letterCard"></div>
+    <div class="scrapbook" id="scrapbook"></div>
+  </section>
+
 </main>
 
 <footer class="foot">
+  <p>دَرْب ١٤٤٨ · رحلتي نحو نسخة أفضل</p>
   <p id="syncStatus">بياناتك محفوظة على هذا الجهاز 🔒</p>
 </footer>
 
+<!-- Celebrations -->
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="toast-stack" id="toasts" aria-live="polite"></div>
 
+<!-- Generic modal -->
 <div class="modal" id="modal" hidden>
   <div class="modal-backdrop" data-close></div>
   <div class="modal-card" role="dialog" aria-modal="true">

@@ -48,7 +48,7 @@
     var box = document.createElement('div');
     box.className = 'install-cta';
     box.innerHTML = '<div><b>💻 ثبّتي دَرْب كتطبيق على جهازك</b><span>نافذة وأيقونة خاصة به، وتذكير مسائي لطيف</span></div><button type="button" class="btn primary" id="installBtn">تثبيت التطبيق</button>';
-    var where = document.getElementById('installSlot');
+    var where = document.querySelector('#sec-journey .hero-text');
     if (!where) return;
     where.appendChild(box);
     box.querySelector('button').addEventListener('click', function () {
