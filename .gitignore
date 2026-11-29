@@ -24,3 +24,4 @@ TestResults.xml
 # Desktop build
 node_modules/
 dist/
+dist-send/
