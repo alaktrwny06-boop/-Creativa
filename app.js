@@ -13,6 +13,7 @@ const COLORS = { body: '#E0703F', food: '#1FA08A', study: '#8063D8', bus: '#F5B8
 const WEEKDAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 const WD_SHORT = ['أحد', 'إثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'];
 
+const DESK = window.darbDesktop || null; // present only inside the desktop app
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -76,7 +77,7 @@ const END = computeEnd();
 /* ---------------- state ---------------- */
 const defaultState = () => ({
   v: 1, start: null, name: '', workoutDays: [0, 2, 4], weeklyStudy: 7, diplomaHours: 300, istGoal: 100, sessionLen: 1,
-  letter: '', sound: true, days: {}, unlocked: {}, opened: {}, celebrated: {}, journal: [], challengeDone: {}
+  letter: '', sound: true, reminder: true, reminderHour: 20, lastReminder: null, days: {}, unlocked: {}, opened: {}, celebrated: {}, journal: [], challengeDone: {}
 });
 let S = load();
 let storageOK = true;
@@ -85,9 +86,16 @@ function load() {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) return Object.assign(defaultState(), JSON.parse(raw));
   } catch (e) { storageOK = false; }
+  // desktop: recover from the backup file if browser storage was wiped
+  try {
+    const b = DESK && DESK.readBackup();
+    if (b) { const d = JSON.parse(b); if (d && d.start) return Object.assign(defaultState(), d); }
+  } catch (e) { /* ignore broken backup */ }
   return defaultState();
 }
+let backupTimer;
 function save() {
+  if (DESK && S.start) { clearTimeout(backupTimer); backupTimer = setTimeout(() => DESK.writeBackup(JSON.stringify(S)).catch(() => {}), 800); }
   try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); }
   catch (e) { if (storageOK) toast('⚠️ تعذّر الحفظ على هذا المتصفح — جرّبي متصفحًا آخر أو أوقفي التصفح الخاص.'); storageOK = false; }
 }
@@ -364,7 +372,7 @@ function closeModal(force) {
   $('#modal').hidden = true; modalOpen = false;
   setTimeout(nextModal, 250);
 }
-$('#modal').addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
+$('#modal').addEventListener('click', e => { if (e.target.closest('[data-print]')) { window.print(); return; } if (e.target.closest('[data-close]')) closeModal(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) closeModal(); });
 
 /* ---------------- global SVG defs ---------------- */
@@ -705,8 +713,8 @@ function renderJourney(st) {
   renderStationsOnMap(st);
   const next = st.stationsUnlocked < STATIONS.length ? st.stationsUnlocked : -1;
   $('#mapCaption').textContent = next === -1
-    ? `قطعتِ الطريق كاملًا: ${fmt(TOTAL_KM)} كم 🌙`
-    : `قطعتِ ${fmt(st.km)} كم من ${fmt(TOTAL_KM)} · المحطة القادمة: ${STATIONS[next].name} بعد ${fmt(st.stTasks[next] - st.done)} مهمة`;
+    ? `قطعتِ الطريق كاملًا: ${yr(TOTAL_KM)} كم 🌙`
+    : `قطعتِ ${fmt(st.km)} كم من ${yr(TOTAL_KM)} · المحطة القادمة: ${STATIONS[next].name} بعد ${fmt(st.stTasks[next] - st.done)} مهمة`;
   $('#rpFill').style.width = (st.progress * 100) + '%';
   $('#rpBus').style.right = (st.progress * 100) + '%';
   $('#rpKm').textContent = `${fmt(st.km)} كم · ${pct(st.progress)}`;
@@ -828,7 +836,7 @@ function renderStats(st) {
   const stats = [
     ['sky', '🗓️', 'أيام الرحلة', `${fmt(st.elapsed)}`, `من ${fmt(st.totalDays)} يومًا`],
     ['sun', '⏳', 'المتبقي', fmt(st.remaining), `يومًا حتى نهاية ${yr(TARGET_YEAR)}`],
-    ['sun', '🚌', 'المسافة', `${fmt(st.km)} كم`, `من ${fmt(TOTAL_KM)} كم`],
+    ['sun', '🚌', 'المسافة', `${fmt(st.km)} كم`, `من ${yr(TOTAL_KM)} كم`],
     ['leaf', '✅', 'المهام المنجزة', fmt(st.done), `${fmt(st.full)} أيام كاملة`],
     ['leaf', '📈', 'نسبة الالتزام', pct(st.compliance), 'من المهام المتوقعة حتى اليوم'],
     ['sky', '🔥', 'أطول سلسلة', `${fmt(st.longest)} يوم`, `الحالية: ${fmt(st.currentStreak)}`],
@@ -1076,7 +1084,7 @@ function openReward(id, auto) {
   }
   const kind = { message: 'رسالة', badge: 'وسام جديد', region: 'منطقة جديدة', cert: 'شهادة', celebration: 'احتفال', secret: 'منطقة سرية', gift: 'كنز' }[r.type];
   showModal(`<div class="m-hero"><p class="muted">${kind}</p><div class="m-art">${r.art}</div><h2>${r.title}</h2></div><div class="reveal">${r.body(ST)}</div>
-    <div class="m-actions">${r.type === 'cert' ? '<button class="btn" onclick="window.print()">🖨️ طباعة</button>' : ''}<button class="btn primary" data-close>رائع! 🚌</button></div>`,
+    <div class="m-actions">${r.type === 'cert' ? '<button class="btn" data-print>🖨️ طباعة</button>' : ''}<button class="btn primary" data-close>رائع! 🚌</button></div>`,
     { celebrate: auto ? (r.type === 'celebration' || r.type === 'cert' || r.type === 'secret' ? 'big' : true) : false });
 }
 
@@ -1287,6 +1295,9 @@ $('#settingsBtn').addEventListener('click', () => {
     <div class="form-row"><label for="setDip">إجمالي ساعات الدبلوم</label><input type="number" id="setDip" min="10" max="5000" value="${S.diplomaHours}"><small>تُستخدم لحساب نسبة إنجاز الدبلوم.</small></div>
     <div class="form-row"><label for="setIst">ورد الاستغفار اليومي</label><input type="number" id="setIst" min="1" max="10000" value="${S.istGoal}"></div>
     <div class="form-row"><label><input type="checkbox" id="setSound" ${S.sound ? 'checked' : ''}> أصوات الاحتفال</label></div>
+    ${DESK ? `<div class="form-row"><label><input type="checkbox" id="setRem" ${S.reminder ? 'checked' : ''}> تذكير لطيف إذا لم أسجّل شيئًا</label>
+      <small>يظهر إشعار على سطح المكتب بعد الساعة <input type="number" id="setRemH" min="6" max="23" value="${S.reminderHour}" style="width:70px;display:inline-block;margin:0 4px"> إذا كان الباص ما زال ينتظر.</small></div>
+    ${DESK.getAutoStart() !== null ? `<div class="form-row"><label><input type="checkbox" id="setAuto" ${DESK.getAutoStart() ? 'checked' : ''}> تشغيل دَرْب تلقائيًا عند بدء الجهاز</label></div>` : ''}` : ''}
     <div class="m-actions"><button class="btn primary" id="saveSet">حفظ</button></div>
     <div class="form-row"><label>نسخة احتياطية</label><small>بياناتك محفوظة تلقائيًا على هذا الجهاز. لنقلها لجهاز آخر صدّريها ثم استورديها هناك.</small>
       <div class="m-actions" style="justify-content:flex-start"><button class="btn" id="expBtn">⬇️ تصدير</button><label class="btn" style="cursor:pointer">⬆️ استيراد<input type="file" id="impFile" accept="application/json" hidden></label></div></div>
@@ -1303,6 +1314,12 @@ $('#settingsBtn').addEventListener('click', () => {
           S.diplomaHours = clamp(parseFloat(body.querySelector('#setDip').value) || 300, 10, 5000);
           S.istGoal = clamp(parseInt(body.querySelector('#setIst').value, 10) || 100, 1, 10000);
           S.sound = body.querySelector('#setSound').checked;
+          if (DESK) {
+            S.reminder = body.querySelector('#setRem').checked;
+            S.reminderHour = clamp(parseInt(body.querySelector('#setRemH').value, 10) || 20, 6, 23);
+            const au = body.querySelector('#setAuto'); if (au) DESK.setAutoStart(au.checked);
+            if (S.reminder && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+          }
         }, { quiet: true });
         mapBuilt = false; renderJourney(ST); placeBus(busFrac = ST.progress);
         closeModal(); toast('✅ تم حفظ الإعدادات');
@@ -1370,6 +1387,7 @@ function onboarding() {
       addJournal('start', '🚩', 'انطلقت الرحلة!', `من ${hijriStr(todayDate())} نحو نهاية ${yr(TARGET_YEAR)}`);
       if (draft.letter) addJournal('letter', '✉️', 'ختمتُ رسالة لنفسي', 'تُفتح في محطة الوصول');
       save(); closeModal(true); boot(true);
+      if (DESK && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission();
     });
   };
   showModal('', { locked: true, onOpen: paint });
@@ -1388,6 +1406,19 @@ function boot(fresh) {
 }
 
 tickCountdown(); setInterval(tickCountdown, 1000);
+
+/* desktop: gentle evening reminder when nothing is logged yet */
+function checkReminder() {
+  if (!DESK || !S.start || !S.reminder || !('Notification' in window) || !ST || ST.ended) return;
+  const now = new Date(), k = keyOf(todayDate());
+  if (now.getHours() < S.reminderHour || S.lastReminder === k || tasksOf(dayRec(k)) > 0) return;
+  if (Notification.permission !== 'granted') return;
+  S.lastReminder = k; save();
+  const msgs = ['الباص ينتظرك 🚌 إنجاز واحد صغير يكفي لتتحرك العجلات.', 'زاد يسأل عنك 🐤 لا بأس إن كان اليوم متعبًا — خطوة صغيرة تكفي.', 'محطتك القادمة أقرب مما تظنين ✨ سجّلي إنجاز اليوم.'];
+  const n = new Notification('دَرْب ١٤٤٨', { body: msgs[now.getDate() % msgs.length], silent: false });
+  n.onclick = () => { DESK.focus(); document.getElementById('sec-today').scrollIntoView({ behavior: 'smooth' }); };
+}
+setInterval(checkReminder, 5 * 60 * 1000); setTimeout(checkReminder, 15000);
 // roll over at midnight so the "today" card stays honest if the page stays open
 let lastDayKey = keyOf(todayDate());
 setInterval(() => { const k = keyOf(todayDate()); if (k !== lastDayKey && S.start) { lastDayKey = k; mutate(() => {}, { quiet: true }); } }, 60000);
