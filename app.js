@@ -13,7 +13,8 @@ const COLORS = { body: '#E0703F', food: '#1FA08A', study: '#8063D8', bus: '#F5B8
 const WEEKDAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 const WD_SHORT = ['أحد', 'إثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'];
 
-const DESK = window.darbDesktop || null; // present only inside the desktop app
+const DESK = window.darbDesktop || null; // present only inside the Electron desktop app
+const HOST = window.darbHost || null;     // optional adapter when hosted elsewhere (cloud save, notify, export)
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -94,7 +95,9 @@ function load() {
   return defaultState();
 }
 let backupTimer;
+const touch = () => { S.savedAt = Date.now(); }; // marks a real change by the user (used to pick the newest copy across devices)
 function save() {
+  if (HOST && HOST.persist && S.start) HOST.persist(JSON.stringify(S));
   if (DESK && S.start) { clearTimeout(backupTimer); backupTimer = setTimeout(() => DESK.writeBackup(JSON.stringify(S)).catch(() => {}), 800); }
   try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); }
   catch (e) { if (storageOK) toast('⚠️ تعذّر الحفظ على هذا المتصفح — جرّبي متصفحًا آخر أو أوقفي التصفح الخاص.'); storageOK = false; }
@@ -1073,7 +1076,7 @@ function openReward(id, auto) {
             const rr = box.getBoundingClientRect(); burst(rr.left + rr.width / 2, rr.top + rr.height / 2, 100);
             body.querySelector('.m-hero').innerHTML = `<div class="m-art">${r.art}</div><h2>${r.title}</h2>`;
             body.querySelector('#giftReveal').innerHTML = `<div class="reveal">${r.body(ST)}</div><div class="m-actions"><button class="btn primary" data-close>أكملي الرحلة 🚌</button></div>`;
-            S.opened[id] = keyOf(todayDate()); save(); renderRewards(ST);
+            S.opened[id] = keyOf(todayDate()); touch(); save(); renderRewards(ST);
           }, 700);
         };
         box.addEventListener('click', open, { once: true });
@@ -1084,7 +1087,7 @@ function openReward(id, auto) {
   }
   const kind = { message: 'رسالة', badge: 'وسام جديد', region: 'منطقة جديدة', cert: 'شهادة', celebration: 'احتفال', secret: 'منطقة سرية', gift: 'كنز' }[r.type];
   showModal(`<div class="m-hero"><p class="muted">${kind}</p><div class="m-art">${r.art}</div><h2>${r.title}</h2></div><div class="reveal">${r.body(ST)}</div>
-    <div class="m-actions">${r.type === 'cert' ? '<button class="btn" data-print>🖨️ طباعة</button>' : ''}<button class="btn primary" data-close>رائع! 🚌</button></div>`,
+    <div class="m-actions">${r.type === 'cert' && !(HOST && HOST.noPrint) ? '<button class="btn" data-print>🖨️ طباعة</button>' : ''}<button class="btn primary" data-close>رائع! 🚌</button></div>`,
     { celebrate: auto ? (r.type === 'celebration' || r.type === 'cert' || r.type === 'secret' ? 'big' : true) : false });
 }
 
@@ -1192,6 +1195,7 @@ function renderAll(st, { moveBus = true } = {}) {
 function mutate(fn, opts = {}) {
   const before = ST;
   fn();
+  if (!opts.noTouch) touch();
   let st = compute();
   ST = st;
   evaluate(st);
@@ -1243,7 +1247,7 @@ function addIst(n, ev) {
   if (ST.ended) return;
   const k = keyOf(todayDate()), rec = { ...dayRec(k) }, before = rec.i || 0;
   rec.i = Math.max(0, before + n);
-  S.days[k] = rec; save();
+  S.days[k] = rec; touch(); save();
   // light update without full rerender for fast tapping
   const g = S.istGoal || 100;
   $('#istCount').textContent = fmt(rec.i);
@@ -1255,7 +1259,7 @@ function addIst(n, ev) {
   }
   if (before < g && rec.i >= g) { burst(innerWidth / 2, innerHeight / 2, 70, ['#C9BEF0', '#8063D8', '#fff', '#FFE08A']); chime('big'); toast('🤍 أتممتِ ورد الاستغفار اليوم، بارك الله فيكِ'); }
   clearTimeout(istTimer);
-  istTimer = setTimeout(() => mutate(() => {}, { quiet: true, keepCompanion: true }), 700);
+  istTimer = setTimeout(() => mutate(() => {}, { quiet: true, keepCompanion: true, noTouch: true }), 700);
 }
 $('#istOrb').addEventListener('click', e => addIst(1, e));
 $$('.ist-btn').forEach(b => b.addEventListener('click', e => addIst(parseInt(b.dataset.add, 10), e)));
@@ -1263,7 +1267,7 @@ let noteTimer;
 $('#dayNote').addEventListener('input', e => {
   clearTimeout(noteTimer);
   noteTimer = setTimeout(() => {
-    const k = keyOf(todayDate()); S.days[k] = { ...dayRec(k), n: e.target.value.slice(0, 400) }; save(); renderMemories(ST);
+    const k = keyOf(todayDate()); S.days[k] = { ...dayRec(k), n: e.target.value.slice(0, 400) }; touch(); save(); renderMemories(ST);
   }, 600);
 });
 
@@ -1295,9 +1299,9 @@ $('#settingsBtn').addEventListener('click', () => {
     <div class="form-row"><label for="setDip">إجمالي ساعات الدبلوم</label><input type="number" id="setDip" min="10" max="5000" value="${S.diplomaHours}"><small>تُستخدم لحساب نسبة إنجاز الدبلوم.</small></div>
     <div class="form-row"><label for="setIst">ورد الاستغفار اليومي</label><input type="number" id="setIst" min="1" max="10000" value="${S.istGoal}"></div>
     <div class="form-row"><label><input type="checkbox" id="setSound" ${S.sound ? 'checked' : ''}> أصوات الاحتفال</label></div>
-    ${DESK ? `<div class="form-row"><label><input type="checkbox" id="setRem" ${S.reminder ? 'checked' : ''}> تذكير لطيف إذا لم أسجّل شيئًا</label>
+    ${DESK || (HOST && HOST.notify) ? `<div class="form-row"><label><input type="checkbox" id="setRem" ${S.reminder ? 'checked' : ''}> تذكير لطيف إذا لم أسجّل شيئًا</label>
       <small>يظهر إشعار على سطح المكتب بعد الساعة <input type="number" id="setRemH" min="6" max="23" value="${S.reminderHour}" style="width:70px;display:inline-block;margin:0 4px"> إذا كان الباص ما زال ينتظر.</small></div>
-    ${DESK.getAutoStart() !== null ? `<div class="form-row"><label><input type="checkbox" id="setAuto" ${DESK.getAutoStart() ? 'checked' : ''}> تشغيل دَرْب تلقائيًا عند بدء الجهاز</label></div>` : ''}` : ''}
+    ${DESK && DESK.getAutoStart() !== null ? `<div class="form-row"><label><input type="checkbox" id="setAuto" ${DESK.getAutoStart() ? 'checked' : ''}> تشغيل دَرْب تلقائيًا عند بدء الجهاز</label></div>` : ''}` : ''}
     <div class="m-actions"><button class="btn primary" id="saveSet">حفظ</button></div>
     <div class="form-row"><label>نسخة احتياطية</label><small>بياناتك محفوظة تلقائيًا على هذا الجهاز. لنقلها لجهاز آخر صدّريها ثم استورديها هناك.</small>
       <div class="m-actions" style="justify-content:flex-start"><button class="btn" id="expBtn">⬇️ تصدير</button><label class="btn" style="cursor:pointer">⬆️ استيراد<input type="file" id="impFile" accept="application/json" hidden></label></div></div>
@@ -1314,17 +1318,19 @@ $('#settingsBtn').addEventListener('click', () => {
           S.diplomaHours = clamp(parseFloat(body.querySelector('#setDip').value) || 300, 10, 5000);
           S.istGoal = clamp(parseInt(body.querySelector('#setIst').value, 10) || 100, 1, 10000);
           S.sound = body.querySelector('#setSound').checked;
-          if (DESK) {
+          if (body.querySelector('#setRem')) {
             S.reminder = body.querySelector('#setRem').checked;
             S.reminderHour = clamp(parseInt(body.querySelector('#setRemH').value, 10) || 20, 6, 23);
             const au = body.querySelector('#setAuto'); if (au) DESK.setAutoStart(au.checked);
-            if (S.reminder && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+            if (S.reminder && DESK && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+            if (S.reminder && HOST && HOST.askNotify) HOST.askNotify();
           }
         }, { quiet: true });
         mapBuilt = false; renderJourney(ST); placeBus(busFrac = ST.progress);
         closeModal(); toast('✅ تم حفظ الإعدادات');
       });
       body.querySelector('#expBtn').addEventListener('click', () => {
+        if (HOST && HOST.exportFile) { HOST.exportFile(`darb1448-${keyOf(todayDate())}.json`, JSON.stringify(S, null, 2)).then(ok => ok && toast('⬇️ تم حفظ النسخة الاحتياطية')).catch(() => toast('لم يتم الحفظ')); return; }
         const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
         const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `darb1448-${keyOf(todayDate())}.json`; a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -1333,14 +1339,16 @@ $('#settingsBtn').addEventListener('click', () => {
         const f = e.target.files[0]; if (!f) return;
         f.text().then(t => {
           const d = JSON.parse(t); if (!d || typeof d !== 'object' || !d.days || !d.start) throw new Error('bad');
-          S = Object.assign(defaultState(), d); save(); location.reload();
+          S = Object.assign(defaultState(), d); touch(); save();
+          if (HOST && HOST.flush) HOST.flush().finally(() => location.reload()); else location.reload();
         }).catch(() => toast('⚠️ الملف غير صالح'));
       });
       const rc = body.querySelector('#resetConfirm'), rb = body.querySelector('#resetBtn');
       rc.addEventListener('input', () => { rb.disabled = rc.value.trim() !== 'تصفير'; });
-      rb.addEventListener('click', () => {
-        if (!confirm('متأكدة؟ لا يمكن التراجع عن هذه الخطوة.')) return;
+      rb.addEventListener('click', async () => {
         try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
+        if (HOST && HOST.clear) { try { await HOST.clear(); } catch (e) { /* ignore */ } }
+        if (DESK) { try { await DESK.writeBackup(JSON.stringify(defaultState())); } catch (e) { /* ignore */ } }
         location.reload();
       });
     }
@@ -1383,7 +1391,7 @@ function onboarding() {
       if (step < steps.length - 1) { step++; paint(body); return; }
       // start the journey
       S.start = keyOf(todayDate()); S.name = draft.name; S.workoutDays = wd.sort(); S.weeklyStudy = draft.weekly; S.diplomaHours = draft.dip; S.letter = draft.letter;
-      S.celebrated.s0 = S.start;
+      S.celebrated.s0 = S.start; touch();
       addJournal('start', '🚩', 'انطلقت الرحلة!', `من ${hijriStr(todayDate())} نحو نهاية ${yr(TARGET_YEAR)}`);
       if (draft.letter) addJournal('letter', '✉️', 'ختمتُ رسالة لنفسي', 'تُفتح في محطة الوصول');
       save(); closeModal(true); boot(true);
@@ -1407,21 +1415,35 @@ function boot(fresh) {
 
 tickCountdown(); setInterval(tickCountdown, 1000);
 
+/* host hooks: a cloud store can hand back a newer saved journey after load */
+window.darbGetState = () => S;
+window.darbReplaceState = obj => {
+  if (!obj || !obj.start) return;
+  const wasOnboarding = !S.start;
+  S = Object.assign(defaultState(), obj);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { /* ignore */ }
+  if (wasOnboarding) { modalQ.length = 0; closeModal(true); }
+  mapBuilt = false; calAnchor = null;
+  boot(false);
+};
+
 /* desktop: gentle evening reminder when nothing is logged yet */
 function checkReminder() {
-  if (!DESK || !S.start || !S.reminder || !('Notification' in window) || !ST || ST.ended) return;
+  const hostNotify = HOST && HOST.notify;
+  if ((!DESK && !hostNotify) || !S.start || !S.reminder || !ST || ST.ended) return;
   const now = new Date(), k = keyOf(todayDate());
   if (now.getHours() < S.reminderHour || S.lastReminder === k || tasksOf(dayRec(k)) > 0) return;
-  if (Notification.permission !== 'granted') return;
-  S.lastReminder = k; save();
   const msgs = ['الباص ينتظرك 🚌 إنجاز واحد صغير يكفي لتتحرك العجلات.', 'زاد يسأل عنك 🐤 لا بأس إن كان اليوم متعبًا — خطوة صغيرة تكفي.', 'محطتك القادمة أقرب مما تظنين ✨ سجّلي إنجاز اليوم.'];
+  if (!DESK) { HOST.notify('دَرْب ١٤٤٨ — ' + msgs[now.getDate() % msgs.length]).then(ok => { if (ok) { S.lastReminder = k; save(); } }); return; }
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  S.lastReminder = k; save();
   const n = new Notification('دَرْب ١٤٤٨', { body: msgs[now.getDate() % msgs.length], silent: false });
   n.onclick = () => { DESK.focus(); document.getElementById('sec-today').scrollIntoView({ behavior: 'smooth' }); };
 }
 setInterval(checkReminder, 5 * 60 * 1000); setTimeout(checkReminder, 15000);
 // roll over at midnight so the "today" card stays honest if the page stays open
 let lastDayKey = keyOf(todayDate());
-setInterval(() => { const k = keyOf(todayDate()); if (k !== lastDayKey && S.start) { lastDayKey = k; mutate(() => {}, { quiet: true }); } }, 60000);
+setInterval(() => { const k = keyOf(todayDate()); if (k !== lastDayKey && S.start) { lastDayKey = k; mutate(() => {}, { quiet: true, noTouch: true }); } }, 60000);
 
 if (!S.start) {
   ST = compute();

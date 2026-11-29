@@ -1,7 +1,7 @@
 {
   "name": "darb-1448",
   "productName": "Darb 1448",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "دَرْب ١٤٤٨ — رحلتي نحو نسخة أفضل: متتبع عادات على شكل رحلة باص حتى نهاية ١٤٤٨ هـ",
   "main": "electron/main.js",
   "author": {

@@ -362,7 +362,10 @@ textarea:focus,input:focus{outline:none;border-color:var(--bus);box-shadow:0 0 0
 .polaroid .tape{display:block;width:60px;height:16px;margin:-18px auto 6px;background:#F5E6B8b0;transform:rotate(-3deg)}
 .empty-state{grid-column:1/-1;text-align:center;padding:30px;color:var(--muted);background:#fff;border-radius:var(--r-md)}
 
-.foot{text-align:center;color:var(--muted);font-size:.78rem;padding:20px var(--gutter) 10px}
+.foot{text-align:center;color:var(--muted);font-size:.78rem;padding:20px var(--gutter) 10px;display:grid;gap:4px}
+.install-cta{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border-radius:var(--r-md);padding:12px 14px;box-shadow:var(--shadow);border:2px solid var(--bus)}
+.install-cta div{display:grid;gap:2px;min-width:0}
+.install-cta span{font-size:.82rem;color:var(--muted)}
 
 /* ---------- modal ---------- */
 .modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:var(--gutter)}
