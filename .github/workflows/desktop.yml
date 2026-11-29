@@ -1,0 +1,86 @@
+name: Build desktop app
+
+# Builds دَرْب ١٤٤٨ for Windows, macOS and Linux on native machines,
+# then publishes the installers as a GitHub Release (tag v<version>).
+on:
+  push:
+    branches: [main, master, 'claude/darb-1448-habit-tracker-2emqxk']
+    paths-ignore: ['README.md']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            flag: --win
+            files: |
+              dist/*.exe
+          - os: macos-latest
+            flag: --mac
+            files: |
+              dist/*.dmg
+          - os: ubuntu-latest
+            flag: --linux
+            files: |
+              dist/*.AppImage
+              dist/*.deb
+    runs-on: ${{ matrix.os }}
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false' # unsigned build (no paid certificates needed)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx electron-builder ${{ matrix.flag }} --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: darb-1448-${{ runner.os }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          name: دَرْب ١٤٤٨ — v${{ steps.v.outputs.version }}
+          make_latest: true
+          body: |
+            ## 🚌 دَرْب ١٤٤٨ — تطبيق سطح المكتب
+
+            | النظام | الملف |
+            |---|---|
+            | **ويندوز (مثبّت)** | `Darb-1448-Setup-${{ steps.v.outputs.version }}.exe` |
+            | ويندوز (بدون تثبيت) | `Darb-1448-Portable-${{ steps.v.outputs.version }}.exe` |
+            | **ماك** | `Darb-1448-${{ steps.v.outputs.version }}-mac.dmg` |
+            | لينكس | ملف `.AppImage` أو `.deb` |
+
+            **ويندوز:** إذا ظهرت رسالة «Windows protected your PC» اضغطي «More info» ثم «Run anyway». تظهر الرسالة لأن التطبيق غير موقّع بشهادة مدفوعة.
+            **ماك:** اسحبي التطبيق إلى Applications وافتحيه. إذا ظهرت رسالة أنه من مطوّر غير معروف، افتحي «إعدادات النظام ← الخصوصية والأمان» واضغطي «Open Anyway» (مرة واحدة فقط).
+
+            بياناتك تُحفظ على جهازك فقط، مع نسخة احتياطية تلقائية داخل مجلد التطبيق.
+          files: out/*
+          fail_on_unmatched_files: true

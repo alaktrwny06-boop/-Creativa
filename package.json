@@ -1,0 +1,101 @@
+{
+  "name": "darb-1448",
+  "productName": "Darb 1448",
+  "version": "1.0.3",
+  "description": "دَرْب ١٤٤٨ — رحلتي نحو نسخة أفضل: متتبع عادات على شكل رحلة باص حتى نهاية ١٤٤٨ هـ",
+  "main": "electron/main.js",
+  "author": {
+    "name": "Darb 1448",
+    "email": "noreply@darb1448.app"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "com.darb1448.app",
+    "productName": "Darb 1448",
+    "copyright": "Darb 1448",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "fonts/**",
+      "electron/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "artifactName": "Darb-1448-${version}-${os}-${arch}.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "درب 1448",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Darb-1448-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Darb-1448-Portable-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.lifestyle",
+      "icon": "build/icon.png",
+      "identity": "-",
+      "artifactName": "Darb-1448-${version}-mac.${ext}",
+      "hardenedRuntime": false
+    },
+    "dmg": {
+      "title": "Darb 1448"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "synopsis": "رحلة عادات حتى نهاية ١٤٤٨"
+    }
+  }
+}
