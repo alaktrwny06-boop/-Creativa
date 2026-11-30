@@ -1,0 +1,47 @@
+<template>
+  <style>
+@font-face{font-family:'Plex Arabic';font-weight:300;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-300-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:500;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:700;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:300;src:url('assets/fonts/ibm-plex-sans-arabic-latin-300-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Plex Arabic';font-weight:500;src:url('assets/fonts/ibm-plex-sans-arabic-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Plex Arabic';font-weight:700;src:url('assets/fonts/ibm-plex-sans-arabic-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Plex Arabic',sans-serif;}
+.full{position:absolute;inset:0;}
+.t{position:absolute;left:120px;right:120px;text-align:center;direction:rtl;line-height:1.15;}
+.phone{position:absolute;width:540px;height:1110px;left:270px;border-radius:72px;border:16px solid #0d0d0d;background:#fff;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35);}
+.phone .pg{position:absolute;left:0;top:0;width:100%;display:block;}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+
+#en-bg{background:#F5F4F1;}
+#en-mark{position:absolute;left:410px;top:420px;width:260px;height:260px;border-radius:64px;background:#E4572E;display:flex;align-items:center;justify-content:center;}
+#en-mark span{font-size:96px;font-weight:700;color:#fff;letter-spacing:2px;font-family:'Plex Arabic',sans-serif;}
+#en-name{top:730px;font-size:120px;font-weight:700;color:#121212;direction:ltr;}
+#en-ar{top:890px;font-size:56px;font-weight:500;color:#121212;}
+#en-sv{top:980px;font-size:42px;font-weight:300;color:#121212;}
+#en-url{top:1170px;font-size:44px;font-weight:500;color:#121212;direction:ltr;}
+#en-line{position:absolute;left:340px;width:400px;top:1140px;height:3px;background:#121212;transform-origin:50% 50%;}
+</style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920" data-layout-allow-overlap>
+
+    <div id="en-bg" class="full"></div>
+    <div id="en-mark"><span>HLM</span></div>
+    <div id="en-name" class="t">HLM Designer</div>
+    <div id="en-ar" class="t">حليمة الشهري</div>
+    <div id="en-sv" class="t">UI/UX · متاجر سلة وزد · مواقع ووردبريس</div>
+    <div id="en-line"></div>
+    <div id="en-url" class="t">behance.net/hlmdesigner</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#en-mark', {scale: 0.35}, {scale: 1, duration: 0.6, ease: 'back.out(1.3)'}, 0);
+    tl.fromTo('#en-mark span', {opacity: 0}, {opacity: 1, duration: 0.2}, 0.2);
+    tl.fromTo('#en-name', {clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0% 0 0)', duration: 0.6, ease: 'expo.out'}, 0.35);
+    tl.fromTo('#en-ar', {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out'}, 0.65);
+    tl.fromTo('#en-sv', {color: '#d6d4cf'}, {color: '#121212', duration: 0.3, ease: 'none'}, 0.8);
+    tl.fromTo('#en-line', {scaleX: 0}, {scaleX: 1, duration: 0.45, ease: 'power3.inOut'}, 1.0);
+    tl.fromTo('#en-url', {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out'}, 1.2);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

@@ -1,0 +1,60 @@
+<template>
+  <style>
+@font-face{font-family:'Plex Arabic';font-weight:300;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-300-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:500;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:700;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:300;src:url('assets/fonts/ibm-plex-sans-arabic-latin-300-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Plex Arabic';font-weight:500;src:url('assets/fonts/ibm-plex-sans-arabic-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Plex Arabic';font-weight:700;src:url('assets/fonts/ibm-plex-sans-arabic-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Plex Arabic',sans-serif;}
+.full{position:absolute;inset:0;}
+.t{position:absolute;left:120px;right:120px;text-align:center;direction:rtl;line-height:1.15;}
+.phone{position:absolute;width:540px;height:1110px;left:270px;border-radius:72px;border:16px solid #0d0d0d;background:#fff;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35);}
+.phone .pg{position:absolute;left:0;top:0;width:100%;display:block;}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+
+#ch-a{background:#4A0D12;}
+#ch-b{background:#E7DCC8;opacity:0;}
+#ch-c{background:#0A1F9E;clip-path:circle(0% at 50% 50%);}
+#ch-d{background:#0E3F8E;opacity:0;}
+.lbl{top:300px;font-size:120px;font-weight:700;}
+.sub{top:450px;font-size:48px;font-weight:300;}
+#ch-gphone,#ch-sphone{top:620px;}
+</style>
+  <div id="root" data-composition-id="chain" data-width="1080" data-height="1920" data-layout-allow-overlap>
+
+    <div id="ch-a" class="full"><img id="ch-a-img" class="cover" src="assets/work/acacia-laptop.jpg" alt=""/>
+      <div id="ch-a-l" class="t lbl" style="color:#fff">محمصة أكاسيا</div><div id="ch-a-s" class="t sub" style="color:#fff">متجر قهوة · سلة</div></div>
+    <div id="ch-b" class="full"><div id="ch-b-l" class="t lbl" style="color:#3b2b14">ذهب وفضة</div><div id="ch-b-s" class="t sub" style="color:#3b2b14">متجر إكسسوارات · سلة</div>
+      <div id="ch-gphone" class="phone"><img id="ch-gpg" class="pg" src="assets/work/gold-page.jpg" alt=""/></div></div>
+    <div id="ch-c" class="full"><img id="ch-c-img" src="assets/work/somnium.jpg" alt="" style="position:absolute;left:-180px;width:1440px;top:640px;height:810px;object-fit:cover;"/>
+      <div id="ch-c-l" class="t lbl" style="color:#fff">تطبيق جوال</div><div id="ch-c-s" class="t sub" style="color:#fff">Somnium · UI/UX</div></div>
+    <div id="ch-d" class="full"><div id="ch-d-l" class="t lbl" style="color:#fff">سكن</div><div id="ch-d-s" class="t sub" style="color:#fff">صفحة هبوط عقارية</div>
+      <div id="ch-sphone" class="phone"><img id="ch-spg" class="pg" src="assets/work/sakan-page.jpg" alt=""/></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#ch-a-img', {scale: 1.35, filter: 'blur(10px)'}, {scale: 1.0, filter: 'blur(0px)', duration: 0.7, ease: 'expo.out'}, 0);
+    tl.fromTo('#ch-a-img', {xPercent: 0}, {xPercent: 3, duration: 1.036, ease: 'none'}, 0.7);
+    tl.fromTo(['#ch-a-l','#ch-a-s'], {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, stagger: 0.1, ease: 'power4.out'}, 0.15);
+    // whip to gold
+    tl.to('#ch-a', {x: 1080, filter: 'blur(18px)', duration: 0.3, ease: 'power3.in'}, 1.436);
+    tl.fromTo('#ch-b', {opacity: 0}, {opacity: 1, duration: 0.01}, 1.686);
+    tl.fromTo('#ch-gphone', {x: -900, filter: 'blur(14px)'}, {x: 0, filter: 'blur(0px)', duration: 0.55, ease: 'expo.out'}, 1.686);
+    tl.fromTo(['#ch-b-l','#ch-b-s'], {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, stagger: 0.1, ease: 'power4.out'}, 1.886);
+    tl.fromTo('#ch-gpg', {y: 0}, {y: -1107.5, duration: 1.414, ease: 'power1.inOut'}, 2.036);
+    // iris into Somnium
+    tl.to('#ch-gphone', {y: 1400, duration: 0.35, ease: 'power3.in'}, 2.85);
+    tl.fromTo('#ch-c', {clipPath: 'circle(0% at 50% 60%)'}, {clipPath: 'circle(120% at 50% 60%)', duration: 0.45, ease: 'power2.inOut'}, 3.0);
+    tl.fromTo('#ch-c-img', {scale: 1.15}, {scale: 1.0, duration: 1.75, ease: 'power2.out'}, 3.0);
+    tl.fromTo(['#ch-c-l','#ch-c-s'], {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, stagger: 0.1, ease: 'power4.out'}, 3.35);
+    // match cut to Sakan phone
+    tl.fromTo('#ch-d', {opacity: 0}, {opacity: 1, duration: 0.25, ease: 'power2.inOut'}, 4.65);
+    tl.fromTo('#ch-sphone', {scale: 0.6, y: 120, filter: 'blur(10px)'}, {scale: 1, y: 0, filter: 'blur(0px)', duration: 0.6, ease: 'expo.out'}, 4.65);
+    tl.fromTo(['#ch-d-l','#ch-d-s'], {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, stagger: 0.1, ease: 'power4.out'}, 4.9);
+    tl.fromTo('#ch-spg', {y: 0}, {y: -439.2, duration: 1.4, ease: 'power1.inOut'}, 5.05);
+    tl.to(['#ch-d-l','#ch-d-s','#ch-sphone'], {opacity: 0, filter: 'blur(10px)', duration: 0.2, ease: 'power2.in'}, 6.5);
+    window.__timelines["chain"] = tl;
+  </script>
+</template>
