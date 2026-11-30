@@ -1,0 +1,52 @@
+<template>
+  <style>
+@font-face{font-family:'Plex Arabic';font-weight:300;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-300-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:500;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:700;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:300;src:url('assets/fonts/ibm-plex-sans-arabic-latin-300-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Plex Arabic';font-weight:500;src:url('assets/fonts/ibm-plex-sans-arabic-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Plex Arabic';font-weight:700;src:url('assets/fonts/ibm-plex-sans-arabic-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Plex Arabic',sans-serif;}
+.full{position:absolute;inset:0;}
+.t{position:absolute;left:120px;right:120px;text-align:center;direction:rtl;line-height:1.15;}
+.phone{position:absolute;width:720px;height:1480px;left:180px;border-radius:72px;border:20px solid #0d0d0d;background:#fff;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35);}
+.phone .pg{position:absolute;left:0;top:0;width:100%;display:block;}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+
+#ai-bg{background:#F5F4F1;}
+#ai-h{top:300px;font-size:50px;font-weight:300;color:#121212;}
+#ai-t{top:380px;font-size:118px;font-weight:700;color:#121212;}
+#ai-q{top:560px;font-size:54px;font-weight:500;color:#121212;}
+#ai-q span{display:inline-block;}
+#ai-img{position:absolute;left:0;right:0;top:720px;bottom:0;overflow:hidden;}
+#ai-img img{position:absolute;left:0;top:0;width:100%;}
+#ai-col{clip-path:inset(0 0 100% 0);}
+#ai-line{position:absolute;left:0;right:0;top:720px;height:6px;background:#E4572E;}
+</style>
+  <div id="root" data-composition-id="ai" data-width="1080" data-height="1920" data-layout-allow-overlap>
+
+    <div id="ai-bg" class="full"></div>
+    <div id="ai-h" class="t">أوظّف</div>
+    <div id="ai-t" class="t">الذكاء الاصطناعي</div>
+    <div id="ai-q" class="t"><span id="ai-q1">جودة</span> + <span id="ai-q2">سرعة تنفيذ</span></div>
+    <div id="ai-img"><img id="ai-gray" src="assets/work/noura-page-gray.jpg" alt=""/><img id="ai-col" src="assets/work/noura-page.jpg" alt=""/></div>
+    <div id="ai-line"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#ai-h', {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out'}, 0.1);
+    tl.fromTo('#ai-t', {opacity: 0, filter: 'blur(12px)', scale: 1.06}, {opacity: 1, filter: 'blur(0px)', scale: 1, duration: 0.35, ease: 'power4.out'}, 0.3);
+    tl.fromTo('#ai-img', {yPercent: 100}, {yPercent: 0, duration: 0.6, ease: 'expo.out'}, 0.2);
+    tl.fromTo('#ai-col', {clipPath: 'inset(0 0 100% 0)'}, {clipPath: 'inset(0 0 0% 0)', duration: 3.2, ease: 'power1.inOut'}, 0.9);
+    tl.fromTo('#ai-line', {y: 0}, {y: 1200, duration: 3.2, ease: 'power1.inOut'}, 0.9);
+    tl.to('#ai-line', {opacity: 0, duration: 0.2}, 4.1);
+    tl.fromTo(['#ai-gray', '#ai-col'], {y: 0}, {y: -260, duration: 7.68, ease: 'none'}, 0.9);
+    tl.fromTo('#ai-q', {opacity: 0}, {opacity: 1, duration: 0.01}, 6.71);
+    tl.fromTo('#ai-q1', {opacity: 0, filter: 'blur(6px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18}, 6.76);
+    tl.fromTo('#ai-q2', {opacity: 0, filter: 'blur(6px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18}, 7.234);
+    tl.to(['#ai-h', '#ai-t', '#ai-q'], {opacity: 0, filter: 'blur(8px)', duration: 0.2, ease: 'power2.in'}, 8.28);
+    tl.to('#ai-img', {yPercent: 100, duration: 0.35, ease: 'power3.in'}, 8.2);
+    window.__timelines["ai"] = tl;
+  </script>
+</template>

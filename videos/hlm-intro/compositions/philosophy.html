@@ -1,0 +1,44 @@
+<template>
+  <style>
+@font-face{font-family:'Plex Arabic';font-weight:300;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-300-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:500;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:700;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:300;src:url('assets/fonts/ibm-plex-sans-arabic-latin-300-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Plex Arabic';font-weight:500;src:url('assets/fonts/ibm-plex-sans-arabic-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Plex Arabic';font-weight:700;src:url('assets/fonts/ibm-plex-sans-arabic-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Plex Arabic',sans-serif;}
+.full{position:absolute;inset:0;}
+.t{position:absolute;left:120px;right:120px;text-align:center;direction:rtl;line-height:1.15;}
+.phone{position:absolute;width:720px;height:1480px;left:180px;border-radius:72px;border:20px solid #0d0d0d;background:#fff;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35);}
+.phone .pg{position:absolute;left:0;top:0;width:100%;display:block;}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+
+#ph-bg{background:#ECE7F3;}
+#ph-a{top:300px;font-size:54px;font-weight:300;color:#3B2A5A;}
+#ph-b{top:370px;font-size:104px;font-weight:500;color:#3B2A5A;}
+#ph-s{position:absolute;left:250px;width:580px;top:440px;height:8px;background:#E4572E;transform-origin:100% 50%;}
+.ph-w{font-size:116px;font-weight:700;color:#3B2A5A;}
+</style>
+  <div id="root" data-composition-id="philosophy" data-width="1080" data-height="1920" data-layout-allow-overlap>
+
+    <div id="ph-bg" class="full"></div>
+    <div id="ph-a" class="t">بالنسبة لي، التصميم ليس مجرد</div>
+    <div id="ph-b" class="t">ألوان وأشكال</div>
+    <div id="ph-s"></div><div id="ph-w0" class="t ph-w" style="top:560px">فكرة</div><div id="ph-w1" class="t ph-w" style="top:710px">تجربة</div><div id="ph-w2" class="t ph-w" style="top:860px">رسالة</div><div id="ph-w3" class="t ph-w" style="top:1010px">حل يصنع فرقاً</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#ph-bg', {opacity: 0}, {opacity: 1, duration: 0.3}, 0);
+    tl.fromTo('#ph-a', {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out'}, 0.15);
+    tl.fromTo('#ph-b', {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out'}, 1.946);
+    tl.fromTo('#ph-s', {scaleX: 0}, {scaleX: 1, duration: 0.3, ease: 'power3.inOut'}, 3.688);
+    tl.to(['#ph-a', '#ph-b'], {opacity: 0.35, duration: 0.3}, 3.988);
+    tl.fromTo('#ph-w0', {opacity: 0, scale: 1.25, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power4.out'}, 4.251);
+    tl.fromTo('#ph-w1', {opacity: 0, scale: 1.25, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power4.out'}, 4.715);
+    tl.fromTo('#ph-w2', {opacity: 0, scale: 1.25, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power4.out'}, 5.334);
+    tl.fromTo('#ph-w3', {opacity: 0, scale: 1.25, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power4.out'}, 5.952);
+    tl.to(['#ph-a', '#ph-b', '#ph-s', '.ph-w'], {opacity: 0, filter: 'blur(8px)', duration: 0.2, ease: 'power2.in'}, 7.88);
+    window.__timelines["philosophy"] = tl;
+  </script>
+</template>

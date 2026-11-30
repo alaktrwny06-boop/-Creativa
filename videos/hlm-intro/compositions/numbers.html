@@ -10,42 +10,42 @@
 #root{position:absolute;inset:0;overflow:hidden;font-family:'Plex Arabic',sans-serif;}
 .full{position:absolute;inset:0;}
 .t{position:absolute;left:120px;right:120px;text-align:center;direction:rtl;line-height:1.15;}
-.phone{position:absolute;width:540px;height:1110px;left:270px;border-radius:72px;border:16px solid #0d0d0d;background:#fff;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35);}
+.phone{position:absolute;width:720px;height:1480px;left:180px;border-radius:72px;border:20px solid #0d0d0d;background:#fff;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35);}
 .phone .pg{position:absolute;left:0;top:0;width:100%;display:block;}
 .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 
 #nb-bg{background:#0E3F8E;}
-.nb{position:absolute;left:0;right:0;top:330px;text-align:center;opacity:0;}
+#nb-h{top:300px;font-size:52px;font-weight:300;color:#fff;}
+.nb{position:absolute;left:0;right:0;top:400px;text-align:center;opacity:0;}
 .nb .n{font-size:360px;font-weight:700;color:#fff;line-height:1;direction:ltr;}
-.nb .l{font-size:72px;font-weight:500;color:#fff;direction:rtl;margin-top:30px;}
-#nb-cap{top:1130px;font-size:40px;font-weight:300;color:rgba(255,255,255,.8);}
-#nb-bar{position:absolute;left:240px;width:600px;top:1100px;height:4px;background:rgba(255,255,255,.25);}
+.nb .l{font-size:72px;font-weight:500;color:#fff;direction:rtl;margin-top:24px;}
+#nb-bar{position:absolute;left:240px;width:600px;top:1150px;height:4px;background:rgba(255,255,255,.25);}
 #nb-fill{position:absolute;left:0;top:0;height:100%;width:100%;background:#fff;transform-origin:100% 50%;}
 </style>
   <div id="root" data-composition-id="numbers" data-width="1080" data-height="1920" data-layout-allow-overlap>
 
     <div id="nb-bg" class="full"></div>
-    <div id="nb-0" class="nb"><div id="nb-0-n" class="n">+<span id="nb-0-v">85</span></div><div class="l">عميل راضي</div></div>
-    <div id="nb-1" class="nb"><div id="nb-1-n" class="n">+<span id="nb-1-v">17</span></div><div class="l">موقع ومتجر ومنصة</div></div>
-    <div id="nb-2" class="nb"><div id="nb-2-n" class="n">+<span id="nb-2-v">9</span></div><div class="l">شركات تعاقدت معي</div></div>
+    <div id="nb-h" class="t">أبرز إنجازاتي</div>
+    <div id="nb-0" class="nb"><div class="n">+<span id="nb-0-v">18</span></div><div class="l">موقعاً ومنصة رقمية</div></div>
+    <div id="nb-1" class="nb"><div class="n">+<span id="nb-1-v">8</span></div><div class="l">جهات وعلامات تجارية</div></div>
+    <div id="nb-2" class="nb"><div class="n">+<span id="nb-2-v">85</span></div><div class="l">عميلاً راضياً</div></div>
     <div id="nb-bar"><div id="nb-fill"></div></div>
-    <div id="nb-cap" class="t">من 2018 لين اليوم</div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo('#nb-bg', {opacity: 0}, {opacity: 1, duration: 0.3, ease: 'power2.inOut'}, 0);
-    tl.fromTo('#nb-fill', {scaleX: 0}, {scaleX: 1, duration: 5.65, ease: 'none'}, 0.1);
-    tl.fromTo('#nb-cap', {opacity: 0}, {opacity: 1, duration: 0.3}, 0.3);
-    tl.fromTo('#nb-0', {opacity: 0, scale: 0.92, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.4, ease: 'expo.out'}, 0.15);
-    tl.fromTo('#nb-0-v', {textContent: 0}, {textContent: 85, snap: {textContent: 1}, duration: 0.7, ease: 'power2.out'}, 0.15);
-    tl.to('#nb-0', {opacity: 0, scale: 1.06, filter: 'blur(10px)', duration: 0.2, ease: 'power2.in'}, 2.6);
-    tl.fromTo('#nb-1', {opacity: 0, scale: 0.92, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.4, ease: 'expo.out'}, 2.8);
-    tl.fromTo('#nb-1-v', {textContent: 0}, {textContent: 17, snap: {textContent: 1}, duration: 0.7, ease: 'power2.out'}, 2.8);
-    tl.to('#nb-1', {opacity: 0, scale: 1.06, filter: 'blur(10px)', duration: 0.2, ease: 'power2.in'}, 4.35);
-    tl.fromTo('#nb-2', {opacity: 0, scale: 0.92, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.4, ease: 'expo.out'}, 4.55);
-    tl.fromTo('#nb-2-v', {textContent: 0}, {textContent: 9, snap: {textContent: 1}, duration: 0.7, ease: 'power2.out'}, 4.55);
-    tl.to('#nb-2', {opacity: 0, scale: 1.06, filter: 'blur(10px)', duration: 0.2, ease: 'power2.in'}, 5.5);
-    tl.to(['#nb-bar','#nb-cap'], {opacity: 0, duration: 0.2}, 5.7);
+    tl.fromTo('#nb-h', {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out'}, 0.1);
+    tl.fromTo('#nb-fill', {scaleX: 0}, {scaleX: 1, duration: 11.11, ease: 'none'}, 0.1);
+    tl.fromTo('#nb-0', {opacity: 0, scale: 0.92, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.4, ease: 'expo.out'}, 1.546);
+    tl.fromTo('#nb-0-v', {textContent: 0}, {textContent: 18, snap: {textContent: 1}, duration: 0.8, ease: 'power2.out'}, 1.546);
+    tl.to('#nb-0', {opacity: 0, scale: 1.06, filter: 'blur(10px)', duration: 0.2, ease: 'power2.in'}, 4.525);
+    tl.fromTo('#nb-1', {opacity: 0, scale: 0.92, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.4, ease: 'expo.out'}, 4.725);
+    tl.fromTo('#nb-1-v', {textContent: 0}, {textContent: 8, snap: {textContent: 1}, duration: 0.8, ease: 'power2.out'}, 4.725);
+    tl.to('#nb-1', {opacity: 0, scale: 1.06, filter: 'blur(10px)', duration: 0.2, ease: 'power2.in'}, 8.219);
+    tl.fromTo('#nb-2', {opacity: 0, scale: 0.92, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.4, ease: 'expo.out'}, 8.419);
+    tl.fromTo('#nb-2-v', {textContent: 0}, {textContent: 85, snap: {textContent: 1}, duration: 0.8, ease: 'power2.out'}, 8.419);
+    tl.to('#nb-2', {opacity: 0, scale: 1.06, filter: 'blur(10px)', duration: 0.2, ease: 'power2.in'}, 10.96);
+    tl.to(['#nb-bar', '#nb-h'], {opacity: 0, filter: 'blur(8px)', duration: 0.2, ease: 'power2.in'}, 11.16);
     window.__timelines["numbers"] = tl;
   </script>
 </template>

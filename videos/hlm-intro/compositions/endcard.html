@@ -10,41 +10,41 @@
 #root{position:absolute;inset:0;overflow:hidden;font-family:'Plex Arabic',sans-serif;}
 .full{position:absolute;inset:0;}
 .t{position:absolute;left:120px;right:120px;text-align:center;direction:rtl;line-height:1.15;}
-.phone{position:absolute;width:540px;height:1110px;left:270px;border-radius:72px;border:16px solid #0d0d0d;background:#fff;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35);}
+.phone{position:absolute;width:720px;height:1480px;left:180px;border-radius:72px;border:20px solid #0d0d0d;background:#fff;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35);}
 .phone .pg{position:absolute;left:0;top:0;width:100%;display:block;}
 .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 
 #en-bg{background:#F5F4F1;}
-#en-q{top:300px;font-size:120px;font-weight:700;color:#121212;}
-#en-mark{position:absolute;left:430px;top:560px;width:220px;height:220px;border-radius:56px;background:#E4572E;display:flex;align-items:center;justify-content:center;}
+#en-mark{position:absolute;left:430px;top:330px;width:220px;height:220px;border-radius:56px;background:#E4572E;display:flex;align-items:center;justify-content:center;}
 #en-mark span{font-size:80px;font-weight:700;color:#fff;letter-spacing:2px;}
-#en-name{top:810px;font-size:100px;font-weight:700;color:#121212;direction:ltr;}
-#en-ar{top:940px;font-size:52px;font-weight:500;color:#121212;}
-#en-line{position:absolute;left:340px;width:400px;top:1040px;height:3px;background:#121212;}
-#en-url{top:1065px;font-size:46px;font-weight:500;color:#121212;direction:ltr;}
-#en-be{top:1135px;font-size:38px;font-weight:300;color:#121212;direction:ltr;}
+#en-name{top:590px;font-size:104px;font-weight:700;color:#121212;direction:ltr;}
+#en-ar{top:725px;font-size:56px;font-weight:500;color:#121212;}
+#en-q{top:840px;font-size:62px;font-weight:700;color:#E4572E;}
+#en-line{position:absolute;left:340px;width:400px;top:950px;height:3px;background:#121212;}
+#en-url{top:980px;font-size:46px;font-weight:500;color:#121212;direction:ltr;}
+#en-be{top:1050px;font-size:38px;font-weight:300;color:#121212;direction:ltr;}
 </style>
   <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920" data-layout-allow-overlap>
 
     <div id="en-bg" class="full"></div>
-    <div id="en-q" class="t">نتعاون؟</div>
     <div id="en-mark"><span>HLM</span></div>
     <div id="en-name" class="t">HLM Designer</div>
     <div id="en-ar" class="t">حليمة الشهري</div>
+    <div id="en-q" class="t">نتعاون في مشروعك القادم؟</div>
     <div id="en-line"></div>
     <div id="en-url" class="t">hlm-designer1.com</div>
     <div id="en-be" class="t">behance.net/hlmdesigner</div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo('#en-mark', {scale: 0.9}, {scale: 1, duration: 0.6, ease: 'back.out(1.3)'}, 0);
-    tl.fromTo('#en-mark span', {opacity: 0}, {opacity: 1, duration: 0.2}, 0.15);
-    tl.fromTo('#en-q', {opacity: 0, filter: 'blur(10px)', scale: 1.08}, {opacity: 1, filter: 'blur(0px)', scale: 1, duration: 0.3, ease: 'power4.out'}, 0.69);
-    tl.fromTo('#en-name', {clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0% 0 0)', duration: 0.6, ease: 'expo.out'}, 1.19);
-    tl.fromTo('#en-ar', {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out'}, 1.49);
-    tl.fromTo('#en-line', {scaleX: 0}, {scaleX: 1, duration: 0.45, ease: 'power3.inOut'}, 1.69);
-    tl.fromTo('#en-url', {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out'}, 1.89);
-    tl.fromTo('#en-be', {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out'}, 2.04);
+    tl.fromTo('#en-mark', {scale: 0.3, rotation: -12}, {scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(1.4)'}, 0);
+    tl.fromTo('#en-mark span', {opacity: 0}, {opacity: 1, duration: 0.2}, 0.2);
+    tl.fromTo('#en-name', {clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0% 0 0)', duration: 0.6, ease: 'expo.out'}, 0.3);
+    tl.fromTo('#en-ar', {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out'}, 0.6);
+    tl.fromTo('#en-q', {opacity: 0, filter: 'blur(10px)', scale: 1.08}, {opacity: 1, filter: 'blur(0px)', scale: 1, duration: 0.3, ease: 'power4.out'}, 1.28);
+    tl.fromTo('#en-line', {scaleX: 0}, {scaleX: 1, duration: 0.45, ease: 'power3.inOut'}, 1.58);
+    tl.fromTo('#en-url', {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out'}, 1.78);
+    tl.fromTo('#en-be', {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out'}, 1.93);
     window.__timelines["endcard"] = tl;
   </script>
 </template>

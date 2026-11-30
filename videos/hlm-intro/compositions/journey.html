@@ -1,0 +1,81 @@
+<template>
+  <style>
+@font-face{font-family:'Plex Arabic';font-weight:300;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-300-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:500;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:700;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:300;src:url('assets/fonts/ibm-plex-sans-arabic-latin-300-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Plex Arabic';font-weight:500;src:url('assets/fonts/ibm-plex-sans-arabic-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Plex Arabic';font-weight:700;src:url('assets/fonts/ibm-plex-sans-arabic-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Plex Arabic',sans-serif;}
+.full{position:absolute;inset:0;}
+.t{position:absolute;left:120px;right:120px;text-align:center;direction:rtl;line-height:1.15;}
+.phone{position:absolute;width:720px;height:1480px;left:180px;border-radius:72px;border:20px solid #0d0d0d;background:#fff;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35);}
+.phone .pg{position:absolute;left:0;top:0;width:100%;display:block;}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+
+#jr-bg{background:#ffffff;}
+#jr-top{position:absolute;left:0;right:0;top:300px;height:400px;display:flex;flex-direction:row-reverse;justify-content:center;align-items:center;gap:36px;direction:ltr;}
+#jr-eight{font-size:460px;font-weight:700;line-height:1;background-image:url('assets/work/acacia-laptop.jpg');background-size:auto 130%;background-position:30% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:5px #E4572E;}
+#jr-col{display:flex;flex-direction:column;align-items:flex-end;direction:rtl;}
+#jr-y1{font-size:50px;font-weight:300;color:#121212;}
+#jr-y2{font-size:120px;font-weight:700;color:#121212;line-height:1;}
+#jr-y3{font-size:40px;font-weight:500;color:#121212;margin-top:8px;direction:ltr;}
+#jr-step{position:absolute;left:150px;right:150px;top:760px;height:4px;background:#e6e6e6;}
+#jr-fill{position:absolute;inset:0;background:#121212;transform-origin:100% 50%;}
+.jr-dot{position:absolute;top:-10px;width:24px;height:24px;border-radius:50%;background:#e6e6e6;}
+#jr-lab{position:absolute;left:120px;right:120px;top:800px;height:110px;}
+.jr-l{position:absolute;left:0;right:0;top:0;text-align:center;direction:rtl;font-size:84px;font-weight:700;color:#121212;opacity:0;}
+#jr-img{position:absolute;left:0;right:0;top:940px;bottom:0;overflow:hidden;background:#f2f2f2;}
+.jr-i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;}
+</style>
+  <div id="root" data-composition-id="journey" data-width="1080" data-height="1920" data-layout-allow-overlap>
+
+    <div id="jr-bg" class="full"></div>
+    <div id="jr-top"><div id="jr-eight">8</div><div id="jr-col"><div id="jr-y1">أكثر من</div><div id="jr-y2">سنوات</div><div id="jr-y3">2018 — 2026</div></div></div>
+    <div id="jr-step"><div id="jr-fill"></div><div id="jr-d0" class="jr-dot" style="right:-12.0px"></div><div id="jr-d1" class="jr-dot" style="right:183.0px"></div><div id="jr-d2" class="jr-dot" style="right:378.0px"></div><div id="jr-d3" class="jr-dot" style="right:573.0px"></div><div id="jr-d4" class="jr-dot" style="right:768.0px"></div></div>
+    <div id="jr-lab"><div id="jr-l0" class="jr-l">تصميم جرافيكي</div><div id="jr-l1" class="jr-l">مواقع إلكترونية</div><div id="jr-l2" class="jr-l">متاجر رقمية</div><div id="jr-l3" class="jr-l">منصات تعليمية</div><div id="jr-l4" class="jr-l">تطبيقات الجوال</div></div>
+    <div id="jr-img"><img id="jr-i0" class="jr-i" src="assets/work/gold-title.jpg" style="object-position:50% 50%" alt=""/><img id="jr-i1" class="jr-i" src="assets/work/health-page.jpg" style="object-position:50% 0%" alt=""/><img id="jr-i2" class="jr-i" src="assets/work/acacia-page.jpg" style="object-position:50% 0%" alt=""/><img id="jr-i3" class="jr-i" src="assets/work/matcha.jpg" style="object-position:50% 50%" alt=""/><img id="jr-i4" class="jr-i" src="assets/work/somnium.jpg" style="object-position:50% 50%" alt=""/></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#jr-eight', {scale: 1.7, opacity: 0, filter: 'blur(20px)'}, {scale: 1, opacity: 1, filter: 'blur(0px)', duration: 0.6, ease: 'back.out(1.3)'}, 0.05);
+    tl.fromTo('#jr-eight', {backgroundPosition: '20% 50%'}, {backgroundPosition: '80% 50%', duration: 11.76, ease: 'none'}, 0);
+    tl.fromTo('#jr-col', {opacity: 0, x: -40}, {opacity: 1, x: 0, duration: 0.5, ease: 'expo.out'}, 0.25);
+    tl.fromTo('#jr-step', {opacity: 0}, {opacity: 1, duration: 0.3}, 3.279);
+    tl.fromTo('#jr-img', {yPercent: 100}, {yPercent: 0, duration: 0.6, ease: 'expo.out'}, 3.379);
+    tl.fromTo('#jr-fill', {scaleX: 0}, {scaleX: 0, duration: 0.01}, 0);
+    tl.to('#jr-fill', {scaleX: 0.0, duration: 0.35, ease: 'power2.inOut'}, 3.679);
+    tl.fromTo('#jr-d0', {backgroundColor: '#e6e6e6', scale: 1}, {backgroundColor: '#E4572E', scale: 1.25, duration: 0.3, ease: 'back.out(2)'}, 3.879);
+    tl.fromTo('#jr-l0', {opacity: 0, yPercent: 60, filter: 'blur(6px)'}, {opacity: 1, yPercent: 0, filter: 'blur(0px)', duration: 0.3, ease: 'power3.out'}, 3.679);
+    tl.fromTo('#jr-i0', {opacity: 0, scale: 1.12}, {opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out'}, 3.679);
+    tl.to('#jr-l0', {opacity: 0, yPercent: -60, filter: 'blur(6px)', duration: 0.2, ease: 'power3.in'}, 6.369);
+    tl.to('#jr-i0', {opacity: 0, duration: 0.2}, 6.819);
+    tl.to('#jr-fill', {scaleX: 0.25, duration: 0.35, ease: 'power2.inOut'}, 6.519);
+    tl.fromTo('#jr-d1', {backgroundColor: '#e6e6e6', scale: 1}, {backgroundColor: '#E4572E', scale: 1.25, duration: 0.3, ease: 'back.out(2)'}, 6.719);
+    tl.fromTo('#jr-l1', {opacity: 0, yPercent: 60, filter: 'blur(6px)'}, {opacity: 1, yPercent: 0, filter: 'blur(0px)', duration: 0.3, ease: 'power3.out'}, 6.519);
+    tl.fromTo('#jr-i1', {opacity: 0, scale: 1.12}, {opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out'}, 6.519);
+    tl.to('#jr-l1', {opacity: 0, yPercent: -60, filter: 'blur(6px)', duration: 0.2, ease: 'power3.in'}, 7.789);
+    tl.to('#jr-i1', {opacity: 0, duration: 0.2}, 8.239);
+    tl.to('#jr-fill', {scaleX: 0.5, duration: 0.35, ease: 'power2.inOut'}, 7.939);
+    tl.fromTo('#jr-d2', {backgroundColor: '#e6e6e6', scale: 1}, {backgroundColor: '#E4572E', scale: 1.25, duration: 0.3, ease: 'back.out(2)'}, 8.139);
+    tl.fromTo('#jr-l2', {opacity: 0, yPercent: 60, filter: 'blur(6px)'}, {opacity: 1, yPercent: 0, filter: 'blur(0px)', duration: 0.3, ease: 'power3.out'}, 7.939);
+    tl.fromTo('#jr-i2', {opacity: 0, scale: 1.12}, {opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out'}, 7.939);
+    tl.to('#jr-l2', {opacity: 0, yPercent: -60, filter: 'blur(6px)', duration: 0.2, ease: 'power3.in'}, 8.951);
+    tl.to('#jr-i2', {opacity: 0, duration: 0.2}, 9.401);
+    tl.to('#jr-fill', {scaleX: 0.75, duration: 0.35, ease: 'power2.inOut'}, 9.101);
+    tl.fromTo('#jr-d3', {backgroundColor: '#e6e6e6', scale: 1}, {backgroundColor: '#E4572E', scale: 1.25, duration: 0.3, ease: 'back.out(2)'}, 9.301);
+    tl.fromTo('#jr-l3', {opacity: 0, yPercent: 60, filter: 'blur(6px)'}, {opacity: 1, yPercent: 0, filter: 'blur(0px)', duration: 0.3, ease: 'power3.out'}, 9.101);
+    tl.fromTo('#jr-i3', {opacity: 0, scale: 1.12}, {opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out'}, 9.101);
+    tl.to('#jr-l3', {opacity: 0, yPercent: -60, filter: 'blur(6px)', duration: 0.2, ease: 'power3.in'}, 10.242);
+    tl.to('#jr-i3', {opacity: 0, duration: 0.2}, 10.692);
+    tl.to('#jr-fill', {scaleX: 1.0, duration: 0.35, ease: 'power2.inOut'}, 10.392);
+    tl.fromTo('#jr-d4', {backgroundColor: '#e6e6e6', scale: 1}, {backgroundColor: '#E4572E', scale: 1.25, duration: 0.3, ease: 'back.out(2)'}, 10.592);
+    tl.fromTo('#jr-l4', {opacity: 0, yPercent: 60, filter: 'blur(6px)'}, {opacity: 1, yPercent: 0, filter: 'blur(0px)', duration: 0.3, ease: 'power3.out'}, 10.392);
+    tl.fromTo('#jr-i4', {opacity: 0, scale: 1.12}, {opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out'}, 10.392);
+    tl.to(['#jr-col', '#jr-step', '#jr-lab'], {opacity: 0, filter: 'blur(8px)', duration: 0.2, ease: 'power2.in'}, 11.36);
+    tl.to('#jr-img', {yPercent: 100, duration: 0.35, ease: 'power3.in'}, 11.36);
+    tl.to('#jr-eight', {scale: 6, opacity: 0, duration: 0.42, ease: 'power3.in'}, 11.34);
+    window.__timelines["journey"] = tl;
+  </script>
+</template>

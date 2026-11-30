@@ -10,73 +10,46 @@
 #root{position:absolute;inset:0;overflow:hidden;font-family:'Plex Arabic',sans-serif;}
 .full{position:absolute;inset:0;}
 .t{position:absolute;left:120px;right:120px;text-align:center;direction:rtl;line-height:1.15;}
-.phone{position:absolute;width:540px;height:1110px;left:270px;border-radius:72px;border:16px solid #0d0d0d;background:#fff;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35);}
+.phone{position:absolute;width:720px;height:1480px;left:180px;border-radius:72px;border:20px solid #0d0d0d;background:#fff;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35);}
 .phone .pg{position:absolute;left:0;top:0;width:100%;display:block;}
 .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 
-.wk-g{position:absolute;inset:0;opacity:0;}
-#wk-lab{top:300px;font-size:96px;font-weight:700;}
-#wk-name{position:absolute;left:120px;right:120px;top:430px;height:70px;}
-.wk-n{position:absolute;left:0;right:0;top:0;text-align:center;direction:rtl;font-size:48px;font-weight:300;opacity:0;}
-#wk-phone{top:540px;}
-.wk-p{opacity:0;}
-
-.wk-g:first-child{}
+.wk{position:absolute;inset:0;opacity:0;}
+.wk .bar{position:absolute;left:0;right:0;top:0;height:440px;}
+.wk .lab{top:300px;font-size:64px;font-weight:700;}
+.wk .nm{top:380px;font-size:40px;font-weight:300;}
+.wk .pg{position:absolute;left:0;top:440px;width:1080px;}
 </style>
   <div id="root" data-composition-id="works" data-width="1080" data-height="1920" data-layout-allow-overlap>
 
-    <div class="full" style="background:#F5F4F1"></div>
-    <div id="wk-g0" class="wk-g" style="background:#4A0D12"></div>
-    <div id="wk-g1" class="wk-g" style="background:#E7DCC8"></div>
-    <div id="wk-g2" class="wk-g" style="background:#0E3F8E"></div>
-    <div id="wk-g3" class="wk-g" style="background:#ECE7F3"></div>
-    <div id="wk-g4" class="wk-g" style="background:#F3E6C9"></div>
-    <div id="wk-lab" class="t">لمحة من أعمالي</div>
-    <div id="wk-name"><div id="wk-n0" class="wk-n" style="color:#fff">محمصة أكاسيا</div><div id="wk-n1" class="wk-n" style="color:#3b2b14">متجر ذهب وفضة</div><div id="wk-n2" class="wk-n" style="color:#fff">سكن العقارية</div><div id="wk-n3" class="wk-n" style="color:#3B2A5A">متجر نورة البدران</div><div id="wk-n4" class="wk-n" style="color:#4a3a17">بستان للورد</div></div>
-    <div id="wk-phone" class="phone"><img id="wk-p0" class="pg wk-p" src="assets/work/acacia-page.jpg" alt=""/><img id="wk-p1" class="pg wk-p" src="assets/work/gold-page.jpg" alt=""/><img id="wk-p2" class="pg wk-p" src="assets/work/sakan-page.jpg" alt=""/><img id="wk-p3" class="pg wk-p" src="assets/work/noura-page.jpg" alt=""/><img id="wk-p4" class="pg wk-p" src="assets/work/flower-page.jpg" alt=""/></div>
+    <div id="wk-0" class="wk" style="background:#4A0D12"><img id="wk-0-pg" class="pg" src="assets/work/acacia-page.jpg" alt=""/><div class="bar" style="background:#4A0D12"></div>
+      <div class="t lab" style="color:#fff">لمحة من أعمالي</div><div class="t nm" style="color:#fff">محمصة أكاسيا</div></div>
+    <div id="wk-1" class="wk" style="background:#E7DCC8"><img id="wk-1-pg" class="pg" src="assets/work/gold-page.jpg" alt=""/><div class="bar" style="background:#E7DCC8"></div>
+      <div class="t lab" style="color:#3b2b14">لمحة من أعمالي</div><div class="t nm" style="color:#3b2b14">متجر ذهب وفضة</div></div>
+    <div id="wk-2" class="wk" style="background:#0E3F8E"><img id="wk-2-pg" class="pg" src="assets/work/sakan-page.jpg" alt=""/><div class="bar" style="background:#0E3F8E"></div>
+      <div class="t lab" style="color:#fff">لمحة من أعمالي</div><div class="t nm" style="color:#fff">سكن العقارية</div></div>
+    <div id="wk-3" class="wk" style="background:#ECE7F3"><img id="wk-3-pg" class="pg" src="assets/work/noura-page.jpg" alt=""/><div class="bar" style="background:#ECE7F3"></div>
+      <div class="t lab" style="color:#3B2A5A">لمحة من أعمالي</div><div class="t nm" style="color:#3B2A5A">متجر نورة البدران</div></div>
+    <div id="wk-4" class="wk" style="background:#132019"><img id="wk-4-pg" class="pg" src="assets/work/nor-hero.jpg" alt=""/><div class="bar" style="background:#132019"></div>
+      <div class="t lab" style="color:#C9A45C">لمحة من أعمالي</div><div class="t nm" style="color:#C9A45C">NOR لتطوير الأعمال</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo('#wk-phone', {y: 900}, {y: 0, duration: 0.6, ease: 'expo.out'}, 0);
-    tl.fromTo('#wk-lab', {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out'}, 0.15);
-    tl.fromTo('#wk-g0', {opacity: 0}, {opacity: 1, duration: 0.3, ease: 'power2.inOut'}, 0);
-    tl.fromTo('#wk-lab', {color: '#121212'}, {color: '#ffffff', duration: 0.3, ease: 'power2.inOut'}, 0);
-    tl.fromTo('#wk-p0', {opacity: 0, filter: 'blur(12px)', y: 0}, {opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power2.out'}, 0);
-    tl.fromTo('#wk-p0', {y: 0}, {y: -529.55, duration: 1.03, ease: 'power1.inOut'}, 0.15);
-    tl.fromTo('#wk-n0', {opacity: 0}, {opacity: 1, duration: 0.15}, 0.1);
-    tl.to('#wk-n0', {opacity: 0, duration: 0.1}, 1.03);
-    tl.to('#wk-p0', {opacity: 0, duration: 0.15}, 1.2);
-    tl.fromTo('#wk-g1', {opacity: 0}, {opacity: 1, duration: 0.3, ease: 'power2.inOut'}, 1.08);
-    tl.fromTo('#wk-lab', {color: '#ffffff'}, {color: '#3b2b14', duration: 0.3, ease: 'power2.inOut'}, 1.08);
-    tl.fromTo('#wk-p1', {opacity: 0, filter: 'blur(12px)', y: 0}, {opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power2.out'}, 1.08);
-    tl.fromTo('#wk-p1', {y: 0}, {y: -775.25, duration: 1.03, ease: 'power1.inOut'}, 1.23);
-    tl.fromTo('#wk-n1', {opacity: 0}, {opacity: 1, duration: 0.15}, 1.18);
-    tl.to('#wk-n1', {opacity: 0, duration: 0.1}, 1.76);
-    tl.to('#wk-p1', {opacity: 0, duration: 0.15}, 1.93);
-    tl.fromTo('#wk-g2', {opacity: 0}, {opacity: 1, duration: 0.3, ease: 'power2.inOut'}, 1.81);
-    tl.fromTo('#wk-lab', {color: '#121212'}, {color: '#ffffff', duration: 0.3, ease: 'power2.inOut'}, 1.81);
-    tl.fromTo('#wk-p2', {opacity: 0, filter: 'blur(12px)', y: 0}, {opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power2.out'}, 1.81);
-    tl.fromTo('#wk-p2', {y: 0}, {y: -256.2, duration: 1.03, ease: 'power1.inOut'}, 1.96);
-    tl.fromTo('#wk-n2', {opacity: 0}, {opacity: 1, duration: 0.15}, 1.91);
-    tl.to('#wk-n2', {opacity: 0, duration: 0.1}, 2.49);
-    tl.to('#wk-p2', {opacity: 0, duration: 0.15}, 2.66);
-    tl.fromTo('#wk-g3', {opacity: 0}, {opacity: 1, duration: 0.3, ease: 'power2.inOut'}, 2.54);
-    tl.fromTo('#wk-lab', {color: '#ffffff'}, {color: '#3B2A5A', duration: 0.3, ease: 'power2.inOut'}, 2.54);
-    tl.fromTo('#wk-p3', {opacity: 0, filter: 'blur(12px)', y: 0}, {opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power2.out'}, 2.54);
-    tl.fromTo('#wk-p3', {y: 0}, {y: -390.6, duration: 1.03, ease: 'power1.inOut'}, 2.69);
-    tl.fromTo('#wk-n3', {opacity: 0}, {opacity: 1, duration: 0.15}, 2.64);
-    tl.to('#wk-n3', {opacity: 0, duration: 0.1}, 3.22);
-    tl.to('#wk-p3', {opacity: 0, duration: 0.15}, 3.39);
-    tl.fromTo('#wk-g4', {opacity: 0}, {opacity: 1, duration: 0.3, ease: 'power2.inOut'}, 3.27);
-    tl.fromTo('#wk-lab', {color: '#121212'}, {color: '#4a3a17', duration: 0.3, ease: 'power2.inOut'}, 3.27);
-    tl.fromTo('#wk-p4', {opacity: 0, filter: 'blur(12px)', y: 0}, {opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power2.out'}, 3.27);
-    tl.fromTo('#wk-p4', {y: 0}, {y: -775.25, duration: 1.03, ease: 'power1.inOut'}, 3.42);
-    tl.fromTo('#wk-n4', {opacity: 0}, {opacity: 1, duration: 0.15}, 3.37);
-    tl.to(['#wk-lab','#wk-name'], {opacity: 0, filter: 'blur(8px)', duration: 0.2, ease: 'power2.in'}, 4.05);
-    tl.to('#wk-phone', {scaleX: 0.407, scaleY: 0.198, y: -425.0, duration: 0.45, ease: 'power3.in'}, 4.05);
-    tl.to('#wk-phone', {backgroundColor: '#E4572E', borderColor: '#E4572E', duration: 0.25}, 4.2);
-    tl.to('.wk-p', {opacity: 0, duration: 0.2}, 4.2);
-    tl.to('.wk-g', {opacity: 0, duration: 0.3}, 4.2);
+    tl.fromTo('#wk-0', {opacity: 0}, {opacity: 1, duration: 0.01}, 0.0);
+    tl.fromTo('#wk-0-pg', {yPercent: 0, y: 160}, {y: -900, duration: 1.1, ease: 'power2.out'}, 0.0);
+    tl.fromTo('#wk-1', {opacity: 0}, {opacity: 1, duration: 0.01}, 1.0);
+    tl.to('#wk-0', {opacity: 0, duration: 0.01}, 1.02);
+    tl.fromTo('#wk-1-pg', {yPercent: 0, y: 160}, {y: -900, duration: 1.1, ease: 'power2.out'}, 1.0);
+    tl.fromTo('#wk-2', {opacity: 0}, {opacity: 1, duration: 0.01}, 2.0);
+    tl.to('#wk-1', {opacity: 0, duration: 0.01}, 2.02);
+    tl.fromTo('#wk-2-pg', {yPercent: 0, y: 160}, {y: -900, duration: 1.1, ease: 'power2.out'}, 2.0);
+    tl.fromTo('#wk-3', {opacity: 0}, {opacity: 1, duration: 0.01}, 3.0);
+    tl.to('#wk-2', {opacity: 0, duration: 0.01}, 3.02);
+    tl.fromTo('#wk-3-pg', {yPercent: 0, y: 160}, {y: -900, duration: 1.1, ease: 'power2.out'}, 3.0);
+    tl.fromTo('#wk-4', {opacity: 0}, {opacity: 1, duration: 0.01}, 4.0);
+    tl.to('#wk-3', {opacity: 0, duration: 0.01}, 4.02);
+    tl.fromTo('#wk-4-pg', {yPercent: 0, y: 160}, {y: -900, duration: 1.1, ease: 'power2.out'}, 4.0);
+    tl.to('#wk-4', {opacity: 0, filter: 'blur(8px)', duration: 0.2, ease: 'power2.in'}, 4.78);
     window.__timelines["works"] = tl;
   </script>
 </template>
