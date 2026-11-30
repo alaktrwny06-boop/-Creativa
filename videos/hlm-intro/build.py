@@ -140,7 +140,7 @@ css = """
 #wh-img{position:absolute;left:0;top:200px;width:1080px;height:1080px;}
 #wh-img img{width:100%;height:100%;object-fit:cover;display:block;}
 #wh-fade{position:absolute;left:0;right:0;top:720px;height:560px;background:linear-gradient(to bottom, rgba(4,5,26,0) 0%, rgba(4,5,26,0.9) 60%, #04051A 100%);}
-#wh-name{top:860px;font-size:124px;font-weight:700;color:#fff;}
+#wh-name{top:860px;font-size:110px;font-weight:700;color:#fff;}
 #wh-r1{top:1020px;font-size:54px;font-weight:500;color:#fff;}
 #wh-r2{top:1100px;font-size:46px;font-weight:300;color:#fff;}
 #wh-r2 span{display:inline-block;}
@@ -155,6 +155,7 @@ body = """
     <div id="wh-r2" class="t"><span id="wh-r2a">التصميم الرقمي</span> · <span id="wh-r2b">UI/UX</span></div>"""
 js = "\n".join([
     "    tl.fromTo('#wh-im', {scale: 1.18, filter: 'blur(14px)'}, {scale: 1.0, filter: 'blur(0px)', duration: 0.9, ease: 'expo.out'}, 0);",
+    f"    tl.fromTo('#wh-img', {{y: 0}}, {{y: -40, duration: {r(D - 1.3)}, ease: 'none'}}, 0.9);",
     blur_in('#wh-hi', 0.1), blur_out('#wh-hi', max(0.6, c_name - 0.2)),
     f"    tl.fromTo('#wh-name', {{clipPath: 'inset(0 0 0 100%)', filter: 'blur(6px)'}}, {{clipPath: 'inset(0 0 0 0%)', filter: 'blur(0px)', duration: 0.7, ease: 'expo.out'}}, {max(0.7, c_name)});",
     blur_in('#wh-r1', c_sa), blur_in('#wh-r2a', c_dg), blur_in('#wh-r2b', c_ux),
@@ -230,7 +231,7 @@ body = """
 js = [blur_in('#cl-h', 0.1)]
 for i, c in enumerate(cc):
     js.append(f"    tl.fromTo('#cl-n{i}', {{opacity: 0, y: 30}}, {{opacity: 0.18, y: 0, duration: 0.4, ease: 'expo.out'}}, {r(0.3 + i * 0.08)});")
-    js.append(f"    tl.fromTo('#cl-n{i}', {{opacity: 0.18, color: '{ACCENT}', scale: 1}}, {{opacity: 1, scale: 1.04, duration: 0.3, ease: 'expo.out'}}, {c});")
+    js.append(f"    tl.to('#cl-n{i}', {{opacity: 1, color: '{ACCENT}', scale: 1.04, duration: 0.3, ease: 'expo.out'}}, {c});")
     js.append(f"    tl.to('#cl-n{i}', {{scale: 1, duration: 0.3}}, {r(c + 0.3)});")
     js.append(f"    tl.to('#cl-n{i}', {{color: '#121212', duration: 0.4}}, {r(c + 0.6)});")
     SFX.append((f"sfx-cl{i}", "tick.wav", t0 + c, 0.45))
@@ -338,7 +339,7 @@ SFX += [("sfx-ai", "swish.wav", t0 + 0.3, 0.5), ("sfx-scan", "pen.wav", t0 + 0.9
 
 # ---------------------------------------------------------------- 7. NUMBERS
 t0 = s("v7"); t_end = r(e("v7") + 0.5); D = r(t_end - t0)
-stats = [("18", "موقعاً ومنصة رقمية", cue("v7", "تنفيذ", t0)), ("8", "جهات وعلامات تجارية", cue("v7", "والتعاون", t0)), ("85", "عميلاً راضياً", cue("v7", "وتحقيق", t0))]
+stats = [("18", "موقعاً ومنصة رقمية", min(0.5, cue("v7", "تنفيذ", t0))), ("8", "جهات وعلامات تجارية", cue("v7", "والتعاون", t0)), ("85", "عميلاً راضياً", cue("v7", "وتحقيق", t0))]
 css = """
 #nb-bg{background:#0E3F8E;}
 #nb-h{top:300px;font-size:52px;font-weight:300;color:#fff;}

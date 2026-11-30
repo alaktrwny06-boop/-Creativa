@@ -31,14 +31,14 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo('#ph-bg', {opacity: 0}, {opacity: 1, duration: 0.3}, 0);
     tl.fromTo('#ph-a', {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out'}, 0.15);
-    tl.fromTo('#ph-b', {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out'}, 1.946);
-    tl.fromTo('#ph-s', {scaleX: 0}, {scaleX: 1, duration: 0.3, ease: 'power3.inOut'}, 3.688);
-    tl.to(['#ph-a', '#ph-b'], {opacity: 0.35, duration: 0.3}, 3.988);
-    tl.fromTo('#ph-w0', {opacity: 0, scale: 1.25, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power4.out'}, 4.251);
-    tl.fromTo('#ph-w1', {opacity: 0, scale: 1.25, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power4.out'}, 4.715);
-    tl.fromTo('#ph-w2', {opacity: 0, scale: 1.25, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power4.out'}, 5.334);
-    tl.fromTo('#ph-w3', {opacity: 0, scale: 1.25, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power4.out'}, 5.952);
-    tl.to(['#ph-a', '#ph-b', '#ph-s', '.ph-w'], {opacity: 0, filter: 'blur(8px)', duration: 0.2, ease: 'power2.in'}, 7.88);
+    tl.fromTo('#ph-b', {opacity: 0, filter: 'blur(8px)'}, {opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out'}, 1.69);
+    tl.fromTo('#ph-s', {scaleX: 0}, {scaleX: 1, duration: 0.3, ease: 'power3.inOut'}, 3.06);
+    tl.to(['#ph-a', '#ph-b'], {opacity: 0.35, duration: 0.3}, 3.36);
+    tl.fromTo('#ph-w0', {opacity: 0, scale: 1.25, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power4.out'}, 3.546);
+    tl.fromTo('#ph-w1', {opacity: 0, scale: 1.25, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power4.out'}, 3.933);
+    tl.fromTo('#ph-w2', {opacity: 0, scale: 1.25, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power4.out'}, 4.449);
+    tl.fromTo('#ph-w3', {opacity: 0, scale: 1.25, filter: 'blur(10px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power4.out'}, 4.965);
+    tl.to(['#ph-a', '#ph-b', '#ph-s', '.ph-w'], {opacity: 0, filter: 'blur(8px)', duration: 0.2, ease: 'power2.in'}, 6.548);
     window.__timelines["philosophy"] = tl;
   </script>
 </template>
