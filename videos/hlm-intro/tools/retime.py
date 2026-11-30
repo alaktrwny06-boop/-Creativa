@@ -4,7 +4,7 @@ import json, os, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = json.load(open(os.path.join(ROOT, "timings.json")))
 GAP = 0.45
-lead = {"v1": 3.0, "v8": 0.5 + 6.5, "v9": 0.3 + 5.0}
+lead = {"v1": 3.0, "v8": 0.5, "v9": 0.3 + 5.0}
 t = 0.0
 for vid in T["texts"]:
     f = os.path.join(ROOT, "assets/voice", vid + ".wav")

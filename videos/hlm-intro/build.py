@@ -215,34 +215,39 @@ js.append(f"    tl.to('#jr-eight', {{scale: 6, opacity: 0, duration: 0.42, ease:
 scenes.append(scene("journey", D, css, body, "\n".join(js)))
 SFX += [("sfx-impact", "impact.wav", t0 + 0.15, 0.9), ("sfx-zoom2", "whoosh.wav", t_end - 0.45, 0.6)]
 
-# ---------------------------------------------------------------- 3. CLIENTS (named in the voice)
+# ---------------------------------------------------------------- 3. SUCCESS PARTNERS (all, spoken ones light up)
 t0 = s("v3"); t_end = s("v4"); D = r(t_end - t0)
-cl = [("معهد أكاديمية أطوار", "أكاديمية أطوار العالي للتدريب"), ("جمعية الكوثر", "جمعية الكوثر الصحية"), ("جمعية مكنون", "جمعية مكنون"),
-      ("بيتزا لاب", "بيتزا لاب"), ("Smiley Dent", "Smiley Dent"), ("أسرار الشوكولاتة", "أسرار الشوكولاتة")]
-cc = [cue("v3", k, t0) for k, _ in cl]
-css = """
-#cl-bg{background:#F5F4F1;}
-#cl-h{top:300px;font-size:56px;font-weight:300;color:#121212;}
-.cl-n{position:absolute;left:120px;right:120px;text-align:center;direction:rtl;font-weight:700;color:#121212;opacity:0;}
+partners = ["معهد أكاديمية أطوار العالي للتدريب", "جمعية الكوثر الصحية", "جمعية مكنون", "بيتزا لاب", "Smiley Dent", "أسرار الشوكولاتة",
+            "جامعة الطائف", "جامعة الملك عبدالعزيز", "جامعة الملك خالد", "مدرسة الأندلس", "كوفي أوبلند", "فندق بيات",
+            "المحامي عبدالعزيز البراك", "المؤسسة العامة للتدريب التقني والمهني", "الرمزان للذهب"]
+spoken = ["معهد أكاديمية أطوار", "جمعية الكوثر", "جمعية مكنون", "بيتزا لاب", "Smiley Dent", "أسرار الشوكولاتة"]
+cc = [cue("v3", k, t0) for k in spoken]
+ROW = 56
+css = f"""
+#cl-bg{{background:#F5F4F1;}}
+#cl-h{{top:300px;font-size:92px;font-weight:700;color:#121212;}}
+.cl-n{{position:absolute;left:100px;right:100px;height:{ROW}px;line-height:{ROW}px;text-align:center;direction:rtl;font-size:43px;font-weight:500;color:#121212;opacity:0;white-space:nowrap;}}
 """
 body = """
     <div id="cl-bg" class="full"></div>
-    <div id="cl-h" class="t">عملت مع جهات وعلامات تجارية</div>""" + "".join(f'<div id="cl-n{i}" class="cl-n" style="top:{410 + i * 132}px;font-size:{70 if len(nm) > 22 else 78}px">{nm}</div>' for i, (_, nm) in enumerate(cl))
-js = [blur_in('#cl-h', 0.1)]
+    <div id="cl-h" class="t">شركاء النجاح</div>""" + "".join(f'<div id="cl-n{i}" class="cl-n" style="top:{420 + i * ROW}px">{nm}</div>' for i, nm in enumerate(partners))
+js = [f"    tl.fromTo('#cl-h', {{clipPath: 'inset(0 0 0 100%)'}}, {{clipPath: 'inset(0 0 0 0%)', duration: 0.6, ease: 'expo.out'}}, 0.05);"]
+for i in range(len(partners)):
+    js.append(f"    tl.fromTo('#cl-n{i}', {{opacity: 0, y: 24}}, {{opacity: 0.22, y: 0, duration: 0.4, ease: 'expo.out'}}, {r(0.4 + i * 0.07)});")
 for i, c in enumerate(cc):
-    js.append(f"    tl.fromTo('#cl-n{i}', {{opacity: 0, y: 30}}, {{opacity: 0.18, y: 0, duration: 0.4, ease: 'expo.out'}}, {r(0.3 + i * 0.08)});")
-    js.append(f"    tl.to('#cl-n{i}', {{opacity: 1, color: '{ACCENT}', scale: 1.04, duration: 0.3, ease: 'expo.out'}}, {c});")
-    js.append(f"    tl.to('#cl-n{i}', {{scale: 1, duration: 0.3}}, {r(c + 0.3)});")
-    js.append(f"    tl.to('#cl-n{i}', {{color: '#121212', duration: 0.4}}, {r(c + 0.6)});")
+    js.append(f"    tl.to('#cl-n{i}', {{opacity: 1, color: '{ACCENT}', scale: 1.08, duration: 0.3, ease: 'expo.out'}}, {c});")
+    js.append(f"    tl.to('#cl-n{i}', {{color: '#121212', scale: 1, duration: 0.4}}, {r(c + 0.7)});")
     SFX.append((f"sfx-cl{i}", "tick.wav", t0 + c, 0.45))
-js.append(f"    tl.to('.cl-n', {{opacity: 0, x: -80, filter: 'blur(8px)', duration: 0.25, stagger: 0.03, ease: 'power3.in'}}, {r(D - 0.45)});")
+rest = r(min(D - 1.6, cc[-1] + 0.6))
+js.append(f"    tl.to({[f'#cl-n{i}' for i in range(len(spoken), len(partners))]!r}, {{opacity: 1, duration: 0.25, stagger: 0.06, ease: 'power2.out'}}, {rest});")
+SFX.append(("sfx-clrest", "swish.wav", t0 + rest, 0.4))
+js.append(f"    tl.to('.cl-n', {{opacity: 0, x: -80, filter: 'blur(8px)', duration: 0.25, stagger: 0.02, ease: 'power3.in'}}, {r(D - 0.5)});")
 js.append(blur_out('#cl-h', D - 0.3))
 scenes.append(scene("clients", D, css, body, "\n".join(js)))
 
 # ---------------------------------------------------------------- 4. PROJECT TYPES (designs fill the lower 62%)
 t0 = s("v4"); t_end = s("v5"); D = r(t_end - t0)
-pt = [("الهويات البصرية", "هويات بصرية", "#132019", "#C9A45C", "nor-hero", "50% 0%"),
-      ("واجهات وتجارب", "UI/UX", "#E4EEDB", "#1d3b1a", "matcha", "50% 50%"),
+pt = [("واجهات وتجارب", "UI/UX", "#E4EEDB", "#1d3b1a", "matcha", "50% 50%"),
       ("متاجر سلة", "سلة وزد", "#E7DCC8", "#3b2b14", "gold-page", "50% 0%"),
       ("مواقع WordPress", "WordPress", "#0E4C92", "#ffffff", "health-page", "50% 0%"),
       ("صفحات الهبوط", "صفحات هبوط", "#0E3F8E", "#ffffff", "sakan-page", "50% 0%"),
@@ -277,8 +282,7 @@ scenes.append(scene("projects", D, css, body, "\n".join(js)))
 # ---------------------------------------------------------------- 5. CONTENT (kinetic type)
 t0 = s("v5"); t_end = s("v6"); D = r(t_end - t0)
 ct = [("المحتوى التسويقي", "المحتوى التسويقي", "#4A0D12", "#fff"), ("التواصل الاجتماعي", "السوشال ميديا", "#0E3F8E", "#fff"),
-      ("المنشورات الإعلانية", "المنشورات الإعلانية", "#E7DCC8", "#3b2b14"), ("والمونتاج", "المونتاج", "#132019", "#C9A45C"),
-      ("والموشن", "الموشن جرافيك", ACCENT, "#fff")]
+      ("المنشورات الإعلانية", "المنشورات الإعلانية", "#E7DCC8", "#3b2b14"), ("والمونتاج", "المونتاج", "#132019", "#C9A45C")]
 kc = [cue("v5", k, t0) for k, *_ in ct]; kc[0] = min(kc[0], 0.6)
 css = """
 #ct-bg{background:#F5F4F1;}
@@ -365,34 +369,10 @@ for i, (nn, lab, st) in enumerate(stats):
 js.append(blur_out(['#nb-bar', '#nb-h'], D - 0.25))
 scenes.append(scene("numbers", D, css, body, "\n".join(js)))
 
-# ---------------------------------------------------------------- 8. PARTNERS (silent)
-t0 = r(e("v7") + 0.5); t_end = s("v8"); D = r(t_end - t0)
-partners = ["معهد أكاديمية أطوار العالي للتدريب", "جمعية الكوثر الصحية", "بيتزا لاب", "Smiley Dent", "أسرار الشوكولاتة", "جمعية مكنون",
-            "جامعة الطائف", "جامعة الملك عبدالعزيز", "جامعة الملك خالد", "مدرسة الأندلس", "كوفي أوبلند", "فندق بيات",
-            "المحامي عبدالعزيز البراك", "المؤسسة العامة للتدريب التقني والمهني", "الرمزان للذهب"]
-ROW = 96
-css = f"""
-#pa-bg{{background:#F5F4F1;}}
-#pa-h{{top:300px;font-size:104px;font-weight:700;color:#121212;}}
-#pa-win{{position:absolute;left:100px;right:100px;top:470px;height:780px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);mask-image:linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);}}
-#pa-list{{position:absolute;left:0;right:0;top:0;}}
-.pa{{height:{ROW}px;line-height:{ROW}px;text-align:center;direction:rtl;font-size:50px;font-weight:500;color:#121212;border-bottom:2px solid #e2e0da;white-space:nowrap;}}
-"""
-body = """
-    <div id="pa-bg" class="full"></div>
-    <div id="pa-h" class="t">شركاء النجاح</div>
-    <div id="pa-win" data-layout-allow-overflow><div id="pa-list">""" + "".join(f'<div class="pa" style="font-size:{44 if len(p) > 26 else 50}px">{p}</div>' for p in partners) + "</div></div>"
-travel = len(partners) * ROW - 780 + 160
-js = "\n".join([f"    tl.fromTo('#pa-h', {{clipPath: 'inset(0 0 0 100%)'}}, {{clipPath: 'inset(0 0 0 0%)', duration: 0.6, ease: 'expo.out'}}, 0.05);",
-    f"    tl.fromTo('#pa-list', {{y: 700}}, {{y: {-travel}, duration: {r(D - 0.3)}, ease: 'power1.inOut'}}, 0.1);",
-    blur_out(['#pa-h', '#pa-win'], D - 0.25)])
-scenes.append(scene("partners", D, css, body, js))
-SFX += [("sfx-pa", "swish.wav", t0 + 0.05, 0.5), ("sfx-pa2", "whoosh.wav", t0 + 0.1, 0.3)]
-
 # ---------------------------------------------------------------- 9. TRAINING + CERTIFICATES
 t0 = s("v8"); t_end = r(e("v8") + 0.3); D = r(t_end - t0)
 c_dev = cue("v8", "وتطوير", t0); c_cert = cue("v8", "وحصلت", t0)
-certs = ["Adobe Illustrator", "Adobe Photoshop", "Figma · UI/UX", "Adobe InDesign", "Adobe Premiere", "الهوية البصرية"]
+certs = ["Adobe Illustrator", "Adobe Photoshop", "Figma · UI/UX", "Adobe InDesign", "Adobe Premiere"]
 cstep = (D - c_cert - 0.5) / len(certs)
 css = """
 #tr-bg{background:#132019;}
