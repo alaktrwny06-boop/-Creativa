@@ -167,7 +167,7 @@ SFX += [("sfx-hi", "swish.wav", t0 + 0.1, 0.4), ("sfx-name", "swish.wav", t0 + m
 # ---------------------------------------------------------------- 2. JOURNEY (8 years + 5 stations, designs large)
 t0 = s("v2"); t_end = s("v3"); D = r(t_end - t0)
 stations = [("التصميم الجرافيكي", "تصميم جرافيكي", "gold-title", "50% 50%"), ("المواقع الإلكترونية", "مواقع إلكترونية", "health-page", "50% 0%"),
-            ("المتاجر الرقمية", "متاجر رقمية", "acacia-page", "50% 0%"), ("المنصات التعليمية", "منصات تعليمية", "matcha", "50% 50%"),
+            ("المتاجر الرقمية", "متاجر رقمية", "acacia-page", "50% 0%"), ("المنصات التعليمية", "منصات تعليمية", "atwar-page", "50% 0%"),
             ("تطبيقات الجوال", "تطبيقات الجوال", "somnium", "50% 50%")]
 cs_ = [cue("v2", k, t0) for k, *_ in stations]
 css = """
@@ -217,30 +217,30 @@ SFX += [("sfx-impact", "impact.wav", t0 + 0.15, 0.9), ("sfx-zoom2", "whoosh.wav"
 
 # ---------------------------------------------------------------- 3. SUCCESS PARTNERS (all, spoken ones light up)
 t0 = s("v3"); t_end = s("v4"); D = r(t_end - t0)
-partners = ["معهد أكاديمية أطوار العالي للتدريب", "جمعية الكوثر الصحية", "جمعية مكنون", "بيتزا لاب", "Smiley Dent", "أسرار الشوكولاتة",
-            "جامعة الطائف", "جامعة الملك عبدالعزيز", "جامعة الملك خالد", "مدرسة الأندلس", "كوفي أوبلند", "فندق بيات",
-            "المحامي عبدالعزيز البراك", "المؤسسة العامة للتدريب التقني والمهني", "الرمزان للذهب"]
-spoken = ["معهد أكاديمية أطوار", "جمعية الكوثر", "جمعية مكنون", "بيتزا لاب", "Smiley Dent", "أسرار الشوكولاتة"]
+partners = ["جمعية الكوثر الصحية", "جمعية مكنون", "بيتزا لاب", "Smiley Dent", "أسرار الشوكولاتة", "جامعة الطائف",
+            "جامعة الملك عبدالعزيز", "جامعة الملك خالد", "جامعة أمريكية", "شركة طيران", "مدرسة الأندلس", "كوفي أوبلند",
+            "فندق بيات", "المحامي عبدالعزيز البراك", "المؤسسة العامة للتدريب التقني والمهني", "الرميزان للذهب",
+            "د. مودة عبدالحكيم · مستشفى د. سليمان الحبيب"]
+spoken = ["جمعية الكوثر", "جمعية مكنون", "بيتزا لاب", "Smiley Dent", "أسرار الشوكولاتة", "جامعة الطائف", "جامعة الملك عبدالعزيز",
+          "جامعة الملك خالد", "جامعة أمريكية", "شركة طيران", "مدرسة الأندلس", "كوفي أوبلند", "فندق بيات", "المحامي",
+          "المؤسسة العامة", "الرميزان", "الدكتورة مودة"]
 cc = [cue("v3", k, t0) for k in spoken]
-ROW = 56
+ROW = 49
 css = f"""
 #cl-bg{{background:#F5F4F1;}}
 #cl-h{{top:300px;font-size:92px;font-weight:700;color:#121212;}}
-.cl-n{{position:absolute;left:100px;right:100px;height:{ROW}px;line-height:{ROW}px;text-align:center;direction:rtl;font-size:43px;font-weight:500;color:#121212;opacity:0;white-space:nowrap;}}
+.cl-n{{position:absolute;left:100px;right:100px;height:{ROW}px;line-height:{ROW}px;text-align:center;direction:rtl;font-size:39px;font-weight:500;color:#121212;opacity:0;white-space:nowrap;}}
 """
 body = """
     <div id="cl-bg" class="full"></div>
-    <div id="cl-h" class="t">شركاء النجاح</div>""" + "".join(f'<div id="cl-n{i}" class="cl-n" style="top:{420 + i * ROW}px">{nm}</div>' for i, nm in enumerate(partners))
+    <div id="cl-h" class="t">شركاء النجاح</div>""" + "".join(f'<div id="cl-n{i}" class="cl-n" style="top:{410 + i * ROW}px">{nm}</div>' for i, nm in enumerate(partners))
 js = [f"    tl.fromTo('#cl-h', {{clipPath: 'inset(0 0 0 100%)'}}, {{clipPath: 'inset(0 0 0 0%)', duration: 0.6, ease: 'expo.out'}}, 0.05);"]
 for i in range(len(partners)):
     js.append(f"    tl.fromTo('#cl-n{i}', {{opacity: 0, y: 24}}, {{opacity: 0.22, y: 0, duration: 0.4, ease: 'expo.out'}}, {r(0.4 + i * 0.07)});")
 for i, c in enumerate(cc):
     js.append(f"    tl.to('#cl-n{i}', {{opacity: 1, color: '{ACCENT}', scale: 1.08, duration: 0.3, ease: 'expo.out'}}, {c});")
-    js.append(f"    tl.to('#cl-n{i}', {{color: '#121212', scale: 1, duration: 0.4}}, {r(c + 0.7)});")
+    js.append(f"    tl.to('#cl-n{i}', {{color: '#121212', scale: 1, duration: 0.4}}, {r(c + 0.5)});")
     SFX.append((f"sfx-cl{i}", "tick.wav", t0 + c, 0.45))
-rest = r(min(D - 1.6, cc[-1] + 0.6))
-js.append(f"    tl.to({[f'#cl-n{i}' for i in range(len(spoken), len(partners))]!r}, {{opacity: 1, duration: 0.25, stagger: 0.06, ease: 'power2.out'}}, {rest});")
-SFX.append(("sfx-clrest", "swish.wav", t0 + rest, 0.4))
 js.append(f"    tl.to('.cl-n', {{opacity: 0, x: -80, filter: 'blur(8px)', duration: 0.25, stagger: 0.02, ease: 'power3.in'}}, {r(D - 0.5)});")
 js.append(blur_out('#cl-h', D - 0.3))
 scenes.append(scene("clients", D, css, body, "\n".join(js)))
@@ -369,45 +369,47 @@ for i, (nn, lab, st) in enumerate(stats):
 js.append(blur_out(['#nb-bar', '#nb-h'], D - 0.25))
 scenes.append(scene("numbers", D, css, body, "\n".join(js)))
 
-# ---------------------------------------------------------------- 9. TRAINING + CERTIFICATES
+# ---------------------------------------------------------------- 9. ADOBE + TRAINING + CERTIFICATES
 t0 = s("v8"); t_end = r(e("v8") + 0.3); D = r(t_end - t0)
-c_dev = cue("v8", "وتطوير", t0); c_cert = cue("v8", "وحصلت", t0)
-certs = ["Adobe Illustrator", "Adobe Photoshop", "Figma · UI/UX", "Adobe InDesign", "Adobe Premiere"]
-cstep = (D - c_cert - 0.5) / len(certs)
+c_tr = cue("v8", "وفي التدريب", t0); c_25 = cue("v8", "وحصلت", t0); c_6 = cue("v8", "و6", t0)
+apps = [("Ai", "#330000", "#FF9A00"), ("Ps", "#001E36", "#31A8FF"), ("Id", "#49021F", "#FF3366"), ("Pr", "#00005B", "#9999FF"), ("Lr", "#001E36", "#31A8FF"), ("Dn", "#062E2E", "#4DDCB8")]
 css = """
 #tr-bg{background:#132019;}
-#tr-a{top:330px;font-size:150px;font-weight:700;color:#C9A45C;}
-#tr-b{top:540px;font-size:50px;font-weight:300;color:#fff;}
-#tr-c{top:620px;font-size:50px;font-weight:300;color:#fff;}
-#tr-n{top:820px;font-size:110px;font-weight:700;color:#C9A45C;}
-#tr-roll{position:absolute;left:120px;right:120px;top:980px;height:110px;overflow:hidden;}
-.tr-r{position:absolute;left:0;right:0;top:0;text-align:center;font-size:70px;font-weight:500;color:#fff;line-height:110px;opacity:0;}
+#tr-a{top:300px;font-size:58px;font-weight:300;color:#fff;}
+#tr-b{top:380px;font-size:120px;font-weight:700;color:#C9A45C;direction:ltr;}
+#tr-apps{position:absolute;left:0;right:0;top:560px;display:flex;justify-content:center;gap:22px;direction:ltr;}
+.tr-ap{width:118px;height:118px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700;opacity:0;}
+#tr-t{top:740px;font-size:50px;font-weight:300;color:#fff;}
+#tr-n1{top:860px;font-size:150px;font-weight:700;color:#C9A45C;direction:ltr;}
+#tr-n1l{top:1040px;font-size:56px;font-weight:500;color:#fff;}
+#tr-n2{top:1130px;font-size:64px;font-weight:700;color:#fff;}
 """
 body = """
     <div id="tr-bg" class="full"></div>
-    <div id="tr-a" class="t">تدريب</div>
-    <div id="tr-b" class="t">على برامج التصميم</div>
-    <div id="tr-c" class="t">وتطوير المهارات الإبداعية</div>
-    <div id="tr-n" class="t">+18 شهادة ودورة</div>
-    <div id="tr-roll" data-layout-allow-overflow>""" + "".join(f'<div id="tr-r{i}" class="tr-r">{c}</div>' for i, c in enumerate(certs)) + "</div>"
-js = ["    tl.fromTo('#tr-bg', {opacity: 0}, {opacity: 1, duration: 0.3}, 0);",
-      "    tl.fromTo('#tr-a', {opacity: 0, scale: 1.3, filter: 'blur(12px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.4, ease: 'power4.out'}, 0.15);",
-      blur_in('#tr-b', 0.6), blur_in('#tr-c', c_dev), blur_in('#tr-n', c_cert, 0.25)]
-for i in range(len(certs)):
-    st = r(c_cert + 0.3 + i * cstep)
-    js.append(f"    tl.fromTo('#tr-r{i}', {{yPercent: 100, opacity: 0}}, {{yPercent: 0, opacity: 1, duration: 0.25, ease: 'power3.out'}}, {st});")
-    if i < len(certs) - 1:
-        js.append(f"    tl.to('#tr-r{i}', {{yPercent: -100, opacity: 0, duration: 0.2, ease: 'power3.in'}}, {r(st + cstep - 0.1)});")
-    SFX.append((f"sfx-tr{i}", "tick.wav", t0 + st, 0.35))
-js.append(blur_out(['#tr-a', '#tr-b', '#tr-c', '#tr-n', '#tr-roll'], D - 0.3))
+    <div id="tr-a" class="t">خبرة في برامج</div>
+    <div id="tr-b" class="t">Adobe</div>
+    <div id="tr-apps">""" + "".join(f'<div id="tr-ap{i}" class="tr-ap" style="background:{bg};color:{fg};border:4px solid {fg}">{a_}</div>' for i, (a_, bg, fg) in enumerate(apps)) + """</div>
+    <div id="tr-t" class="t">وتدريب على برامج التصميم</div>
+    <div id="tr-n1" class="t">+25</div>
+    <div id="tr-n1l" class="t">شهادة في التصميم</div>
+    <div id="tr-n2" class="t">و 6 شهادات تميّز</div>"""
+js = ["    tl.fromTo('#tr-bg', {opacity: 0}, {opacity: 1, duration: 0.3}, 0);", blur_in('#tr-a', 0.15),
+      "    tl.fromTo('#tr-b', {opacity: 0, scale: 1.3, filter: 'blur(12px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.4, ease: 'power4.out'}, 0.3);",
+      "    tl.fromTo('.tr-ap', {opacity: 0, y: 40, scale: 0.7}, {opacity: 1, y: 0, scale: 1, duration: 0.45, stagger: 0.09, ease: 'back.out(1.6)'}, 0.6);",
+      blur_in('#tr-t', c_tr),
+      f"    tl.fromTo('#tr-n1', {{opacity: 0, scale: 0.85, filter: 'blur(10px)'}}, {{opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.4, ease: 'expo.out'}}, {c_25});",
+      blur_in('#tr-n1l', c_25 + 0.15),
+      f"    tl.fromTo('#tr-n2', {{opacity: 0, scale: 1.2, filter: 'blur(10px)'}}, {{opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.35, ease: 'power4.out'}}, {c_6});",
+      blur_out(['#tr-a', '#tr-b', '#tr-apps', '#tr-t', '#tr-n1', '#tr-n1l', '#tr-n2'], D - 0.3)]
 scenes.append(scene("training", D, css, body, "\n".join(js)))
-SFX.append(("sfx-tr", "impact.wav", t0 + 0.2, 0.5))
+SFX += [("sfx-tr", "impact.wav", t0 + 0.3, 0.5), ("sfx-apps", "tick.wav", t0 + 0.6, 0.4), ("sfx-tt", "swish.wav", t0 + c_tr, 0.4),
+        ("sfx-25", "impact.wav", t0 + c_25, 0.55), ("sfx-6", "snap.wav", t0 + c_6, 0.5)]
 
 # ---------------------------------------------------------------- 10. WORKS (silent; designs full-width)
 t0 = r(e("v8") + 0.3); t_end = s("v9"); D = r(t_end - t0)
-works = [("acacia-page", "#4A0D12", "#fff", "محمصة أكاسيا"), ("gold-page", "#E7DCC8", "#3b2b14", "متجر ذهب وفضة"),
+works = [("atwar-page", "#FFFFFF", "#1F3B6E", "منصة أكاديمية أطوار العالي للتدريب"), ("acacia-page", "#4A0D12", "#fff", "محمصة أكاسيا"), ("gold-page", "#E7DCC8", "#3b2b14", "متجر ذهب وفضة"),
          ("sakan-page", "#0E3F8E", "#fff", "سكن العقارية"), ("noura-page", "#ECE7F3", "#3B2A5A", "متجر نورة البدران"),
-         ("nor-hero", "#132019", "#C9A45C", "NOR لتطوير الأعمال")]
+         ("noura-page", "#ECE7F3", "#3B2A5A", "متجر نورة البدران")][:5]
 ks = D / len(works)
 css = """
 .wk{position:absolute;inset:0;opacity:0;}
@@ -456,8 +458,38 @@ js.append(blur_out(['#ph-a', '#ph-b', '#ph-s', '.ph-w'], D - 0.35))
 scenes.append(scene("philosophy", D, css, body, "\n".join(js)))
 SFX += [("sfx-strike", "swish.wav", t0 + c_bal - 0.1, 0.5)]
 
+# ---------------------------------------------------------------- 11b. GROWTH
+t0 = s("v10"); t_end = s("v11"); D = r(t_end - t0)
+c_dip = cue("v10", "وأدرس", t0); c_ux = cue("v10", "وأواصل", t0)
+css = f"""
+#gr-bg{{background:#E4EEDB;}}
+#gr-a{{top:300px;font-size:120px;font-weight:700;color:#1d3b1a;}}
+#gr-b{{top:450px;font-size:50px;font-weight:300;color:#1d3b1a;}}
+.gr-card{{position:absolute;left:120px;right:120px;height:210px;border-radius:28px;background:#fff;opacity:0;}}
+.gr-k{{position:absolute;right:44px;top:34px;font-size:36px;font-weight:300;color:#1d3b1a;direction:rtl;}}
+.gr-v{{position:absolute;right:44px;top:84px;font-size:56px;font-weight:700;color:#1d3b1a;direction:rtl;}}
+.gr-bar{{position:absolute;left:44px;right:44px;bottom:30px;height:8px;border-radius:4px;background:#e3eadc;overflow:hidden;}}
+.gr-fill{{position:absolute;inset:0;background:{ACCENT};transform-origin:100% 50%;transform:scaleX(0);}}
+"""
+body = """
+    <div id="gr-bg" class="full"></div>
+    <div id="gr-a" class="t">أتعلّم باستمرار</div>
+    <div id="gr-b" class="t">طوّرت نفسي ومهاراتي</div>
+    <div id="gr-c1" class="gr-card" style="top:600px"><div class="gr-k">أدرس حالياً</div><div class="gr-v">دبلوم التصميم الجرافيكي</div><div class="gr-bar"><div id="gr-f1" class="gr-fill"></div></div></div>
+    <div id="gr-c2" class="gr-card" style="top:850px"><div class="gr-k">وأطوّر نفسي في</div><div class="gr-v" style="direction:ltr;right:44px">UI/UX Design</div><div class="gr-bar"><div id="gr-f2" class="gr-fill"></div></div></div>"""
+js = "\n".join(["    tl.fromTo('#gr-bg', {opacity: 0}, {opacity: 1, duration: 0.3}, 0);",
+    "    tl.fromTo('#gr-a', {opacity: 0, filter: 'blur(12px)', scale: 1.06}, {opacity: 1, filter: 'blur(0px)', scale: 1, duration: 0.35, ease: 'power4.out'}, 0.15);",
+    blur_in('#gr-b', 0.5),
+    f"    tl.fromTo('#gr-c1', {{opacity: 0, y: 80}}, {{opacity: 1, y: 0, duration: 0.5, ease: 'expo.out'}}, {c_dip});",
+    f"    tl.to('#gr-f1', {{scaleX: 0.7, duration: 1.2, ease: 'power2.out'}}, {r(c_dip + 0.3)});",
+    f"    tl.fromTo('#gr-c2', {{opacity: 0, y: 80}}, {{opacity: 1, y: 0, duration: 0.5, ease: 'expo.out'}}, {c_ux});",
+    f"    tl.to('#gr-f2', {{scaleX: 0.85, duration: 1.2, ease: 'power2.out'}}, {r(c_ux + 0.3)});",
+    blur_out(['#gr-a', '#gr-b', '#gr-c1', '#gr-c2'], D - 0.3)])
+scenes.append(scene("growth", D, css, body, js))
+SFX += [("sfx-gr", "swish.wav", t0 + 0.15, 0.45), ("sfx-gr1", "snap.wav", t0 + c_dip, 0.45), ("sfx-gr2", "snap.wav", t0 + c_ux, 0.45)]
+
 # ---------------------------------------------------------------- 12. END CARD
-t0 = s("v10"); D = r(e("v10") - t0 + 3.5)
+t0 = s("v11"); D = r(e("v11") - t0 + 3.5)
 css = f"""
 #en-bg{{background:#F5F4F1;}}
 #en-mark{{position:absolute;left:430px;top:330px;width:220px;height:220px;border-radius:56px;background:{ACCENT};display:flex;align-items:center;justify-content:center;}}
@@ -478,7 +510,7 @@ body = """
     <div id="en-line"></div>
     <div id="en-url" class="t">hlm-designer1.com</div>
     <div id="en-be" class="t">behance.net/hlmdesigner</div>"""
-c_me = cue("v10", "أصمم", t0)
+c_me = cue("v11", "أصمم", t0)
 js = "\n".join(["    tl.fromTo('#en-mark', {scale: 0.3, rotation: -12}, {scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(1.4)'}, 0);",
     "    tl.fromTo('#en-mark span', {opacity: 0}, {opacity: 1, duration: 0.2}, 0.2);",
     "    tl.fromTo('#en-name', {clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0% 0 0)', duration: 0.6, ease: 'expo.out'}, 0.3);",
