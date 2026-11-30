@@ -1,0 +1,71 @@
+<template>
+  <style>
+@font-face{font-family:'Plex Arabic';font-weight:300;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-300-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:500;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:700;src:url('assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-weight:300;src:url('assets/fonts/ibm-plex-sans-arabic-latin-300-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Plex Arabic';font-weight:500;src:url('assets/fonts/ibm-plex-sans-arabic-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Plex Arabic';font-weight:700;src:url('assets/fonts/ibm-plex-sans-arabic-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Plex Arabic',sans-serif;}
+.full{position:absolute;inset:0;}
+.t{position:absolute;left:120px;right:120px;text-align:center;direction:rtl;line-height:1.15;}
+.phone{position:absolute;width:540px;height:1110px;left:270px;border-radius:72px;border:16px solid #0d0d0d;background:#fff;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35);}
+.phone .pg{position:absolute;left:0;top:0;width:100%;display:block;}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+
+.tb{position:absolute;inset:0;}
+.tb .band{position:absolute;left:0;right:0;top:0;height:820px;}
+.tb .img{position:absolute;left:0;right:0;top:820px;bottom:0;overflow:hidden;}
+.tb .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%;}
+.tb .lab{top:380px;font-size:54px;font-weight:300;}
+.tb .wd{top:470px;font-weight:700;line-height:1.1;}
+</style>
+  <div id="root" data-composition-id="skills" data-width="1080" data-height="1920" data-layout-allow-overlap>
+
+    <div id="sk-0" class="tb" style="opacity:0"><div class="band" style="background:#E4EEDB"></div>
+      <div class="img"><img id="sk-0-img" src="assets/work/matcha.jpg" alt=""/></div>
+      <div id="sk-0-lab" class="t lab" style="color:#1d3b1a">واجهات وتجارب المستخدم</div><div id="sk-0-wd" class="t wd" style="color:#1d3b1a;font-size:210px">UI/UX</div></div>
+    <div id="sk-1" class="tb" style="opacity:0"><div class="band" style="background:#ECE7F3"></div>
+      <div class="img"><img id="sk-1-img" src="assets/work/noura.jpg" alt=""/></div>
+      <div id="sk-1-lab" class="t lab" style="color:#3B2A5A">متاجر إلكترونية</div><div id="sk-1-wd" class="t wd" style="color:#3B2A5A;font-size:190px">سلة وزد</div></div>
+    <div id="sk-2" class="tb" style="opacity:0"><div class="band" style="background:#0E4C92"></div>
+      <div class="img"><img id="sk-2-img" src="assets/work/health.jpg" alt=""/></div>
+      <div id="sk-2-lab" class="t lab" style="color:#ffffff">مواقع وصفحات هبوط</div><div id="sk-2-wd" class="t wd" style="color:#ffffff;font-size:160px">WordPress</div></div>
+    <div id="sk-3" class="tb" style="opacity:0"><div class="band" style="background:#132019"></div>
+      <div class="img"><img id="sk-3-img" src="assets/work/nor-hero.jpg" alt=""/></div>
+      <div id="sk-3-lab" class="t lab" style="color:#C9A45C">هويات بصرية</div><div id="sk-3-wd" class="t wd" style="color:#C9A45C;font-size:170px">Branding</div></div>
+    <div id="sk-4" class="tb" style="opacity:0"><div class="band" style="background:#3A2A33"></div>
+      <div class="img"><img id="sk-4-img" src="assets/work/fashion-laptop.jpg" alt=""/></div>
+      <div id="sk-4-lab" class="t lab" style="color:#ffffff">محتوى</div><div id="sk-4-wd" class="t wd" style="color:#ffffff;font-size:150px">سوشال ميديا</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#sk-0', {opacity: 0}, {opacity: 1, duration: 0.01}, 0.0);
+    tl.fromTo('#sk-0-img', {yPercent: 18, scale: 1.12}, {yPercent: 0, scale: 1.0, duration: 1.35, ease: 'expo.out'}, 0.0);
+    tl.fromTo('#sk-0-lab', {opacity: 0}, {opacity: 1, duration: 0.12}, 0.0);
+    tl.fromTo('#sk-0-wd', {opacity: 0, filter: 'blur(10px)', scale: 1.08}, {opacity: 1, filter: 'blur(0px)', scale: 1, duration: 0.25, ease: 'power4.out'}, 0.05);
+    tl.fromTo('#sk-1', {opacity: 0}, {opacity: 1, duration: 0.01}, 1.35);
+    tl.to('#sk-0', {opacity: 0, duration: 0.01}, 1.37);
+    tl.fromTo('#sk-1-img', {yPercent: 18, scale: 1.12}, {yPercent: 0, scale: 1.0, duration: 1.35, ease: 'expo.out'}, 1.35);
+    tl.fromTo('#sk-1-lab', {opacity: 0}, {opacity: 1, duration: 0.12}, 1.35);
+    tl.fromTo('#sk-1-wd', {opacity: 0, filter: 'blur(10px)', scale: 1.08}, {opacity: 1, filter: 'blur(0px)', scale: 1, duration: 0.25, ease: 'power4.out'}, 1.4);
+    tl.fromTo('#sk-2', {opacity: 0}, {opacity: 1, duration: 0.01}, 2.7);
+    tl.to('#sk-1', {opacity: 0, duration: 0.01}, 2.72);
+    tl.fromTo('#sk-2-img', {yPercent: 18, scale: 1.12}, {yPercent: 0, scale: 1.0, duration: 1.35, ease: 'expo.out'}, 2.7);
+    tl.fromTo('#sk-2-lab', {opacity: 0}, {opacity: 1, duration: 0.12}, 2.7);
+    tl.fromTo('#sk-2-wd', {opacity: 0, filter: 'blur(10px)', scale: 1.08}, {opacity: 1, filter: 'blur(0px)', scale: 1, duration: 0.25, ease: 'power4.out'}, 2.75);
+    tl.fromTo('#sk-3', {opacity: 0}, {opacity: 1, duration: 0.01}, 4.05);
+    tl.to('#sk-2', {opacity: 0, duration: 0.01}, 4.07);
+    tl.fromTo('#sk-3-img', {yPercent: 18, scale: 1.12}, {yPercent: 0, scale: 1.0, duration: 1.35, ease: 'expo.out'}, 4.05);
+    tl.fromTo('#sk-3-lab', {opacity: 0}, {opacity: 1, duration: 0.12}, 4.05);
+    tl.fromTo('#sk-3-wd', {opacity: 0, filter: 'blur(10px)', scale: 1.08}, {opacity: 1, filter: 'blur(0px)', scale: 1, duration: 0.25, ease: 'power4.out'}, 4.1);
+    tl.fromTo('#sk-4', {opacity: 0}, {opacity: 1, duration: 0.01}, 5.4);
+    tl.to('#sk-3', {opacity: 0, duration: 0.01}, 5.42);
+    tl.fromTo('#sk-4-img', {yPercent: 18, scale: 1.12}, {yPercent: 0, scale: 1.0, duration: 1.35, ease: 'expo.out'}, 5.4);
+    tl.fromTo('#sk-4-lab', {opacity: 0}, {opacity: 1, duration: 0.12}, 5.4);
+    tl.fromTo('#sk-4-wd', {opacity: 0, filter: 'blur(10px)', scale: 1.08}, {opacity: 1, filter: 'blur(0px)', scale: 1, duration: 0.25, ease: 'power4.out'}, 5.45);
+    tl.to('#sk-4', {opacity: 0, filter: 'blur(10px)', duration: 0.2, ease: 'power2.in'}, 6.53);
+    window.__timelines["skills"] = tl;
+  </script>
+</template>

@@ -1,45 +1,36 @@
 {
  "lines": {
   "v1": {
-   "start": 0.4,
-   "end": 1.4
+   "start": 0.35,
+   "end": 2.95
   },
   "v2": {
-   "start": 1.65,
-   "end": 3.25
+   "start": 3.15,
+   "end": 4.55
   },
   "v3": {
-   "start": 4.15,
-   "end": 6.35
+   "start": 5.15,
+   "end": 9.75
   },
   "v4": {
-   "start": 6.55,
-   "end": 9.15
+   "start": 10.1,
+   "end": 15.7
   },
   "v5": {
-   "start": 9.55,
-   "end": 12.35
+   "start": 16.05,
+   "end": 22.45
   },
   "v6": {
-   "start": 12.7,
-   "end": 15.9
+   "start": 22.8,
+   "end": 28.4
   },
   "v7": {
-   "start": 16.3,
-   "end": 21.5
+   "start": 28.75,
+   "end": 30.65
   },
   "v8": {
-   "start": 21.9,
-   "end": 25.5
-  },
-  "v9": {
-   "start": 25.9,
-   "end": 27.9
+   "start": 33.25,
+   "end": 37.85
   }
- },
- "music": {
-  "src": "assets/music/house-vibez.mp3",
-  "offset": 0,
-  "volume": 0.35
  }
 }
