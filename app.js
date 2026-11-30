@@ -1415,6 +1415,25 @@ function boot(fresh) {
 
 tickCountdown(); setInterval(tickCountdown, 1000);
 
+/* home-screen app: offline cache, and a hint on iPhone/iPad to add it to the home screen */
+if (!DESK && !HOST && /^https?:$/.test(location.protocol) && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+(function addToHomeHint() {
+  if (DESK || HOST) return;
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  let dismissed = false; try { dismissed = localStorage.getItem('darb1448:a2hs') === '1'; } catch (e) { /* ignore */ }
+  if (!ios || standalone || dismissed) return;
+  const box = document.createElement('div');
+  box.className = 'install-cta';
+  box.innerHTML = '<div><b>📲 خلّي دَرْب تطبيقًا على شاشتك الرئيسية</b><span>اضغطي زر المشاركة ⬆️ في الأعلى، ثم «إضافة إلى الشاشة الرئيسية»، ثم «إضافة». بعدها افتحيه من أيقونة الباص 🚌</span></div><button type="button" class="btn">فهمت</button>';
+  const where = document.querySelector('#sec-journey .hero-text');
+  if (!where) return;
+  where.appendChild(box);
+  box.querySelector('button').addEventListener('click', () => { box.remove(); try { localStorage.setItem('darb1448:a2hs', '1'); } catch (e) { /* ignore */ } });
+})();
+
 /* host hooks: a cloud store can hand back a newer saved journey after load */
 window.darbGetState = () => S;
 window.darbReplaceState = obj => {
