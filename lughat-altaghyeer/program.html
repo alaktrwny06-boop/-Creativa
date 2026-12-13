@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تفاصيل البرنامج | لغة التغيير</title>
+<meta name="description" content="تفاصيل البرنامج: الوصف، المميزات، وطريقة الاشتراك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+<section class="section" style="padding-top:2.5rem">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span aria-hidden="true">/</span><a href="programs.html">البرامج</a><span aria-hidden="true">/</span><span>[اسم البرنامج]</span></nav>
+    <div class="product">
+      <div class="product__gallery">
+        <div class="photo"><span class="photo__note">الصورة الرئيسية للبرنامج</span></div>
+        <div class="product__thumbs"><div class="photo photo--warm"></div><div class="photo"></div><div class="photo photo--warm"></div><div class="photo"></div></div>
+      </div>
+      <div class="product__info">
+        <span class="program-card__tag">[تصنيف البرنامج]</span>
+        <h1>[اسم البرنامج]</h1>
+        <p style="color:var(--navy-500)">[وصف مختصر للبرنامج: لمن هو؟ وش النتيجة اللي يساعد عليها؟ — يُكتب من لوحة سلة.]</p>
+        <div class="price-slot"><span>السعر:</span><strong>[يُسحب تلقائيًا من سلة]</strong></div>
+        <ul class="checklist">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>[ميزة ١ — مثال: مدة البرنامج]</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>[ميزة ٢ — مثال: طريقة المتابعة]</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>[ميزة ٣ — مثال: ما يشمله البرنامج]</span></li>
+        </ul>
+        <div class="buy-row">
+          <div class="qty" aria-label="الكمية"><button type="button" aria-label="زيادة">+</button><input value="1" aria-label="الكمية" inputmode="numeric"><button type="button" aria-label="إنقاص">−</button></div>
+          <button class="btn btn--primary" type="button" data-arrow>اشتركي الآن</button>
+        </div>
+        <p style="font-size:.88rem;color:var(--navy-500);margin-top:1rem">عندك سؤال قبل الاشتراك؟ <a href="contact.html" class="link-arrow">تواصلي معنا</a></p>
+      </div>
+    </div>
+    <div class="tabs">
+      <details open><summary>وصف البرنامج</summary><div class="answer">[الوصف الكامل من لوحة سلة.]</div></details>
+      <details><summary>لمن هذا البرنامج؟</summary><div class="answer">[الفئة المستهدفة.]</div></details>
+      <details><summary>كيف يتم البرنامج بعد الاشتراك؟</summary><div class="answer">[خطوات ما بعد الدفع: التواصل، التقييم الأولي، المتابعة.]</div></details>
+      <details><summary>التقييمات</summary><div class="answer">تظهر تقييمات العملاء الحقيقية هنا تلقائيًا من سلة.</div></details>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
