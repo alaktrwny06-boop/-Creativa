@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    font-feature-settings: 'kern';
+  }
+  ::selection {
+    background: #eae3d8;
+    color: #4b3b32;
+  }
+  :focus-visible {
+    outline: 2px solid #a58a72;
+    outline-offset: 2px;
+    border-radius: 10px;
+  }
+  input[type='checkbox'] {
+    accent-color: #4b3b32;
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-field border border-sand bg-white px-4 py-3 text-[15px] leading-7 text-ink placeholder:text-ink-faint/70 transition-[border,box-shadow] duration-200;
+  }
+  .field:hover {
+    @apply border-sand-deep;
+  }
+  .field:focus {
+    @apply border-mocha outline-none;
+    box-shadow: 0 0 0 4px rgba(165, 138, 114, 0.14);
+  }
+  .page {
+    @apply mx-auto max-w-6xl px-5 pb-16 pt-10 md:px-8 md:pt-16;
+  }
+  /* Writing surface: no box, just a ruled page */
+  .paper {
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(2.25rem - 1px), #eae3d8 calc(2.25rem - 1px), #eae3d8 2.25rem);
+    background-attachment: local;
+    line-height: 2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  body {
+    background: #fff;
+  }
+  .print-break {
+    break-before: page;
+  }
+  .avoid-break {
+    break-inside: avoid;
+  }
+}
