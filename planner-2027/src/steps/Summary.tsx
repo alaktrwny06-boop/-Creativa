@@ -3,6 +3,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { CATEGORIES, CLOSING_LINE, MONTHS, QUARTERS, VISION_QUESTIONS } from '../lib/content';
 import type { StepId } from '../lib/types';
 import { useStepNav } from '../lib/nav';
+import { isFramed } from '../lib/download';
 import { habitStats } from '../lib/habits';
 import { completion, usePlanner } from '../store/planner';
 import { Icon } from '../components/Icon';
@@ -33,8 +34,9 @@ export function Summary() {
       await exportPdf(docRef.current, 'my-2027-plan.pdf');
       toast({ message: 'تم تنزيل خطتك بصيغة PDF' });
     } catch (e) {
+      if ((e as { code?: string })?.code === 'declined') return;
       console.error(e);
-      toast({ message: 'تعذّر إنشاء ملف PDF. جرّب زر الطباعة واختر «حفظ بصيغة PDF».' });
+      toast({ message: isFramed ? 'تعذّر تنزيل ملف PDF من هذه الصفحة. افتح الموقع في المتصفح مباشرة وجرّب مرة أخرى.' : 'تعذّر إنشاء ملف PDF. جرّب زر الطباعة واختر «حفظ بصيغة PDF».' });
     } finally {
       setExporting(false);
     }
@@ -48,10 +50,12 @@ export function Summary() {
           <Download size={17} />
           {exporting ? 'جارٍ تجهيز الملف…' : 'تحميل PDF'}
         </Button>
-        <Button variant="secondary" onClick={() => window.print()}>
-          <Printer size={17} />
-          طباعة
-        </Button>
+        {!isFramed && (
+          <Button variant="secondary" onClick={() => window.print()}>
+            <Printer size={17} />
+            طباعة
+          </Button>
+        )}
         <Button variant="ghost" onClick={() => go('goals')} className="ms-auto">
           <Pencil size={16} />
           تعديل الأهداف

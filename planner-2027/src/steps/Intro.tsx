@@ -41,7 +41,7 @@ export function Intro() {
               if (error) setError('');
             }}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && name.trim()) window.location.hash = '/reflect';
+              if (e.key === 'Enter' && name.trim()) window.location.hash = 'reflect';
             }}
             placeholder="اسمك هنا"
             aria-invalid={!!error}

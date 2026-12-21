@@ -149,7 +149,7 @@ export function TopBar({ step, go }: { step: StepId; go: (s: StepId) => void }) 
                   transition={{ duration: 0.15 }}
                   className="absolute left-0 top-12 w-64 rounded-card border border-sand bg-white p-2 shadow-lift"
                 >
-                  <MenuItem icon={<Download size={16} />} onClick={() => { exportBackup(data); setMore(false); toast({ message: 'تم تنزيل نسخة احتياطية من خطتك' }); }}>
+                  <MenuItem icon={<Download size={16} />} onClick={async () => { setMore(false); try { await exportBackup(data); toast({ message: 'تم تنزيل نسخة احتياطية من خطتك' }); } catch (e) { if ((e as { code?: string })?.code !== 'declined') toast({ message: 'تعذّر تنزيل النسخة الاحتياطية في هذه الصفحة.' }); } }}>
                     تنزيل نسخة احتياطية
                   </MenuItem>
                   <MenuItem icon={<Upload size={16} />} onClick={() => fileRef.current?.click()}>

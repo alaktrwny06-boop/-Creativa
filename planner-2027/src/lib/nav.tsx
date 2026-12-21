@@ -29,7 +29,7 @@ export function useHashStep() {
     window.scrollTo({ top: 0 });
   }, [step]);
   const go = useCallback((s: StepId) => {
-    window.location.hash = `/${s}`;
+    window.location.hash = s;
   }, []);
   return { step, direction, go };
 }

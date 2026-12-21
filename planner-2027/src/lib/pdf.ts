@@ -1,5 +1,6 @@
 import { getFontEmbedCSS, toCanvas } from 'html-to-image';
 import { jsPDF } from 'jspdf';
+import { saveFile } from './download';
 
 /**
  * Renders each [data-pdf-section] of `root` to an image (the browser lays out the Arabic text itself,
@@ -87,14 +88,7 @@ export async function exportPdf(root: HTMLElement, filename: string) {
       }
       first = false;
     }
-    const url = URL.createObjectURL(pdf.output('blob'));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    await saveFile(filename, pdf.output('blob'));
   } finally {
     root.style.width = prevWidth;
     root.classList.remove('exporting');
