@@ -49,10 +49,10 @@ export function GoalForm({ categoryId, goal, example, onDone }: { categoryId: st
           maxLength={140}
         />
       </Field>
-      <Field label="لماذا يهمك هذا الهدف؟" htmlFor={`g-why-${idp}`} optional hint="السبب هو ما يعيدك للهدف حين يضعف الحماس.">
+      <Field label="لماذا يهمك هذا الهدف؟" htmlFor={`g-why-${idp}`} optional hint="السبب هو ما يعيدك إلى الهدف حين يضعف الحماس.">
         <AutoTextarea id={`g-why-${idp}`} minRows={2} value={why} onChange={(e) => setWhy(e.target.value)} placeholder="لأن…" />
       </Field>
-      <Field label="كيف ستعرف أنك حققته؟" htmlFor={`g-out-${idp}`} optional hint="نتيجة واضحة تقدر تقيسها.">
+      <Field label="كيف ستعرف أنك حققته؟" htmlFor={`g-out-${idp}`} optional hint="نتيجة واضحة يمكنك قياسها.">
         <AutoTextarea id={`g-out-${idp}`} minRows={2} value={outcome} onChange={(e) => setOutcome(e.target.value)} placeholder="في نهاية السنة سأكون…" />
       </Field>
       <div className="grid gap-6 sm:grid-cols-2">

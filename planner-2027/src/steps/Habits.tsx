@@ -1,16 +1,17 @@
-import { Check, ChevronLeft, ChevronRight, Flame, Pencil, Plus, Trash2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Flame, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { HABIT_ICONS, HABIT_SUGGESTIONS, MONTHS, WEEKDAYS, WEEKDAYS_SHORT } from '../lib/content';
 import type { Habit } from '../lib/types';
 import { habitStats } from '../lib/habits';
 import { usePlanner } from '../store/planner';
 import { StepHeader } from '../components/StepHeader';
+import { AppHeader } from '../app/AppHeader';
+import { HabitToggle } from '../components/HabitToggle';
 import { Icon } from '../components/Icon';
 import { StickerCheck } from '../components/Illustrations';
 import { Sheet, useToast } from '../components/Overlay';
 import { Button, EmptyState, Field, IconButton, TextInput } from '../components/ui';
 import { cx, fmt, startOfDay, toKey } from '../lib/utils';
-import { burst } from '../lib/celebrate';
 
 export function daysLabel(days: number[]) {
   if (days.length === 7) return 'كل يوم';
@@ -19,18 +20,22 @@ export function daysLabel(days: number[]) {
   return [...days].sort().map((d) => WEEKDAYS[d]).join('، ');
 }
 
-export function Habits() {
+export function Habits({ variant = 'step' }: { variant?: 'step' | 'tab' }) {
   const habits = usePlanner((s) => s.habits);
   const [editing, setEditing] = useState<Habit | 'new' | null>(null);
 
   return (
-    <div className="page">
-      <StepHeader step="habits" />
+    <div className={variant === 'tab' ? 'app-page' : 'page'}>
+      {variant === 'tab' ? (
+        <AppHeader title="العادات" subtitle="سجّل كل يوم: ✓ إن أنجزت العادة، و✗ إن لم تُنجزها." />
+      ) : (
+        <StepHeader step="habits" />
+      )}
       {habits.length === 0 ? (
         <EmptyState
           art={<StickerCheck className="w-14" />}
           title="ابدأ بعادة واحدة"
-          body="عادة صغيرة تلتزم بها أفضل من خمس تتركها بعد أسبوع. اختر شيئًا تقدر تفعله حتى في أكثر أيامك انشغالًا."
+          body="عادة صغيرة تلتزم بها خير من خمس تتركها بعد أسبوع. اختر شيئًا تستطيع فعله حتى في أكثر أيامك انشغالًا."
           action={
             <Button onClick={() => setEditing('new')}>
               <Plus size={17} />
@@ -40,7 +45,7 @@ export function Habits() {
         />
       ) : (
         <>
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className={cx('grid gap-5', variant === 'step' && 'lg:grid-cols-2')}>
             {habits.map((h) => (
               <HabitCard key={h.id} habit={h} onEdit={() => setEditing(h)} />
             ))}
@@ -104,24 +109,15 @@ function HabitCard({ habit, onEdit }: { habit: Habit; onEdit: () => void }) {
       <dl className="mt-6 grid grid-cols-3 gap-3">
         <Stat label="أيام متتالية" value={fmt(stats.streak)} icon={<Flame size={14} />} />
         <Stat label="نسبة الالتزام" value={`${fmt(stats.rate)}٪`} />
-        <Stat label="مرات الإنجاز" value={fmt(Object.keys(habit.log).length)} />
+        <Stat label="مرات الإنجاز" value={fmt(stats.total)} />
       </dl>
 
-      <button
-        type="button"
-        onClick={(e) => {
-          if (!stats.todayDone) burst(e.currentTarget);
-          toggle(habit.id, toKey(today));
-        }}
-        aria-pressed={stats.todayDone}
-        className={cx(
-          'mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full text-[14px] font-medium transition-all',
-          stats.todayDone ? 'bg-brand text-white' : 'border border-sand-deep text-cocoa hover:border-brand',
-        )}
-      >
-        {stats.todayDone ? <Check size={17} /> : <span className="h-4 w-4 rounded-full border-[1.5px] border-current" />}
-        {stats.todayDone ? 'أنجزتها اليوم' : stats.todayScheduled ? 'سجّل إنجاز اليوم' : 'اليوم ليس من أيامها، سجّل إن أنجزتها'}
-      </button>
+      <div className="mt-5">
+        <p className="mb-2 text-[13px] text-ink-muted">
+          {stats.today === true ? 'أنجزتها اليوم، أحسنت!' : stats.today === false ? 'سجّلت أنك لم تُنجزها اليوم.' : stats.todayScheduled ? 'هل أنجزتها اليوم؟' : 'اليوم ليس من أيامها، ويمكنك تسجيلها إن أنجزتها.'}
+        </p>
+        <HabitToggle habit={habit} size="lg" labels />
+      </div>
 
       <div className="mt-6 border-t border-sand pt-5">
         <div className="mb-3 flex items-center justify-between">
@@ -144,7 +140,9 @@ function HabitCard({ habit, onEdit }: { habit: Habit; onEdit: () => void }) {
           {cells.map((d, i) => {
             if (!d) return <span key={`e${i}`} />;
             const key = toKey(d);
-            const done = !!habit.log[key];
+            const state = habit.log[key];
+            const done = state === true;
+            const missed = state === false;
             const scheduled = habit.days.includes(d.getDay());
             const future = d > today;
             const isToday = d.getTime() === today.getTime();
@@ -154,23 +152,28 @@ function HabitCard({ habit, onEdit }: { habit: Habit; onEdit: () => void }) {
                 type="button"
                 disabled={future}
                 onClick={() => toggle(habit.id, key)}
-                aria-pressed={done}
-                aria-label={`${d.getDate()} ${MONTHS[d.getMonth()]}${done ? '، مُنجزة' : ''}`}
+                aria-label={`${d.getDate()} ${MONTHS[d.getMonth()]}${done ? '، أُنجزت' : missed ? '، لم تُنجز' : ''}`}
                 className={cx(
                   'relative mx-auto flex aspect-square w-full max-w-[40px] items-center justify-center rounded-full text-[12px] tabular-nums transition-colors',
                   done && scheduled && 'bg-brand text-white',
                   done && !scheduled && 'bg-sun text-cocoa',
-                  !done && scheduled && !future && 'text-ink hover:bg-sand-soft',
-                  !done && !scheduled && 'text-ink-faint/60 hover:bg-sand-soft',
+                  missed && 'bg-[#FDECEF] text-[#C2334D] line-through',
+                  state === undefined && scheduled && !future && 'text-ink hover:bg-sand-soft',
+                  state === undefined && !scheduled && 'text-ink-faint/60 hover:bg-sand-soft',
                   future && 'cursor-default text-ink-faint/40 hover:bg-transparent',
-                  isToday && !done && 'ring-1 ring-brand',
+                  isToday && state === undefined && 'ring-1 ring-brand',
                 )}
               >
                 {d.getDate()}
-                {scheduled && !done && !future && !isToday && d >= started && <span className="absolute bottom-1 h-0.5 w-0.5 rounded-full bg-mocha" aria-hidden />}
+                {scheduled && state === undefined && !future && !isToday && d >= started && <span className="absolute bottom-1 h-0.5 w-0.5 rounded-full bg-mocha" aria-hidden />}
               </button>
             );
           })}
+        </div>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-ink-faint">
+          <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-brand" />أُنجزت ✓</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#F4B5C0]" />لم تُنجز ✗</span>
+          <span>اضغط على أي يوم لتغيير حالته.</span>
         </div>
       </div>
     </article>

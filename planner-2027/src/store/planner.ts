@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { BoardItem, Goal, Habit, PlannerData, Quarter, StepId, Task } from '../lib/types';
+import type { BoardItem, Goal, Habit, PlannerData, Quarter, StepId, Task, Todo } from '../lib/types';
 import { REFLECTION_QUESTIONS, VISION_QUESTIONS } from '../lib/content';
 import { uid } from '../lib/utils';
 
@@ -28,9 +28,17 @@ interface Actions {
 
   addHabit: (h: Omit<Habit, 'id' | 'createdAt' | 'log'>) => void;
   updateHabit: (id: string, patch: Partial<Habit>) => void;
+  /** cycles a day: not recorded → ✓ → ✗ → not recorded */
   toggleHabitDay: (id: string, key: string) => void;
+  setHabitDay: (id: string, key: string, value: boolean | null) => void;
   removeHabit: (id: string) => { habit: Habit; index: number } | null;
   restoreHabit: (habit: Habit, index: number) => void;
+
+  addTodo: (t: Pick<Todo, 'title' | 'period' | 'date'>) => string;
+  updateTodo: (id: string, patch: Partial<Todo>) => void;
+  toggleTodo: (id: string) => boolean;
+  removeTodo: (id: string) => { todo: Todo; index: number } | null;
+  restoreTodo: (todo: Todo, index: number) => void;
 
   importData: (d: PlannerData) => void;
   reset: () => void;
@@ -44,6 +52,7 @@ const initial: PlannerData = {
   board: [],
   habits: [],
   letter: '',
+  todos: [],
   visited: [],
   updatedAt: Date.now(),
 };
@@ -119,8 +128,19 @@ export const usePlanner = create<PlannerData & Actions>()(
             habits: get().habits.map((h) => {
               if (h.id !== id) return h;
               const log = { ...h.log };
-              if (log[key]) delete log[key];
+              if (log[key] === true) log[key] = false;
+              else if (log[key] === false) delete log[key];
               else log[key] = true;
+              return { ...h, log };
+            }),
+          }),
+        setHabitDay: (id, key, value) =>
+          touch({
+            habits: get().habits.map((h) => {
+              if (h.id !== id) return h;
+              const log = { ...h.log };
+              if (value === null) delete log[key];
+              else log[key] = value;
               return { ...h, log };
             }),
           }),
@@ -132,6 +152,32 @@ export const usePlanner = create<PlannerData & Actions>()(
           return { habit, index };
         },
         restoreHabit: (habit, index) => touch({ habits: insertAt(get().habits, habit, index) }),
+
+        addTodo: (t) => {
+          const id = uid();
+          touch({ todos: [...get().todos, { ...t, id, done: false, createdAt: Date.now() }] });
+          return id;
+        },
+        updateTodo: (id, patch) => touch({ todos: get().todos.map((t) => (t.id === id ? { ...t, ...patch } : t)) }),
+        toggleTodo: (id) => {
+          let nowDone = false;
+          touch({
+            todos: get().todos.map((t) => {
+              if (t.id !== id) return t;
+              nowDone = !t.done;
+              return { ...t, done: nowDone, doneAt: nowDone ? Date.now() : undefined };
+            }),
+          });
+          return nowDone;
+        },
+        removeTodo: (id) => {
+          const index = get().todos.findIndex((t) => t.id === id);
+          if (index < 0) return null;
+          const todo = get().todos[index];
+          touch({ todos: get().todos.filter((t) => t.id !== id) });
+          return { todo, index };
+        },
+        restoreTodo: (todo, index) => touch({ todos: insertAt(get().todos, todo, index) }),
 
         importData: (d) => set({ ...initial, ...d, updatedAt: Date.now() }),
         reset: () => set({ ...initial, updatedAt: Date.now() }),
@@ -149,6 +195,7 @@ export const usePlanner = create<PlannerData & Actions>()(
         board: s.board,
         habits: s.habits,
         letter: s.letter,
+        todos: s.todos,
         visited: s.visited,
         updatedAt: s.updatedAt,
       }),

@@ -36,6 +36,9 @@
     @apply border-brand outline-none;
     box-shadow: 0 0 0 4px rgba(137, 66, 254, 0.14);
   }
+  .app-page {
+    @apply mx-auto w-full max-w-2xl px-5 md:px-8;
+  }
   .page {
     @apply mx-auto max-w-6xl px-5 pb-16 pt-10 md:px-8 md:pt-16;
   }
@@ -70,4 +73,30 @@
   .avoid-break {
     break-inside: avoid;
   }
+}
+
+/* ---------- app feel ---------- */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+@media (pointer: coarse) {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  input,
+  textarea,
+  [contenteditable] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+html.native body {
+  overscroll-behavior-y: none;
+}
+input[type='date'] {
+  min-height: 3rem;
+  -webkit-appearance: none;
 }

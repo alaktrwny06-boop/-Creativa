@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { X } from 'lucide-react';
+import { Check, Sparkles, X } from 'lucide-react';
+import { cx } from '../lib/utils';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Button, IconButton, useOnEscape } from './ui';
 
@@ -115,6 +116,8 @@ export function ConfirmDialog({ open, title, body, confirmLabel, onConfirm, onCl
 interface Toast {
   id: number;
   message: string;
+  /** a celebratory card for positive phrases */
+  tone?: 'cheer' | 'gentle';
   action?: { label: string; run: () => void };
 }
 const ToastCtx = createContext<(t: Omit<Toast, 'id'>) => void>(() => {});
@@ -125,14 +128,33 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const push = useCallback((t: Omit<Toast, 'id'>) => {
     const id = Date.now() + Math.random();
     setToasts((s) => [...s.slice(-2), { ...t, id }]);
-    setTimeout(() => setToasts((s) => s.filter((x) => x.id !== id)), 5000);
+    setTimeout(() => setToasts((s) => s.filter((x) => x.id !== id)), t.tone ? 3200 : 5000);
   }, []);
   return (
     <ToastCtx.Provider value={push}>
       {children}
-      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-[70] flex flex-col items-center gap-2 px-4 md:bottom-8">
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(6.75rem+env(safe-area-inset-bottom))] z-[70] flex flex-col items-center gap-2 px-4">
         <AnimatePresence>
-          {toasts.map((t) => (
+          {toasts.map((t) =>
+            t.tone ? (
+              <motion.div
+                key={t.id}
+                layout
+                initial={{ opacity: 0, y: 24, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 10, scale: 0.96 }}
+                transition={{ type: 'spring', stiffness: 380, damping: 24 }}
+                className={cx(
+                  'pointer-events-auto flex max-w-sm items-center gap-3 rounded-[22px] py-3 pe-5 ps-3 text-[14px] font-medium shadow-[0_18px_40px_-18px_rgba(137,66,254,0.6)]',
+                  t.tone === 'cheer' ? 'bg-brand text-white' : 'border border-sand bg-white text-cocoa',
+                )}
+              >
+                <span className={cx('flex h-9 w-9 shrink-0 items-center justify-center rounded-full', t.tone === 'cheer' ? 'bg-sun text-cocoa' : 'bg-brand-tint text-brand')}>
+                  {t.tone === 'cheer' ? <Check size={18} strokeWidth={3} /> : <Sparkles size={17} />}
+                </span>
+                <span className="leading-6">{t.message}</span>
+              </motion.div>
+            ) : (
             <motion.div
               key={t.id}
               layout
@@ -155,7 +177,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 </button>
               )}
             </motion.div>
-          ))}
+            ),
+          )}
         </AnimatePresence>
       </div>
     </ToastCtx.Provider>

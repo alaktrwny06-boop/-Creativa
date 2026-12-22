@@ -60,7 +60,7 @@ export function Intro() {
         <aside className="rounded-panel border border-sand bg-white/70 p-7 backdrop-blur md:p-9">
           <Illustration name="intro" className="-mt-2 mb-4 w-36" />
           <h2 className="text-[15px] font-medium text-cocoa">ما ينتظرك في الرحلة</h2>
-          <p className="mt-1 text-[13px] text-ink-faint">ثماني محطات، تقدر تتخطى أي سؤال وترجع له متى شئت.</p>
+          <p className="mt-1 text-[13px] text-ink-faint">ثماني محطات، ويمكنك تخطّي أي سؤال والعودة إليه متى شئت.</p>
           <ol className="mt-6 space-y-0">
             {journey.map((s, i) => (
               <li key={s.id} className="relative flex gap-4 pb-5 last:pb-0">

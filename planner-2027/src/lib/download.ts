@@ -1,7 +1,18 @@
+import { isNative, shareFileNative } from './native';
+
 type Downloads = { save: (r: { filename: string; data: Blob }) => Promise<unknown> };
 type ClaudeHost = { use: (name: string) => Promise<unknown> };
 
 /** True when the page runs inside another frame (e.g. a hosted preview), where print may be blocked. */
+export const canPrint = (() => {
+  if (isNative) return false;
+  try {
+    return window.self === window.top;
+  } catch {
+    return false;
+  }
+})();
+
 export const isFramed = (() => {
   try {
     return window.self !== window.top;
@@ -15,6 +26,10 @@ export const isFramed = (() => {
  * so it uses the host's `downloads` capability; everywhere else, a normal link download.
  */
 export async function saveFile(filename: string, blob: Blob) {
+  if (isNative) {
+    await shareFileNative(filename, blob);
+    return;
+  }
   const host = (window as unknown as { claude?: ClaudeHost }).claude;
   if (host?.use) {
     const downloads = (await host.use('downloads')) as Downloads | null;

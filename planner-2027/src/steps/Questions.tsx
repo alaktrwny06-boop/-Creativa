@@ -122,7 +122,7 @@ function QuestionFlow({ step, section, questions, finalLabel }: { step: StepId; 
                 className="paper mt-6 !rounded-none !border-0 !border-b !border-sand !bg-transparent !px-0 !py-0 text-[17px] !shadow-none"
               />
               <div className="mt-3 flex items-center justify-between text-[12px] text-ink-faint">
-                <span>{value.trim() ? `${fmt(wordCount(value))} كلمة` : 'السؤال اختياري، تقدر تتخطاه'}</span>
+                <span>{value.trim() ? `${fmt(wordCount(value))} كلمة` : 'السؤال اختياري، ويمكنك تخطّيه'}</span>
                 {i > 0 && (
                   <button type="button" className="hover:text-cocoa" onClick={() => move(i - 1)}>
                     السؤال السابق

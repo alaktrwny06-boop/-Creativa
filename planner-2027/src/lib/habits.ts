@@ -12,7 +12,7 @@ export function habitStats(h: Habit, today = new Date()) {
   for (let i = 0; i < 400; i++) {
     const d = new Date(t.getTime() - i * DAY);
     if (!isScheduled(d)) continue;
-    const done = !!h.log[toKey(d)];
+    const done = h.log[toKey(d)] === true;
     if (done) streak++;
     else if (i === 0) continue;
     else break;
@@ -31,10 +31,21 @@ export function habitStats(h: Habit, today = new Date()) {
   for (let d = new Date(start); d <= t; d = new Date(d.getTime() + DAY)) {
     if (!isScheduled(d)) continue;
     scheduled++;
-    if (h.log[toKey(d)]) done++;
+    if (h.log[toKey(d)] === true) done++;
   }
   // don't penalise today if it isn't done yet
-  if (isScheduled(t) && !h.log[toKey(t)] && scheduled > 0) scheduled--;
+  if (isScheduled(t) && h.log[toKey(t)] === undefined && scheduled > 0) scheduled--;
   const rate = scheduled ? Math.round((done / scheduled) * 100) : 0;
-  return { streak, rate, done, scheduled, todayScheduled: isScheduled(t), todayDone: !!h.log[toKey(t)] };
+  const values = Object.values(h.log);
+  return {
+    streak,
+    rate,
+    done,
+    scheduled,
+    total: values.filter((v) => v === true).length,
+    missed: values.filter((v) => v === false).length,
+    todayScheduled: isScheduled(t),
+    today: h.log[toKey(t)] as boolean | undefined,
+    todayDone: h.log[toKey(t)] === true,
+  };
 }

@@ -1,17 +1,23 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { STEPS } from './content';
-import type { StepId } from './types';
+import type { Route, StepId } from './types';
 
-const VALID: StepId[] = ['welcome', ...STEPS.map((s) => s.id)];
+export const TAB_ROUTES: Route[] = ['today', 'tasks', 'tracker', 'journey', 'summary'];
+const VALID: Route[] = ['welcome', ...TAB_ROUTES, ...STEPS.map((s) => s.id)];
 const LAST_KEY = 'planner-2027:last-step';
+const ONBOARDED = 'planner-2027:onboarded';
 
-function readHash(): StepId {
-  const h = window.location.hash.replace(/^#\/?/, '') as StepId;
-  return VALID.includes(h) ? h : 'welcome';
+export const isTab = (r: Route) => TAB_ROUTES.includes(r);
+
+/** First open → welcome; afterwards the app opens on «اليوم». */
+function readHash(): Route {
+  const h = window.location.hash.replace(/^#\/?/, '') as Route;
+  if (VALID.includes(h)) return h;
+  return localStorage.getItem(ONBOARDED) ? 'today' : 'welcome';
 }
 
 export function useHashStep() {
-  const [step, setStep] = useState<StepId>(readHash);
+  const [step, setStep] = useState<Route>(readHash);
   const [direction, setDirection] = useState(1);
   useEffect(() => {
     const onHash = () => {
@@ -25,10 +31,11 @@ export function useHashStep() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
   useEffect(() => {
-    if (step !== 'welcome') localStorage.setItem(LAST_KEY, step);
+    if (step !== 'welcome') localStorage.setItem(ONBOARDED, '1');
+    if (STEPS.some((s) => s.id === step)) localStorage.setItem(LAST_KEY, step);
     window.scrollTo({ top: 0 });
   }, [step]);
-  const go = useCallback((s: StepId) => {
+  const go = useCallback((s: Route) => {
     window.location.hash = s;
   }, []);
   return { step, direction, go };
@@ -36,7 +43,7 @@ export function useHashStep() {
 
 export const lastVisitedStep = (): StepId | null => {
   const v = localStorage.getItem(LAST_KEY) as StepId | null;
-  return v && VALID.includes(v) ? v : null;
+  return v && STEPS.some((s) => s.id === v) ? v : null;
 };
 
 /* Steps with inner sub-steps (question flows) can intercept the footer's next/back. */
@@ -49,11 +56,11 @@ interface NavCtx {
   register: (h: Handlers | null) => void;
   handlers: React.MutableRefObject<Handlers | null>;
   nextLabel?: string;
-  go: (s: StepId) => void;
+  go: (s: Route) => void;
 }
 const Ctx = createContext<NavCtx | null>(null);
 
-export function StepNavProvider({ children, go }: { children: ReactNode; go: (s: StepId) => void }) {
+export function StepNavProvider({ children, go }: { children: ReactNode; go: (s: Route) => void }) {
   const handlers = useRef<Handlers | null>(null);
   const [nextLabel, setNextLabel] = useState<string | undefined>();
   const register = useCallback((h: Handlers | null) => {

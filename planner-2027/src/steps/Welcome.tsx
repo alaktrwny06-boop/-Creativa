@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { lastVisitedStep } from '../lib/nav';
-import type { StepId } from '../lib/types';
+import type { Route } from '../lib/types';
 import { completion, usePlanner } from '../store/planner';
 import { Button } from '../components/ui';
 import { YearRuler } from '../components/YearRuler';
@@ -11,7 +11,7 @@ import { fmt } from '../lib/utils';
 
 const DIGITS = ['2', '0', '2', '7'];
 
-export function Welcome({ go }: { go: (s: StepId) => void }) {
+export function Welcome({ go }: { go: (s: Route) => void }) {
   const data = usePlanner();
   const reduce = useReducedMotion();
   const pct = completion(data);
@@ -24,7 +24,7 @@ export function Welcome({ go }: { go: (s: StepId) => void }) {
       : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { delay, duration: 0.7, ease: [0.2, 0.7, 0.2, 1] } };
 
   return (
-    <div className="relative flex min-h-dvh flex-col overflow-hidden">
+    <div className="relative flex min-h-dvh flex-col overflow-hidden pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 py-8 md:px-10 md:py-10">
         <motion.div {...fade(0.1)} className="flex items-center justify-between gap-4">
           <Logo className="w-[132px] md:w-[168px]" />
@@ -47,8 +47,8 @@ export function Welcome({ go }: { go: (s: StepId) => void }) {
                 <ArrowLeft size={18} />
               </Button>
               {returning && (
-                <Button size="lg" variant="ghost" onClick={() => go('summary')}>
-                  عرض خطتي
+                <Button size="lg" variant="ghost" onClick={() => go('today')}>
+                  الصفحة الرئيسية
                 </Button>
               )}
             </motion.div>

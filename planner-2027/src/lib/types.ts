@@ -40,8 +40,21 @@ export interface Habit {
   icon: string;
   /** weekdays 0 (Sunday) – 6 (Saturday) */
   days: number[];
-  /** yyyy-mm-dd -> true */
-  log: Record<string, true>;
+  /** yyyy-mm-dd -> true (done ✓) or false (missed ✗); absent = not recorded */
+  log: Record<string, boolean>;
+  createdAt: number;
+}
+
+export type TaskPeriod = 'daily' | 'weekly' | 'monthly';
+
+/** A to-do in the daily / weekly / monthly lists. `date` is its due date (yyyy-mm-dd). */
+export interface Todo {
+  id: string;
+  title: string;
+  period: TaskPeriod;
+  date: string;
+  done: boolean;
+  doneAt?: number;
   createdAt: number;
 }
 
@@ -65,6 +78,11 @@ export interface PlannerData {
   board: BoardItem[];
   habits: Habit[];
   letter: string;
+  todos: Todo[];
   visited: StepId[];
   updatedAt: number;
 }
+
+/** App tabs, in addition to the journey steps. */
+export type TabId = 'today' | 'tasks' | 'tracker' | 'journey' | 'summary';
+export type Route = StepId | Exclude<TabId, 'summary'>;

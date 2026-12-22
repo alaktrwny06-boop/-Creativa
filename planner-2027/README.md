@@ -35,3 +35,7 @@ src/
   steps/             صفحة لكل محطة
   components/        عناصر الواجهة المشتركة
 ```
+
+## تطبيق iOS
+
+المشروع مجهّز للنشر على App Store عبر Capacitor. الخطوات كاملة في [IOS-PUBLISH.md](IOS-PUBLISH.md).

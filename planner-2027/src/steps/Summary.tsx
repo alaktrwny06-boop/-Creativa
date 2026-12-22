@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { CATEGORIES, CLOSING_LINE, MONTHS, QUARTERS, VISION_QUESTIONS } from '../lib/content';
 import type { StepId } from '../lib/types';
 import { useStepNav } from '../lib/nav';
-import { isFramed } from '../lib/download';
+import { canPrint, isFramed } from '../lib/download';
 import { habitStats } from '../lib/habits';
 import { completion, usePlanner } from '../store/planner';
 import { Icon } from '../components/Icon';
@@ -12,7 +12,7 @@ import { Button } from '../components/ui';
 import { YearRuler } from '../components/YearRuler';
 import { Logo } from '../components/Logo';
 import { Illustration } from '../components/Illustrations';
-import { burst } from '../lib/celebrate';
+import { burst, firstTime } from '../lib/celebrate';
 import { TileContent, sizeClass } from '../components/BoardTile';
 import { PriorityTag } from './Goals';
 import { daysLabel } from './Habits';
@@ -25,6 +25,7 @@ export function Summary() {
   const docRef = useRef<HTMLDivElement>(null);
   const [exporting, setExporting] = useState(false);
   useEffect(() => {
+    if (!firstTime('summary-visit')) return;
     const t = setTimeout(() => burst(null, true), 500);
     return () => clearTimeout(t);
   }, []);
@@ -39,25 +40,25 @@ export function Summary() {
     try {
       const { exportPdf } = await import('../lib/pdf');
       await exportPdf(docRef.current, 'my-2027-plan.pdf');
-      toast({ message: 'تم تنزيل خطتك بصيغة PDF' });
+      toast({ message: 'تم حفظ خطتك بصيغة PDF' });
     } catch (e) {
       if ((e as { code?: string })?.code === 'declined') return;
       console.error(e);
-      toast({ message: isFramed ? 'تعذّر تنزيل ملف PDF من هذه الصفحة. افتح الموقع في المتصفح مباشرة وجرّب مرة أخرى.' : 'تعذّر إنشاء ملف PDF. جرّب زر الطباعة واختر «حفظ بصيغة PDF».' });
+      toast({ message: isFramed ? 'تعذّر تنزيل ملف PDF من هذه الصفحة. افتحها في المتصفح مباشرة وحاول مرة أخرى.' : 'تعذّر إنشاء ملف PDF، حاول مرة أخرى.' });
     } finally {
       setExporting(false);
     }
   };
 
   return (
-    <div className="page !pt-8 md:!pt-12 print:!p-0">
+    <div className="page !pt-6 md:!pt-12 print:!p-0">
       {/* actions */}
       <div className="mx-auto mb-8 flex max-w-4xl flex-wrap items-center gap-2 print:hidden">
         <Button onClick={downloadPdf} disabled={exporting}>
           <Download size={17} />
           {exporting ? 'جارٍ تجهيز الملف…' : 'تحميل PDF'}
         </Button>
-        {!isFramed && (
+        {canPrint && (
           <Button variant="secondary" onClick={() => window.print()}>
             <Printer size={17} />
             طباعة
@@ -95,7 +96,7 @@ export function Summary() {
         </section>
 
         {/* vision */}
-        <DocSection title="رؤيتي لعام 2027" step="vision" go={go} empty={!visionAnswers.length} emptyText="لم تكتب رؤيتك بعد. خمسة أسئلة قصيرة تساعدك ترى السنة بوضوح.">
+        <DocSection title="رؤيتي لعام 2027" step="vision" go={go} empty={!visionAnswers.length} emptyText="لم تكتب رؤيتك بعد. خمسة أسئلة قصيرة تساعدك على رؤية السنة بوضوح.">
           <div className="grid gap-x-10 gap-y-7 md:grid-cols-2">
             {visionAnswers.map((q) => (
               <div key={q.id} className="avoid-break">
@@ -227,7 +228,7 @@ export function Summary() {
       </div>
 
       <div className="mx-auto mt-4 flex max-w-4xl flex-col items-center gap-3 border-t border-sand pt-10 text-center print:hidden">
-        <p className="text-[14px] text-ink-muted">خطتك محفوظة على هذا الجهاز. ارجع لها متى شئت وعدّل ما تحتاج.</p>
+        <p className="text-[14px] text-ink-muted">خطتك محفوظة على هذا الجهاز. ارجع إليها متى شئت، وعدّل ما تحتاج إليه.</p>
         <div className="flex flex-wrap justify-center gap-2">
           <Button variant="secondary" onClick={() => go('goals')}>
             الرجوع إلى أهدافي

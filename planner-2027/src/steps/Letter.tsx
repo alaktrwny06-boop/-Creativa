@@ -4,7 +4,7 @@ import { StepHeader } from '../components/StepHeader';
 import { AutoTextarea } from '../components/ui';
 import { fmt, wordCount } from '../lib/utils';
 
-const STARTERS = ['أنا فخور بك لأن…', 'أتمنى أنك ما زلت…', 'تذكّر اليوم الذي…', 'سامح نفسك على…', 'شكرًا لأنك لم تستسلم حين…'];
+const STARTERS = ['أنا فخور بك لأن…', 'أتمنى أن تكون ما زلت…', 'تذكّر اليوم الذي…', 'سامح نفسك على…', 'شكرًا لأنك لم تستسلم حين…'];
 
 export function Letter() {
   const letter = usePlanner((s) => s.letter);

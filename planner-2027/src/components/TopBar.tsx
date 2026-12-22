@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, ChevronDown, Download, MoreHorizontal, RotateCcw, Upload } from 'lucide-react';
+import { Check, ChevronDown, Download, MoreHorizontal, RotateCcw, Upload, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { STEPS } from '../lib/content';
-import type { StepId } from '../lib/types';
+import type { Route, StepId } from '../lib/types';
 import { completion, stepScores, usePlanner } from '../store/planner';
 import { cx, fmt } from '../lib/utils';
 import { YearRuler } from './YearRuler';
@@ -47,7 +47,7 @@ function SaveIndicator() {
   );
 }
 
-export function TopBar({ step, go }: { step: StepId; go: (s: StepId) => void }) {
+export function TopBar({ step, go }: { step: StepId; go: (s: Route) => void }) {
   const data = usePlanner();
   const pct = completion(data);
   const scores = stepScores(data);
@@ -61,9 +61,9 @@ export function TopBar({ step, go }: { step: StepId; go: (s: StepId) => void }) 
   const toast = useToast();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-sand/70 bg-cream/85 backdrop-blur-md print:hidden">
+    <header className="sticky top-0 z-40 border-b border-sand/70 bg-cream/85 pt-[env(safe-area-inset-top)] backdrop-blur-md print:hidden">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 md:px-8">
-        <button type="button" onClick={() => go('welcome')} className="flex items-center gap-2 rounded-xl" aria-label="بدء، العودة إلى البداية">
+        <button type="button" onClick={() => go('journey')} className="flex items-center gap-2 rounded-xl" aria-label="بدء، العودة إلى رحلتي">
           <LogoMark className="h-8 w-8" />
           <span className="font-display text-[20px] font-medium tracking-tight text-cocoa">2027</span>
         </button>
@@ -126,7 +126,7 @@ export function TopBar({ step, go }: { step: StepId; go: (s: StepId) => void }) 
           </AnimatePresence>
         </div>
 
-        <div className="ms-auto flex items-center gap-3">
+        <div className="ms-auto flex items-center gap-2 md:gap-3">
           <SaveIndicator />
           <span className="text-[13px] tabular-nums text-ink-muted" title="نسبة اكتمال الخطة">
             {fmt(pct)}٪
@@ -151,8 +151,8 @@ export function TopBar({ step, go }: { step: StepId; go: (s: StepId) => void }) 
                   transition={{ duration: 0.15 }}
                   className="absolute left-0 top-12 w-64 rounded-card border border-sand bg-white p-2 shadow-lift"
                 >
-                  <MenuItem icon={<Download size={16} />} onClick={async () => { setMore(false); try { await exportBackup(data); toast({ message: 'تم تنزيل نسخة احتياطية من خطتك' }); } catch (e) { if ((e as { code?: string })?.code !== 'declined') toast({ message: 'تعذّر تنزيل النسخة الاحتياطية في هذه الصفحة.' }); } }}>
-                    تنزيل نسخة احتياطية
+                  <MenuItem icon={<Download size={16} />} onClick={async () => { setMore(false); try { await exportBackup(data); toast({ message: 'تم حفظ نسخة احتياطية من خطتك' }); } catch (e) { if ((e as { code?: string })?.code !== 'declined' && (e as { message?: string })?.message !== 'Share canceled') toast({ message: 'تعذّر حفظ النسخة الاحتياطية.' }); } }}>
+                    حفظ نسخة احتياطية
                   </MenuItem>
                   <MenuItem icon={<Upload size={16} />} onClick={() => fileRef.current?.click()}>
                     استعادة من نسخة احتياطية
@@ -165,6 +165,15 @@ export function TopBar({ step, go }: { step: StepId; go: (s: StepId) => void }) 
               )}
             </AnimatePresence>
           </div>
+          <button
+            type="button"
+            onClick={() => go('today')}
+            aria-label="إغلاق الرحلة والعودة إلى التطبيق"
+            title="العودة إلى التطبيق"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink-muted shadow-[0_2px_8px_-4px_rgba(33,37,41,0.3)] hover:text-cocoa"
+          >
+            <X size={18} />
+          </button>
         </div>
       </div>
       <YearRuler value={pct} className="mx-auto max-w-6xl px-4 md:px-8" />
@@ -184,7 +193,7 @@ export function TopBar({ step, go }: { step: StepId; go: (s: StepId) => void }) 
             data.importData(await readBackup(f));
             toast({ message: 'تمت استعادة خطتك' });
           } catch {
-            toast({ message: 'هذا الملف ليس نسخة احتياطية من المخطط. اختر ملف ‎.json‎ نزّلته من هنا.' });
+            toast({ message: 'هذا الملف ليس نسخة احتياطية من التطبيق. اختر ملف ‎.json‎ حفظته منه.' });
           }
         }}
       />
@@ -192,11 +201,12 @@ export function TopBar({ step, go }: { step: StepId; go: (s: StepId) => void }) 
         open={confirmReset}
         onClose={() => setConfirmReset(false)}
         title="البدء من جديد؟"
-        body="سيُحذف كل ما كتبته في هذا المتصفح: الإجابات والأهداف والصور والعادات والرسالة. نزّل نسخة احتياطية أولًا إن أردت الاحتفاظ بها."
+        body="سيُحذف كل ما كتبته على هذا الجهاز: الإجابات والأهداف والصور والعادات والمهام والرسالة. احفظ نسخة احتياطية أولًا إن أردت الاحتفاظ بها."
         confirmLabel="حذف كل شيء"
         onConfirm={async () => {
           data.reset();
           await clearImages();
+          localStorage.removeItem('planner-2027:onboarded');
           go('welcome');
         }}
       />

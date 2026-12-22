@@ -5,8 +5,12 @@ import { stepScores } from './store/planner';
 import { useToast } from './components/Overlay';
 import { burst, firstTime } from './lib/celebrate';
 import { STEPS } from './lib/content';
-import { StepNavProvider, useHashStep, useStepNav } from './lib/nav';
-import type { StepId } from './lib/types';
+import { StepNavProvider, isTab, useHashStep, useStepNav } from './lib/nav';
+import type { Route, StepId } from './lib/types';
+import { TabBar } from './app/TabBar';
+import { Today } from './app/Today';
+import { Tasks } from './app/Tasks';
+import { Journey } from './app/Journey';
 import { usePlanner } from './store/planner';
 import { TopBar } from './components/TopBar';
 import { ToastProvider } from './components/Overlay';
@@ -23,7 +27,7 @@ import { Habits } from './steps/Habits';
 import { Letter } from './steps/Letter';
 import { Summary } from './steps/Summary';
 
-const VIEWS: Record<Exclude<StepId, 'welcome'>, () => JSX.Element> = {
+const VIEWS: Record<Exclude<StepId, 'welcome'>, (p: object) => JSX.Element> = {
   intro: Intro,
   reflect: Reflect,
   vision: Vision,
@@ -39,7 +43,9 @@ export default function App() {
   const { step, direction, go } = useHashStep();
   const markVisited = usePlanner((s) => s.markVisited);
   const reduce = useReducedMotion();
-  useEffect(() => markVisited(step), [step, markVisited]);
+  useEffect(() => {
+    if (!isTab(step) || step === 'summary') markVisited(step as StepId);
+  }, [step, markVisited]);
 
   return (
     <ToastProvider>
@@ -48,9 +54,24 @@ export default function App() {
         <Backdrop />
         {step === 'welcome' ? (
           <Welcome go={go} />
+        ) : isTab(step) ? (
+          <div className="min-h-dvh pb-[calc(7rem+env(safe-area-inset-bottom))] pt-[env(safe-area-inset-top)]">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.main
+                key={step}
+                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.22, ease: [0.2, 0.7, 0.2, 1] }}
+              >
+                <TabView route={step} go={go} />
+              </motion.main>
+            </AnimatePresence>
+            <TabBar route={step} go={go} />
+          </div>
         ) : (
           <div className="flex min-h-dvh flex-col">
-            <TopBar step={step} go={go} />
+            <TopBar step={step as StepId} go={go} />
             <main className="flex-1">
               <AnimatePresence mode="wait" custom={direction} initial={false}>
                 <motion.div
@@ -61,16 +82,24 @@ export default function App() {
                   exit={reduce ? { opacity: 0 } : { opacity: 0, x: direction * 28 }}
                   transition={{ duration: 0.32, ease: [0.2, 0.7, 0.2, 1] }}
                 >
-                  <StepView step={step} />
+                  <StepView step={step as Exclude<StepId, 'welcome'>} />
                 </motion.div>
               </AnimatePresence>
             </main>
-            <StepFooter step={step} />
+            <StepFooter step={step as Exclude<StepId, 'welcome'>} />
           </div>
         )}
       </StepNavProvider>
     </ToastProvider>
   );
+}
+
+function TabView({ route, go }: { route: Route; go: (r: Route) => void }) {
+  if (route === 'today') return <Today go={go} />;
+  if (route === 'tasks') return <Tasks />;
+  if (route === 'tracker') return <Habits variant="tab" />;
+  if (route === 'journey') return <Journey go={go} />;
+  return <Summary />;
 }
 
 function StepView({ step }: { step: Exclude<StepId, 'welcome'> }) {

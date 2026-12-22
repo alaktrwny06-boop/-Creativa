@@ -138,18 +138,18 @@ export function useOnEscape(active: boolean, fn: () => void) {
   }, [active]);
 }
 
-export function ProgressRing({ value, size = 44, stroke = 3 }: { value: number; size?: number; stroke?: number }) {
+export function ProgressRing({ value, size = 44, stroke = 3, track = '#E6E8EC', color = '#8942FE' }: { value: number; size?: number; stroke?: number; track?: string; color?: string }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden>
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#E6E8EC" strokeWidth={stroke} />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={track} strokeWidth={stroke} />
       <circle
         cx={size / 2}
         cy={size / 2}
         r={r}
         fill="none"
-        stroke="#8942FE"
+        stroke={color}
         strokeWidth={stroke}
         strokeLinecap="round"
         strokeDasharray={c}
