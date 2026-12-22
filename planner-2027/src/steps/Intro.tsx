@@ -47,11 +47,11 @@ export function Intro() {
             aria-invalid={!!error}
             aria-describedby="name-msg"
             className={cx(
-              'w-full border-0 border-b-2 bg-transparent pb-3 font-display text-[32px] font-light text-cocoa placeholder:text-sand-deep focus:outline-none md:text-[44px]',
-              error ? 'border-[#8C3B2E]' : 'border-sand focus:border-cocoa',
+              'w-full border-0 border-b-2 bg-transparent pb-3 font-display text-[32px] font-medium text-cocoa placeholder:text-sand-deep focus:outline-none md:text-[44px]',
+              error ? 'border-[#C2334D]' : 'border-sand focus:border-brand',
             )}
           />
-          <p id="name-msg" role={error ? 'alert' : undefined} className={cx('mt-3 text-[14px]', error ? 'text-[#8C3B2E]' : 'text-ink-faint')}>
+          <p id="name-msg" role={error ? 'alert' : undefined} className={cx('mt-3 text-[14px]', error ? 'text-[#C2334D]' : 'text-ink-faint')}>
             {error || (name.trim() ? `أهلًا ${name.trim()}، رحلتك محفوظة على هذا الجهاز فقط.` : 'كل ما تكتبه يُحفظ على جهازك تلقائيًا.')}
           </p>
         </div>

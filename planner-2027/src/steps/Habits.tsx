@@ -75,7 +75,7 @@ function HabitCard({ habit, onEdit }: { habit: Habit; onEdit: () => void }) {
   return (
     <article className="rounded-panel border border-sand bg-white p-5 md:p-7">
       <header className="flex items-start gap-4">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sand-soft text-cocoa">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-tint text-brand">
           <Icon name={habit.icon} size={22} />
         </span>
         <div className="min-w-0 flex-1">
@@ -88,7 +88,7 @@ function HabitCard({ habit, onEdit }: { habit: Habit; onEdit: () => void }) {
           </IconButton>
           <IconButton
             label="حذف العادة"
-            className="hover:!text-[#8C3B2E]"
+            className="hover:!text-[#C2334D]"
             onClick={() => {
               const r = remove(habit.id);
               if (r) toast({ message: 'حُذفت العادة', action: { label: 'تراجع', run: () => restore(r.habit, r.index) } });
@@ -111,7 +111,7 @@ function HabitCard({ habit, onEdit }: { habit: Habit; onEdit: () => void }) {
         aria-pressed={stats.todayDone}
         className={cx(
           'mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full text-[14px] font-medium transition-all',
-          stats.todayDone ? 'bg-cocoa text-cream' : 'border border-sand-deep text-cocoa hover:border-cocoa',
+          stats.todayDone ? 'bg-brand text-white' : 'border border-sand-deep text-cocoa hover:border-brand',
         )}
       >
         {stats.todayDone ? <Check size={17} /> : <span className="h-4 w-4 rounded-full border-[1.5px] border-current" />}
@@ -153,12 +153,12 @@ function HabitCard({ habit, onEdit }: { habit: Habit; onEdit: () => void }) {
                 aria-label={`${d.getDate()} ${MONTHS[d.getMonth()]}${done ? '، مُنجزة' : ''}`}
                 className={cx(
                   'relative mx-auto flex aspect-square w-full max-w-[40px] items-center justify-center rounded-full text-[12px] tabular-nums transition-colors',
-                  done && scheduled && 'bg-cocoa text-cream',
-                  done && !scheduled && 'bg-mocha text-white',
+                  done && scheduled && 'bg-brand text-white',
+                  done && !scheduled && 'bg-sun text-cocoa',
                   !done && scheduled && !future && 'text-ink hover:bg-sand-soft',
                   !done && !scheduled && 'text-ink-faint/60 hover:bg-sand-soft',
                   future && 'cursor-default text-ink-faint/40 hover:bg-transparent',
-                  isToday && !done && 'ring-1 ring-cocoa',
+                  isToday && !done && 'ring-1 ring-brand',
                 )}
               >
                 {d.getDate()}
@@ -176,9 +176,9 @@ function Stat({ label, value, icon }: { label: string; value: string; icon?: Rea
   return (
     <div className="rounded-card bg-sand-soft/70 px-3 py-3">
       <dt className="text-[11px] text-ink-faint">{label}</dt>
-      <dd className="mt-1 flex items-center gap-1 font-display text-[22px] font-light tabular-nums text-cocoa">
+      <dd className="mt-1 flex items-center gap-1 font-display text-[22px] font-medium tabular-nums text-cocoa">
         {value}
-        {icon && <span className="text-mocha">{icon}</span>}
+        {icon && <span className="text-sun-ink">{icon}</span>}
       </dd>
     </div>
   );
@@ -237,7 +237,7 @@ function HabitForm({ habit, onDone }: { habit?: Habit; onDone: () => void }) {
               aria-checked={icon === ic}
               aria-label={ic}
               onClick={() => setIcon(ic)}
-              className={cx('flex h-11 w-11 items-center justify-center rounded-2xl border transition-colors', icon === ic ? 'border-cocoa bg-cocoa text-cream' : 'border-sand bg-white text-cocoa hover:border-mocha')}
+              className={cx('flex h-11 w-11 items-center justify-center rounded-2xl border transition-colors', icon === ic ? 'border-brand bg-brand text-white' : 'border-sand bg-white text-cocoa hover:border-mocha')}
             >
               <Icon name={ic === 'heart' ? 'love' : ic} size={18} />
             </button>
@@ -266,7 +266,7 @@ function HabitForm({ habit, onDone }: { habit?: Habit; onDone: () => void }) {
                 aria-pressed={on}
                 aria-label={d}
                 onClick={() => setDays(on ? days.filter((x) => x !== i) : [...days, i])}
-                className={cx('flex h-11 flex-col items-center justify-center rounded-2xl border text-[13px] transition-colors', on ? 'border-cocoa bg-cocoa text-cream' : 'border-sand bg-white text-ink-muted hover:border-mocha')}
+                className={cx('flex h-11 flex-col items-center justify-center rounded-2xl border text-[13px] transition-colors', on ? 'border-brand bg-brand text-white' : 'border-sand bg-white text-ink-muted hover:border-mocha')}
               >
                 {WEEKDAYS_SHORT[i]}
               </button>

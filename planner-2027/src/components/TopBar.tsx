@@ -6,6 +6,7 @@ import type { StepId } from '../lib/types';
 import { completion, stepScores, usePlanner } from '../store/planner';
 import { cx, fmt } from '../lib/utils';
 import { YearRuler } from './YearRuler';
+import { LogoMark } from './Logo';
 import { ConfirmDialog, useToast } from './Overlay';
 import { exportBackup, readBackup, clearImages } from '../lib/backup';
 
@@ -62,8 +63,9 @@ export function TopBar({ step, go }: { step: StepId; go: (s: StepId) => void }) 
   return (
     <header className="sticky top-0 z-40 border-b border-sand/70 bg-cream/85 backdrop-blur-md print:hidden">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 md:px-8">
-        <button type="button" onClick={() => go('welcome')} className="font-display text-[22px] font-extralight tracking-tight text-cocoa" aria-label="العودة إلى البداية">
-          2027
+        <button type="button" onClick={() => go('welcome')} className="flex items-center gap-2 rounded-xl" aria-label="بدء، العودة إلى البداية">
+          <LogoMark className="h-8 w-8" />
+          <span className="font-display text-[20px] font-medium tracking-tight text-cocoa">2027</span>
         </button>
         <span className="h-5 w-px bg-sand-deep" aria-hidden />
 
@@ -109,7 +111,7 @@ export function TopBar({ step, go }: { step: StepId; go: (s: StepId) => void }) 
                       <span
                         className={cx(
                           'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px]',
-                          done ? 'border-cocoa bg-cocoa text-cream' : partial ? 'border-mocha text-mocha-ink' : 'border-sand-deep text-ink-faint',
+                          done ? 'border-brand bg-brand text-white' : partial ? 'border-mocha text-mocha-ink' : 'border-sand-deep text-ink-faint',
                         )}
                       >
                         {done ? <Check size={12} /> : fmt(i + 1)}
@@ -210,7 +212,7 @@ function MenuItem({ icon, children, onClick, danger }: { icon: React.ReactNode; 
       onClick={onClick}
       className={cx(
         'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start text-[14px] transition-colors hover:bg-sand-soft',
-        danger ? 'text-[#8C3B2E]' : 'text-ink',
+        danger ? 'text-[#C2334D]' : 'text-ink',
       )}
     >
       <span className="text-ink-faint">{icon}</span>

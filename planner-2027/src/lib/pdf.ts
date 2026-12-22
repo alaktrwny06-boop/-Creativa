@@ -23,7 +23,7 @@ export async function exportPdf(root: HTMLElement, filename: string) {
       out.width = c.width;
       out.height = c.height;
       const ctx = out.getContext('2d')!;
-      ctx.fillStyle = '#F8F6F1';
+      ctx.fillStyle = '#F7F7FA';
       ctx.fillRect(0, 0, out.width, out.height);
       ctx.drawImage(c, 0, 0);
       return out;
@@ -44,7 +44,7 @@ export async function exportPdf(root: HTMLElement, filename: string) {
     let first = true;
 
     const paintBg = () => {
-      pdf.setFillColor(248, 246, 241);
+      pdf.setFillColor(247, 247, 250);
       pdf.rect(0, 0, pageW, pageH, 'F');
     };
     paintBg();

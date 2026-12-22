@@ -58,9 +58,9 @@ export function Sheet({ open, onClose, title, subtitle, icon, children, footer }
           >
             <div className="mx-auto mt-3 h-1 w-10 rounded-full bg-sand-deep md:hidden" />
             <header className="flex items-start gap-4 px-6 pb-4 pt-5 md:px-8 md:pt-8">
-              {icon && <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sand text-cocoa">{icon}</div>}
+              {icon && <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-tint text-brand">{icon}</div>}
               <div className="min-w-0 flex-1">
-                <h2 className="font-display text-xl font-normal text-cocoa">{title}</h2>
+                <h2 className="font-display text-xl font-medium text-cocoa">{title}</h2>
                 {subtitle && <p className="mt-1 text-[14px] text-ink-muted">{subtitle}</p>}
               </div>
               <IconButton label="إغلاق" onClick={onClose}>

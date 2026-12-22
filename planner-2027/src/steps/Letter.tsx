@@ -28,9 +28,9 @@ export function Letter() {
     <div className="page">
       <StepHeader step="letter" />
       <div className="mx-auto max-w-3xl">
-        <div className="relative rounded-panel border border-sand bg-white px-6 pb-8 pt-8 shadow-[0_30px_60px_-40px_rgba(75,59,50,0.35)] md:px-14 md:pb-12 md:pt-12">
+        <div className="relative rounded-panel border border-sand bg-white px-6 pb-8 pt-8 shadow-[0_30px_60px_-40px_rgba(33,37,41,0.35)] md:px-14 md:pb-12 md:pt-12">
           <div className="mb-8 flex items-baseline justify-between gap-4 border-b border-sand pb-5">
-            <p className="font-display text-[20px] font-light text-cocoa md:text-[24px]">إلى {name ? name : 'نفسي'}،</p>
+            <p className="font-display text-[20px] font-medium text-cocoa md:text-[24px]">إلى {name ? name : 'نفسي'}،</p>
             <p className="text-[13px] text-ink-faint">31 ديسمبر 2027</p>
           </div>
           <label htmlFor="letter" className="sr-only">رسالتك إلى نفسك</label>
@@ -46,7 +46,7 @@ export function Letter() {
           />
           <div className="mt-6 flex items-center justify-between text-[12px] text-ink-faint">
             <span>{letter.trim() ? `${fmt(wordCount(letter))} كلمة، محفوظة تلقائيًا` : 'لا أحد سيقرأ هذه الرسالة غيرك'}</span>
-            <span className="font-display text-[15px] font-light text-mocha-ink">{name || ''}</span>
+            <span className="font-display text-[15px] font-medium text-mocha-ink">{name || ''}</span>
           </div>
         </div>
         <div className="mt-6">

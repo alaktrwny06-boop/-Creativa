@@ -78,13 +78,13 @@ function QuestionFlow({ step, section, questions, finalLabel }: { step: StepId; 
                     aria-label={`السؤال ${k + 1}: ${x.text}`}
                     className={cx(
                       'group flex w-full items-center gap-3 rounded-xl text-start transition-colors lg:px-3 lg:py-2.5',
-                      k === i ? 'lg:bg-white lg:shadow-[0_1px_2px_rgba(75,59,50,0.06)]' : 'lg:hover:bg-sand-soft',
+                      k === i ? 'lg:bg-white lg:shadow-[0_1px_2px_rgba(33,37,41,0.06)]' : 'lg:hover:bg-sand-soft',
                     )}
                   >
                     <span
                       className={cx(
                         'h-1.5 w-full rounded-full transition-colors lg:h-2 lg:w-2 lg:shrink-0',
-                        k === i ? 'bg-cocoa' : done ? 'bg-mocha' : 'bg-sand-deep',
+                        k === i ? 'bg-brand' : done ? 'bg-mocha' : 'bg-sand-deep',
                       )}
                     />
                     <span className={cx('hidden truncate text-[13px] lg:block', k === i ? 'text-cocoa' : 'text-ink-muted')}>{x.text}</span>
@@ -108,7 +108,7 @@ function QuestionFlow({ step, section, questions, finalLabel }: { step: StepId; 
               <p className="text-[13px] text-mocha-ink">
                 السؤال {fmt(i + 1)} من {fmt(questions.length)}
               </p>
-              <label htmlFor={`q-${q.id}`} className="mt-3 block font-display text-[22px] font-normal leading-[1.6] text-ink md:text-[28px]">
+              <label htmlFor={`q-${q.id}`} className="mt-3 block font-display text-[22px] font-medium leading-[1.6] text-ink md:text-[28px]">
                 {q.text}
               </label>
               <p className="mt-2 text-[14px] text-ink-faint">{q.hint}</p>

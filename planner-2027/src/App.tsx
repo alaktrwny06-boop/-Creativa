@@ -7,6 +7,7 @@ import type { StepId } from './lib/types';
 import { usePlanner } from './store/planner';
 import { TopBar } from './components/TopBar';
 import { ToastProvider } from './components/Overlay';
+import { Splash } from './components/Splash';
 import { Button } from './components/ui';
 import { Welcome } from './steps/Welcome';
 import { Intro } from './steps/Intro';
@@ -39,6 +40,7 @@ export default function App() {
   return (
     <ToastProvider>
       <StepNavProvider go={go}>
+        <Splash />
         {step === 'welcome' ? (
           <Welcome go={go} />
         ) : (

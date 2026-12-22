@@ -15,10 +15,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLBut
           size === 'sm' && 'h-9 px-4 text-[13px]',
           size === 'md' && 'h-11 px-6 text-[15px]',
           size === 'lg' && 'h-14 px-9 text-base',
-          variant === 'primary' && 'bg-cocoa text-cream hover:bg-ink shadow-[0_8px_24px_-12px_rgba(75,59,50,0.6)]',
-          variant === 'secondary' && 'border border-sand-deep bg-white text-cocoa hover:border-mocha hover:bg-sand-soft',
-          variant === 'ghost' && 'text-ink-muted hover:bg-sand-soft hover:text-cocoa',
-          variant === 'danger' && 'bg-[#8C3B2E] text-white hover:bg-[#74301f]',
+          variant === 'primary' && 'bg-brand text-white hover:bg-brand-deep shadow-[0_10px_24px_-12px_rgba(137,66,254,0.7)]',
+          variant === 'secondary' && 'border border-sand-deep bg-white text-cocoa hover:border-brand-soft hover:bg-brand-tint hover:text-brand-deep',
+          variant === 'ghost' && 'text-ink-muted hover:bg-brand-tint hover:text-brand-deep',
+          variant === 'danger' && 'bg-[#C2334D] text-white hover:bg-[#A3283F]',
           className,
         )}
         {...p}
@@ -86,7 +86,7 @@ export function Field({ label, hint, error, children, htmlFor, optional }: { lab
       </label>
       {children}
       {error ? (
-        <p role="alert" className="text-[13px] text-[#8C3B2E]">{error}</p>
+        <p role="alert" className="text-[13px] text-[#C2334D]">{error}</p>
       ) : hint ? (
         <p className="text-[13px] text-ink-faint">{hint}</p>
       ) : null}
@@ -106,7 +106,7 @@ export function Segmented<T extends string>({ value, onChange, options, name }: 
           onClick={() => onChange(o.id)}
           className={cx(
             'h-9 flex-1 rounded-full px-3 text-[13px] transition-all',
-            value === o.id ? 'bg-white font-medium text-cocoa shadow-[0_1px_3px_rgba(75,59,50,0.15)]' : 'text-ink-muted hover:text-cocoa',
+            value === o.id ? 'bg-white font-medium text-brand-deep shadow-[0_1px_3px_rgba(33,37,41,0.15)]' : 'text-ink-muted hover:text-cocoa',
           )}
         >
           {o.label}
@@ -120,7 +120,7 @@ export function EmptyState({ art, title, body, action }: { art: ReactNode; title
   return (
     <div className="flex flex-col items-center rounded-panel border border-dashed border-sand-deep bg-white/50 px-6 py-14 text-center">
       <div className="mb-5 text-mocha">{art}</div>
-      <h3 className="font-display text-lg font-normal text-cocoa">{title}</h3>
+      <h3 className="font-display text-lg font-medium text-cocoa">{title}</h3>
       <p className="mt-2 max-w-sm text-[14px] leading-7 text-ink-muted">{body}</p>
       {action && <div className="mt-6">{action}</div>}
     </div>
@@ -143,13 +143,13 @@ export function ProgressRing({ value, size = 44, stroke = 3 }: { value: number; 
   const c = 2 * Math.PI * r;
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden>
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#EAE3D8" strokeWidth={stroke} />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#E6E8EC" strokeWidth={stroke} />
       <circle
         cx={size / 2}
         cy={size / 2}
         r={r}
         fill="none"
-        stroke="#4B3B32"
+        stroke="#8942FE"
         strokeWidth={stroke}
         strokeLinecap="round"
         strokeDasharray={c}

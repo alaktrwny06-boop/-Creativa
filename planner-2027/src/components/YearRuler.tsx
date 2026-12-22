@@ -15,7 +15,7 @@ export function YearRuler({ value, className, showLabels = false }: { value: num
     >
       <div className="relative h-[3px] rounded-full bg-sand">
         <div
-          className="absolute inset-y-0 right-0 rounded-full bg-cocoa transition-[width] duration-700 ease-[cubic-bezier(.2,.7,.2,1)]"
+          className="absolute inset-y-0 right-0 rounded-full bg-brand transition-[width] duration-700 ease-[cubic-bezier(.2,.7,.2,1)]"
           style={{ width: `${value}%` }}
         />
       </div>
@@ -23,7 +23,7 @@ export function YearRuler({ value, className, showLabels = false }: { value: num
         {Array.from({ length: 11 }, (_, k) => k + 1).map((i) => (
           <span
             key={i}
-            className={cx('absolute top-[-3px] h-[9px] w-px transition-colors duration-500', i <= filledMonths ? 'bg-cocoa' : 'bg-sand-deep')}
+            className={cx('absolute top-[-3px] h-[9px] w-px transition-colors duration-500', i <= filledMonths ? 'bg-brand' : 'bg-sand-deep')}
             style={{ right: `${(i / 12) * 100}%` }}
           />
         ))}

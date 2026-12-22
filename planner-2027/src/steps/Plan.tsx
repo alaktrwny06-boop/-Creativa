@@ -89,7 +89,7 @@ function UnassignedRow({ goal }: { goal: Goal }) {
             type="button"
             onClick={() => update(goal.id, { quarter: q.id })}
             title={`${q.label}: ${q.months}`}
-            className="h-9 flex-1 rounded-full border border-sand-deep px-3 text-[12px] text-ink-muted transition-colors hover:border-cocoa hover:bg-cocoa hover:text-cream sm:flex-none"
+            className="h-9 flex-1 rounded-full border border-sand-deep px-3 text-[12px] text-ink-muted transition-colors hover:border-brand hover:bg-brand hover:text-cream sm:flex-none"
           >
             {['الأول', 'الثاني', 'الثالث', 'الرابع'][i]}
           </button>
@@ -152,9 +152,9 @@ function GoalPlanCard({ goal }: { goal: Goal }) {
   };
 
   return (
-    <motion.article layout initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} className="rounded-card bg-white p-4 shadow-[0_1px_2px_rgba(75,59,50,0.05)]">
+    <motion.article layout initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} className="rounded-card bg-white p-4 shadow-[0_1px_2px_rgba(33,37,41,0.05)]">
       <div className="flex items-start gap-3">
-        <span className={cx('mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl', complete ? 'bg-cocoa text-cream' : 'bg-sand-soft text-cocoa')}>
+        <span className={cx('mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl', complete ? 'bg-brand text-white' : 'bg-sand-soft text-cocoa')}>
           {complete ? <Check size={15} /> : <Icon name={cat?.icon ?? 'sun'} size={15} />}
         </span>
         <div className="min-w-0 flex-1">
@@ -179,7 +179,7 @@ function GoalPlanCard({ goal }: { goal: Goal }) {
                   onClick={() => updateTask(goal.id, t.id, { done: !t.done })}
                   className={cx(
                     'mt-[3px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-md border transition-colors',
-                    t.done ? 'border-cocoa bg-cocoa text-cream' : 'border-sand-deep hover:border-mocha',
+                    t.done ? 'border-brand bg-brand text-white' : 'border-sand-deep hover:border-mocha',
                   )}
                 >
                   {t.done && <Check size={12} strokeWidth={2.5} />}
@@ -195,7 +195,7 @@ function GoalPlanCard({ goal }: { goal: Goal }) {
                   type="button"
                   aria-label="حذف الخطوة"
                   onClick={() => removeTask(goal.id, t.id)}
-                  className="mt-0.5 text-ink-faint opacity-60 transition-opacity hover:text-[#8C3B2E] md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100"
+                  className="mt-0.5 text-ink-faint opacity-60 transition-opacity hover:text-[#C2334D] md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100"
                 >
                   <X size={14} />
                 </button>

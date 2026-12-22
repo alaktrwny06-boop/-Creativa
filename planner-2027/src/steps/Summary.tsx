@@ -10,6 +10,7 @@ import { Icon } from '../components/Icon';
 import { useToast } from '../components/Overlay';
 import { Button } from '../components/ui';
 import { YearRuler } from '../components/YearRuler';
+import { Logo } from '../components/Logo';
 import { TileContent, sizeClass } from '../components/BoardTile';
 import { PriorityTag } from './Goals';
 import { daysLabel } from './Habits';
@@ -64,18 +65,19 @@ export function Summary() {
 
       <div ref={docRef} className="mx-auto max-w-4xl space-y-6 [&.exporting]:space-y-0">
         {/* cover */}
-        <section data-pdf-section className="avoid-break overflow-hidden rounded-panel bg-cocoa px-7 py-10 text-cream md:px-14 md:py-16">
+        <section data-pdf-section className="avoid-break overflow-hidden rounded-panel bg-brand px-7 py-10 text-white md:px-14 md:py-16">
           <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-[14px] text-cream/60">خطة سنوية</p>
-              <h1 className="mt-3 font-display text-[30px] font-light leading-[1.4] md:text-[44px]">{d.name ? `خطة ${d.name} لعام 2027` : 'خطتي لعام 2027'}</h1>
-              <p className="mt-4 max-w-md text-[15px] leading-8 text-cream/75">سنة أحقق فيها أحلامي.</p>
+              <Logo invert className="mb-8 w-[120px] md:w-[150px]" />
+              <p className="text-[14px] text-white/70">خطة سنوية</p>
+              <h1 className="mt-3 font-display text-[30px] font-medium leading-[1.4] md:text-[44px]">{d.name ? `خطة ${d.name} لعام 2027` : 'خطتي لعام 2027'}</h1>
+              <p className="mt-4 max-w-md text-[15px] leading-8 text-white/80">سنة أحقق فيها أحلامي.</p>
             </div>
-            <p dir="ltr" className="font-display text-[96px] font-[100] leading-[0.8] tracking-[-0.06em] text-cream/90 md:text-[150px]" aria-hidden>
+            <p dir="ltr" className="font-display text-[96px] font-semibold leading-[0.85] tracking-[-0.05em] text-white md:text-[150px]" aria-hidden>
               2027
             </p>
           </div>
-          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-2 border-t border-cream/15 pt-6 text-[13px] text-cream/70">
+          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/20 pt-6 text-[13px] text-white/75">
             <span>{countLabel(d.goals.length, 'هدف واحد', 'هدفان', 'أهداف', 'هدفًا')}</span>
             <span>{countLabel(allTasks.length, 'خطوة واحدة', 'خطوتان', 'خطوات', 'خطوة')}</span>
             <span>{countLabel(d.habits.length, 'عادة واحدة', 'عادتان', 'عادات', 'عادة')}</span>
@@ -156,7 +158,7 @@ export function Summary() {
                             <ul className="mt-1.5 space-y-1">
                               {g.tasks.map((t) => (
                                 <li key={t.id} className="flex items-start gap-2 text-[13px] leading-6">
-                                  <span className={cx('mt-[5px] flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border', t.done ? 'border-cocoa bg-cocoa text-cream' : 'border-mocha-soft')}>
+                                  <span className={cx('mt-[5px] flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border', t.done ? 'border-brand bg-brand text-white' : 'border-mocha-soft')}>
                                     {t.done && <Check size={9} strokeWidth={3} />}
                                   </span>
                                   <span className={t.done ? 'text-ink-faint line-through' : 'text-ink-muted'}>{t.text}</span>
@@ -203,14 +205,14 @@ export function Summary() {
         {/* letter */}
         <DocSection title="رسالتي إلى نفسي في نهاية 2027" step="letter" go={go} empty={!d.letter.trim()} emptyText="لم تكتب رسالتك بعد. اكتبها الآن واقرأها في آخر يوم من السنة.">
           <div className="rounded-card bg-sand-soft/60 px-6 py-7 md:px-10 md:py-9">
-            <p className="font-display text-[18px] font-light text-cocoa">إلى {d.name || 'نفسي'}،</p>
+            <p className="font-display text-[18px] font-medium text-cocoa">إلى {d.name || 'نفسي'}،</p>
             <p className="mt-4 whitespace-pre-line text-[15px] leading-9 text-ink">{d.letter}</p>
           </div>
         </DocSection>
 
         {/* closing */}
         <section data-pdf-section className="avoid-break px-4 py-14 text-center md:py-20">
-          <p className="mx-auto max-w-2xl font-display text-[22px] font-light leading-[1.8] text-cocoa md:text-[30px]">{CLOSING_LINE}</p>
+          <p className="mx-auto max-w-2xl font-display text-[22px] font-medium leading-[1.8] text-cocoa md:text-[30px]">{CLOSING_LINE}</p>
           {d.name && <p className="mt-6 text-[14px] text-mocha-ink">{d.name}</p>}
         </section>
       </div>
@@ -234,7 +236,7 @@ function DocSection({ title, step, go, empty, emptyText, children }: { title: st
   return (
     <section data-pdf-section className="rounded-panel border border-sand bg-white px-6 py-8 md:px-12 md:py-10 print:border-0 print:px-0">
       <header className="mb-7 flex items-center justify-between gap-4">
-        <h2 className="font-display text-[20px] font-light text-cocoa md:text-[24px]">{title}</h2>
+        <h2 className="font-display text-[20px] font-medium text-cocoa md:text-[24px]">{title}</h2>
         <button
           type="button"
           data-noexport

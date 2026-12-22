@@ -17,8 +17,8 @@ export function PriorityTag({ p }: { p: Goal['priority'] }) {
     <span
       className={cx(
         'inline-flex h-6 items-center rounded-full px-2.5 text-[11px]',
-        p === 'high' && 'bg-cocoa text-cream',
-        p === 'medium' && 'bg-sand text-cocoa',
+        p === 'high' && 'bg-brand text-white',
+        p === 'medium' && 'bg-sun-soft text-cocoa',
         p === 'low' && 'border border-sand-deep text-ink-muted',
       )}
     >
@@ -54,11 +54,11 @@ export function Goals() {
                 onClick={() => setOpen(c)}
                 className={cx(
                   'group flex h-full w-full flex-col rounded-card border p-6 text-start transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift',
-                  has ? 'border-mocha-soft bg-white' : 'border-sand bg-white/60 hover:bg-white',
+                  has ? 'border-brand-soft bg-white' : 'border-sand bg-white/60 hover:bg-white',
                 )}
               >
                 <div className="flex items-start justify-between">
-                  <span className={cx('flex h-11 w-11 items-center justify-center rounded-2xl transition-colors', has ? 'bg-cocoa text-cream' : 'bg-sand-soft text-cocoa group-hover:bg-sand')}>
+                  <span className={cx('flex h-11 w-11 items-center justify-center rounded-2xl transition-colors', has ? 'bg-brand text-white' : 'bg-brand-tint text-brand group-hover:bg-brand-soft')}>
                     <Icon name={c.icon} size={20} />
                   </span>
                   {has && <span className="text-[12px] text-mocha-ink">{countLabel(list.length, 'هدف واحد', 'هدفان', 'أهداف', 'هدفًا')}</span>}
@@ -147,7 +147,7 @@ function CategorySheet({ category, onClose }: { category: Category | null; onClo
                       </IconButton>
                       <IconButton
                         label="حذف الهدف"
-                        className="hover:!text-[#8C3B2E]"
+                        className="hover:!text-[#C2334D]"
                         onClick={() => {
                           const r = removeGoal(g.id);
                           if (r) toast({ message: 'حُذف الهدف', action: { label: 'تراجع', run: () => restoreGoal(r.goal, r.index) } });

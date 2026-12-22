@@ -215,7 +215,7 @@ function TileBtn({ label, onClick, children, danger }: { label: string; onClick:
       title={label}
       onClick={onClick}
       onPointerDown={(e) => e.stopPropagation()}
-      className={cx('flex h-7 w-7 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sand-soft', danger ? 'hover:text-[#8C3B2E]' : 'hover:text-cocoa')}
+      className={cx('flex h-7 w-7 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sand-soft', danger ? 'hover:text-[#C2334D]' : 'hover:text-cocoa')}
     >
       {children}
     </button>
@@ -256,7 +256,7 @@ function ComposerForm({ state, onClose }: { state: { kind: 'quote' | 'word'; ite
         )}
       </Field>
       <Field label="الخلفية">
-        <Segmented name="الخلفية" value={tone} onChange={setTone} options={[{ id: 'paper', label: 'أبيض' }, { id: 'sand', label: 'بيج' }, { id: 'cocoa', label: 'بني' }]} />
+        <Segmented name="الخلفية" value={tone} onChange={setTone} options={[{ id: 'paper', label: 'أبيض' }, { id: 'sand', label: 'أصفر' }, { id: 'cocoa', label: 'بنفسجي' }]} />
       </Field>
       <div className="overflow-hidden rounded-card" aria-hidden>
         <div className={cx(isWord ? 'h-32' : 'h-40')}>
@@ -276,7 +276,7 @@ function MoodboardArt() {
       <rect x="1" y="1" width="36" height="50" rx="8" stroke="currentColor" strokeWidth="1.2" />
       <rect x="43" y="1" width="76" height="34" rx="8" stroke="currentColor" strokeWidth="1.2" />
       <rect x="43" y="41" width="34" height="42" rx="8" stroke="currentColor" strokeWidth="1.2" />
-      <rect x="83" y="41" width="36" height="42" rx="8" fill="#EAE3D8" />
+      <rect x="83" y="41" width="36" height="42" rx="8" fill="#D4CDFF" />
       <rect x="1" y="57" width="36" height="26" rx="8" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 3" />
       <path d="M8 40l9-10 7 7 5-4 6 7" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
       <circle cx="27" cy="13" r="4" stroke="currentColor" strokeWidth="1.2" />

@@ -5,6 +5,7 @@ import type { StepId } from '../lib/types';
 import { completion, usePlanner } from '../store/planner';
 import { Button } from '../components/ui';
 import { YearRuler } from '../components/YearRuler';
+import { Logo } from '../components/Logo';
 import { fmt } from '../lib/utils';
 
 const DIGITS = ['2', '0', '2', '7'];
@@ -24,14 +25,15 @@ export function Welcome({ go }: { go: (s: StepId) => void }) {
   return (
     <div className="relative flex min-h-dvh flex-col overflow-hidden">
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 py-8 md:px-10 md:py-10">
-        <motion.p {...fade(1.3)} className="text-[13px] text-ink-muted">
-          سنة أحقق فيها أحلامي
-        </motion.p>
+        <motion.div {...fade(0.1)} className="flex items-center justify-between gap-4">
+          <Logo className="w-[132px] md:w-[168px]" />
+          <p className="text-[13px] text-ink-muted">سنة أحقق فيها أحلامي</p>
+        </motion.div>
 
         <div className="grid flex-1 items-center gap-10 py-10 lg:grid-cols-[27rem_minmax(0,1fr)] lg:gap-12">
           {/* Copy */}
           <div className="order-2 max-w-xl lg:order-1">
-            <motion.h1 {...fade(0.9)} className="font-display text-[34px] font-light leading-[1.35] text-cocoa md:text-[48px]">
+            <motion.h1 {...fade(0.9)} className="font-display text-[34px] font-medium leading-[1.35] text-cocoa md:text-[48px]">
               مرحبًا بك في 2027
             </motion.h1>
             <motion.p {...fade(1.05)} className="mt-5 text-[17px] leading-9 text-ink-muted md:text-[19px]">
@@ -59,7 +61,7 @@ export function Welcome({ go }: { go: (s: StepId) => void }) {
 
           {/* The year */}
           <div className="order-1 lg:order-2" aria-hidden>
-            <div dir="ltr" className="flex select-none justify-center font-display font-[100] leading-[0.8] tracking-[-0.06em] text-cocoa lg:justify-end">
+            <div dir="ltr" className="flex select-none justify-center font-display font-semibold leading-[0.85] tracking-[-0.05em] text-brand lg:justify-end">
               {DIGITS.map((d, i) => (
                 <motion.span
                   key={i}
@@ -84,7 +86,7 @@ export function Welcome({ go }: { go: (s: StepId) => void }) {
           </div>
         </div>
 
-        <motion.blockquote {...fade(1.45)} className="max-w-2xl border-r-2 border-mocha pr-5 text-[15px] leading-8 text-cocoa md:text-[17px]">
+        <motion.blockquote {...fade(1.45)} className="max-w-2xl border-r-[3px] border-sun pr-5 text-[15px] leading-8 text-cocoa md:text-[17px]">
           هذه السنة ليست مجرد أيام تمر، بل أهداف سأحققها وخطوات سأفتخر بها.
         </motion.blockquote>
       </div>
