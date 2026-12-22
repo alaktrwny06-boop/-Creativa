@@ -1,7 +1,46 @@
 # دليل نشر تطبيق «بدء 2027» على App Store
 
 المشروع جاهز تقنيًا للنشر: مشروع Xcode موجود في مجلد `ios/`، والأيقونة وشاشة البداية واسم التطبيق وإعدادات iOS مضبوطة.
-بقيت خطوات لا يمكن تنفيذها إلا على جهاز Mac وبحسابك في Apple، وهي مرتبة هنا من البداية حتى الإرسال للمراجعة.
+بقيت خطوات تحتاج حسابك في Apple، إضافة إلى جهاز Mac **أو** خدمة البناء السحابية Codemagic إذا كان جهازك ويندوز (القسم التالي).
+
+---
+
+## للنشر من جهاز ويندوز (بدون ماك): Codemagic
+
+Codemagic خدمة سحابية تبني تطبيق iOS على جهاز ماك في السحابة، وتوقّعه بحسابك في Apple، وترفعه إلى App Store Connect مباشرة. ملف الإعداد `codemagic.yaml` جاهز في جذر المستودع.
+
+### 1. حساب Apple Developer (بنفسك)
+1. أنشئي Apple ID من [appleid.apple.com](https://appleid.apple.com) بإيميلك، وفعّلي التحقق بخطوتين (يكفي رقم جوالك).
+2. سجّلي في البرنامج من [developer.apple.com/programs/enroll](https://developer.apple.com/programs/enroll) كفرد، وادفعي الاشتراك السنوي.
+3. انتظري رسالة التفعيل (من ساعات إلى أيام).
+
+### 2. سجّلي معرّف التطبيق (Bundle ID)
+في [developer.apple.com/account](https://developer.apple.com/account) ← **Certificates, Identifiers & Profiles** ← **Identifiers** ← **+** ← **App IDs** ← **App**:
+- Description: `BAD 2027`
+- Bundle ID (Explicit): نفس القيمة في `capacitor.config.ts` و`codemagic.yaml` (حاليًا `sa.bad.planner2027`). إذا كانت محجوزة، اختاري غيرها وأخبريني لأحدّث الملفين.
+
+### 3. أنشئي التطبيق في App Store Connect
+كما في الخطوة 4 أعلاه، واختاري الـ Bundle ID الذي سجّلتِه.
+
+### 4. مفتاح API لـ Codemagic
+في App Store Connect ← **Users and Access** ← **Integrations** ← **App Store Connect API** ← **Team Keys** ← **+**:
+- الاسم: `Codemagic`، والصلاحية: **App Manager**
+- نزّلي ملف `.p8` (يُنزَّل مرة واحدة فقط، احتفظي به)، وانسخي **Issuer ID** و**Key ID**.
+
+### 5. اربطي Codemagic
+1. سجّلي في [codemagic.io](https://codemagic.io) بحساب GitHub، وأضيفي المستودع `-Creativa`.
+2. **Team settings** ← **Integrations** ← **Developer Portal** ← **Connect**، وأدخلي Issuer ID وKey ID وملف `.p8`.
+   سمّي المفتاح بالضبط: `BAD 2027 API Key`
+3. في صفحة التطبيق اختاري **codemagic.yaml** كطريقة الإعداد.
+
+### 6. ابدئي البناء
+**Start new build** ← اختاري الفرع الذي فيه المشروع ← الـ Workflow: **بدء 2027 - iOS App Store**.
+خلال 15 إلى 25 دقيقة تقريبًا تظهر النسخة في App Store Connect ← **TestFlight**. ثبّتي تطبيق TestFlight على جوالك وجرّبي النسخة قبل الإرسال.
+
+### 7. أرسليها للمراجعة
+في App Store Connect: الصور (موجودة جاهزة في `planner-2027/store-screenshots`)، والوصف، ورابط الخصوصية، ثم اختاري النسخة و**Submit for Review**.
+
+> الصور الخمس في `store-screenshots/` بالمقاس المطلوب لـ iPhone 6.9 بوصة (1320 × 2868)، ببيانات تجريبية.
 
 ---
 
@@ -96,7 +135,7 @@ npm run ios:open
 >
 > بياناتك على جهازك فقط، بدون حساب ولا إعلانات.
 
-**الصور (Screenshots):** مطلوبة بمقاس iPhone 6.9 بوصة (1320 × 2868). خذيها من المحاكي iPhone 16 Pro Max بالضغط على ⌘S، ويُفضّل 4 إلى 6 صور: اليوم، المهام، العادات، رحلتي، خطتي.
+**الصور (Screenshots):** جاهزة في مجلد `store-screenshots/` بمقاس iPhone 6.9 بوصة (1320 × 2868): اليوم، المهام، العادات، رحلتي، خطتي.
 
 ## الخطوة 6: الرفع والإرسال للمراجعة
 

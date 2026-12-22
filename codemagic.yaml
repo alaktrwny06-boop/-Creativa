@@ -1,0 +1,43 @@
+# Cloud build for the iOS app (no Mac needed).
+# Codemagic builds the app on a cloud Mac, signs it with your Apple account and uploads it to App Store Connect / TestFlight.
+# Before the first build:
+#   1. In Codemagic: Team settings → Integrations → Developer Portal → add your App Store Connect API key
+#      and name it exactly: BAD 2027 API Key
+#   2. Make sure bundle_identifier below matches the Bundle ID you registered with Apple
+#      (and appId in planner-2027/capacitor.config.ts).
+workflows:
+  ios-release:
+    name: بدء 2027 - iOS App Store
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    working_directory: planner-2027
+    integrations:
+      app_store_connect: BAD 2027 API Key
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: sa.bad.planner2027
+      vars:
+        XCODE_PROJECT: ios/App/App.xcodeproj
+        XCODE_SCHEME: App
+      node: 24
+      xcode: latest
+    scripts:
+      - name: Install dependencies
+        script: npm ci
+      - name: Build the app and copy it into the iOS project
+        script: npm run ios
+      - name: Apply signing profiles
+        script: xcode-project use-profiles
+      - name: Set build number
+        script: |
+          cd ios/App
+          agvtool new-version -all $(($BUILD_NUMBER + 1))
+      - name: Build IPA
+        script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
