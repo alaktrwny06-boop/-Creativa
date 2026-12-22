@@ -1,4 +1,4 @@
-import { Check, ChevronLeft, ChevronRight, Flame, Pencil, Plus, Sprout, Trash2 } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Flame, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { HABIT_ICONS, HABIT_SUGGESTIONS, MONTHS, WEEKDAYS, WEEKDAYS_SHORT } from '../lib/content';
 import type { Habit } from '../lib/types';
@@ -6,9 +6,11 @@ import { habitStats } from '../lib/habits';
 import { usePlanner } from '../store/planner';
 import { StepHeader } from '../components/StepHeader';
 import { Icon } from '../components/Icon';
+import { StickerCheck } from '../components/Illustrations';
 import { Sheet, useToast } from '../components/Overlay';
 import { Button, EmptyState, Field, IconButton, TextInput } from '../components/ui';
 import { cx, fmt, startOfDay, toKey } from '../lib/utils';
+import { burst } from '../lib/celebrate';
 
 export function daysLabel(days: number[]) {
   if (days.length === 7) return 'كل يوم';
@@ -26,7 +28,7 @@ export function Habits() {
       <StepHeader step="habits" />
       {habits.length === 0 ? (
         <EmptyState
-          art={<Sprout size={48} strokeWidth={1} />}
+          art={<StickerCheck className="w-14" />}
           title="ابدأ بعادة واحدة"
           body="عادة صغيرة تلتزم بها أفضل من خمس تتركها بعد أسبوع. اختر شيئًا تقدر تفعله حتى في أكثر أيامك انشغالًا."
           action={
@@ -107,7 +109,10 @@ function HabitCard({ habit, onEdit }: { habit: Habit; onEdit: () => void }) {
 
       <button
         type="button"
-        onClick={() => toggle(habit.id, toKey(today))}
+        onClick={(e) => {
+          if (!stats.todayDone) burst(e.currentTarget);
+          toggle(habit.id, toKey(today));
+        }}
         aria-pressed={stats.todayDone}
         className={cx(
           'mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full text-[14px] font-medium transition-all',

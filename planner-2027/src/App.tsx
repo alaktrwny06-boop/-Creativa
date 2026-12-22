@@ -1,6 +1,9 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { stepScores } from './store/planner';
+import { useToast } from './components/Overlay';
+import { burst, firstTime } from './lib/celebrate';
 import { STEPS } from './lib/content';
 import { StepNavProvider, useHashStep, useStepNav } from './lib/nav';
 import type { StepId } from './lib/types';
@@ -8,6 +11,7 @@ import { usePlanner } from './store/planner';
 import { TopBar } from './components/TopBar';
 import { ToastProvider } from './components/Overlay';
 import { Splash } from './components/Splash';
+import { Backdrop } from './components/Backdrop';
 import { Button } from './components/ui';
 import { Welcome } from './steps/Welcome';
 import { Intro } from './steps/Intro';
@@ -41,6 +45,7 @@ export default function App() {
     <ToastProvider>
       <StepNavProvider go={go}>
         <Splash />
+        <Backdrop />
         {step === 'welcome' ? (
           <Welcome go={go} />
         ) : (
@@ -79,8 +84,15 @@ function StepFooter({ step }: { step: Exclude<StepId, 'welcome'> }) {
   const prev = idx > 0 ? STEPS[idx - 1].id : 'welcome';
   const next = STEPS[idx + 1]?.id;
 
+  const toast = useToast();
+  const nextRef = useRef<HTMLButtonElement>(null);
   const onNext = () => {
     if (handlers.current?.next?.()) return;
+    const score = stepScores(usePlanner.getState())[step];
+    if (score >= 1 && firstTime(step)) {
+      burst(nextRef.current);
+      toast({ message: `أحسنت! أنهيت محطة «${STEPS[idx].label}»` });
+    }
     if (next) go(next);
   };
   const onBack = () => {
@@ -103,14 +115,14 @@ function StepFooter({ step }: { step: Exclude<StepId, 'welcome'> }) {
 
   const label = nextLabel ?? (next === 'summary' ? 'عرض خطتي' : 'التالي');
   return (
-    <footer className="sticky bottom-0 z-30 border-t border-sand/70 bg-cream/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md print:hidden">
-      <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-3 px-4 md:px-8">
+    <footer className="sticky bottom-0 z-30 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 md:px-8 print:hidden">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 rounded-full border border-white bg-white/85 px-2 shadow-[0_12px_40px_-16px_rgba(137,66,254,0.45)] backdrop-blur-md">
         <Button variant="ghost" onClick={onBack}>
           <ArrowRight size={18} />
           السابق
         </Button>
         <span className="hidden text-[12px] text-ink-faint md:block">Ctrl + Enter للانتقال إلى التالي</span>
-        <Button onClick={onNext} className="min-w-[140px]">
+        <Button ref={nextRef} onClick={onNext} className="min-w-[140px]">
           {label}
           <ArrowLeft size={18} />
         </Button>

@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, ListPlus, Target, X } from 'lucide-react';
+import { Check, ListPlus, X } from 'lucide-react';
+import { Illustration } from '../components/Illustrations';
 import { useState } from 'react';
 import { CATEGORIES, QUARTERS } from '../lib/content';
 import type { Goal, Quarter } from '../lib/types';
@@ -21,7 +22,7 @@ export function Plan() {
       <div className="page">
         <StepHeader step="plan" />
         <EmptyState
-          art={<Target size={48} strokeWidth={1} />}
+          art={<Illustration name="goals" className="w-40" />}
           title="لا توجد أهداف لتوزيعها بعد"
           body="الخطة السنوية تُبنى من أهدافك. أضف هدفًا واحدًا على الأقل، ثم ارجع هنا لتقسيمه على أرباع السنة."
           action={<Button onClick={() => go('goals')}>الذهاب إلى أهدافي</Button>}

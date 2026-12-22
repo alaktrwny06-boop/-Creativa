@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MONTHS, PRIORITIES, quarterForMonth } from '../lib/content';
 import type { Goal, Priority } from '../lib/types';
 import { usePlanner } from '../store/planner';
+import { burst, firstTime } from '../lib/celebrate';
 import { AutoTextarea, Button, Field, Segmented, TextInput } from './ui';
 
 export function GoalForm({ categoryId, goal, example, onDone }: { categoryId: string; goal?: Goal; example: string; onDone: (savedTitle: string) => void }) {
@@ -27,6 +28,7 @@ export function GoalForm({ categoryId, goal, example, onDone }: { categoryId: st
       updateGoal(goal.id, { ...payload, quarter: goal.quarter ?? (deadline !== null ? quarterForMonth(deadline) : null) });
     } else {
       addGoal({ ...payload, quarter: deadline !== null ? quarterForMonth(deadline) : null });
+      if (firstTime('first-goal')) burst(null, true);
     }
     onDone(payload.title);
   };

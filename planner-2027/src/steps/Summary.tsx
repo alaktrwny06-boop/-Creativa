@@ -1,5 +1,5 @@
 import { Check, Download, Pencil, Printer } from 'lucide-react';
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { CATEGORIES, CLOSING_LINE, MONTHS, QUARTERS, VISION_QUESTIONS } from '../lib/content';
 import type { StepId } from '../lib/types';
 import { useStepNav } from '../lib/nav';
@@ -11,6 +11,8 @@ import { useToast } from '../components/Overlay';
 import { Button } from '../components/ui';
 import { YearRuler } from '../components/YearRuler';
 import { Logo } from '../components/Logo';
+import { Illustration } from '../components/Illustrations';
+import { burst } from '../lib/celebrate';
 import { TileContent, sizeClass } from '../components/BoardTile';
 import { PriorityTag } from './Goals';
 import { daysLabel } from './Habits';
@@ -22,6 +24,10 @@ export function Summary() {
   const toast = useToast();
   const docRef = useRef<HTMLDivElement>(null);
   const [exporting, setExporting] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => burst(null, true), 500);
+    return () => clearTimeout(t);
+  }, []);
   const pct = completion(d);
   const visionAnswers = VISION_QUESTIONS.filter((q) => (d.vision[q.id] ?? '').trim());
   const cats = CATEGORIES.filter((c) => d.goals.some((g) => g.categoryId === c.id));
@@ -73,9 +79,12 @@ export function Summary() {
               <h1 className="mt-3 font-display text-[30px] font-medium leading-[1.4] md:text-[44px]">{d.name ? `خطة ${d.name} لعام 2027` : 'خطتي لعام 2027'}</h1>
               <p className="mt-4 max-w-md text-[15px] leading-8 text-white/80">سنة أحقق فيها أحلامي.</p>
             </div>
+            <div className="flex flex-col items-start gap-2 md:items-end">
+              <Illustration name="summary" bare className="w-28 md:w-36" />
             <p dir="ltr" className="font-display text-[96px] font-semibold leading-[0.85] tracking-[-0.05em] text-white md:text-[150px]" aria-hidden>
               2027
             </p>
+            </div>
           </div>
           <div className="mt-10 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/20 pt-6 text-[13px] text-white/75">
             <span>{countLabel(d.goals.length, 'هدف واحد', 'هدفان', 'أهداف', 'هدفًا')}</span>

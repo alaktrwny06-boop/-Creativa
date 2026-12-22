@@ -3,6 +3,7 @@ import { STEPS } from '../lib/content';
 import { useStepHandlers } from '../lib/nav';
 import { usePlanner } from '../store/planner';
 import { StepHeader } from '../components/StepHeader';
+import { Illustration } from '../components/Illustrations';
 import { cx, fmt } from '../lib/utils';
 
 export function Intro() {
@@ -28,7 +29,7 @@ export function Intro() {
     <div className="page">
       <div className="grid gap-16 lg:grid-cols-[1.2fr_1fr] lg:gap-24">
         <div>
-          <StepHeader step="intro" />
+          <StepHeader step="intro" art={false} />
           <label htmlFor="name" className="sr-only">اسمك</label>
           <input
             id="name"
@@ -56,7 +57,8 @@ export function Intro() {
           </p>
         </div>
 
-        <aside className="rounded-panel border border-sand bg-white/60 p-7 md:p-9">
+        <aside className="rounded-panel border border-sand bg-white/70 p-7 backdrop-blur md:p-9">
+          <Illustration name="intro" className="-mt-2 mb-4 w-36" />
           <h2 className="text-[15px] font-medium text-cocoa">ما ينتظرك في الرحلة</h2>
           <p className="mt-1 text-[13px] text-ink-faint">ثماني محطات، تقدر تتخطى أي سؤال وترجع له متى شئت.</p>
           <ol className="mt-6 space-y-0">

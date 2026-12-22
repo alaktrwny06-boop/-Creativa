@@ -13,6 +13,7 @@ import { Sheet, useToast } from '../components/Overlay';
 import { AutoTextarea, Button, EmptyState, Field, Segmented, TextInput } from '../components/ui';
 import { TileContent, sizeClass } from '../components/BoardTile';
 import { cx } from '../lib/utils';
+import { StickerCheck } from '../components/Illustrations';
 
 const SIZES: BoardSize[] = ['square', 'tall', 'wide'];
 const TONES: BoardTone[] = ['paper', 'sand', 'cocoa'];
@@ -83,7 +84,7 @@ export function Board() {
 
       {board.length === 0 ? (
         <EmptyState
-          art={<MoodboardArt />}
+          art={<StickerCheck className="w-14" />}
           title="لوحتك ما زالت بيضاء"
           body="أضف صور أماكن تحلم بزيارتها، أو بيت تتمناه، أو شخصية تلهمك. وأضف كلمات تختصر ما تريد أن تشعر به."
           action={
@@ -267,19 +268,5 @@ function ComposerForm({ state, onClose }: { state: { kind: 'quote' | 'word'; ite
         {state.item ? 'حفظ التعديل' : 'إضافة إلى اللوحة'}
       </Button>
     </form>
-  );
-}
-
-function MoodboardArt() {
-  return (
-    <svg width="120" height="84" viewBox="0 0 120 84" fill="none" aria-hidden>
-      <rect x="1" y="1" width="36" height="50" rx="8" stroke="currentColor" strokeWidth="1.2" />
-      <rect x="43" y="1" width="76" height="34" rx="8" stroke="currentColor" strokeWidth="1.2" />
-      <rect x="43" y="41" width="34" height="42" rx="8" stroke="currentColor" strokeWidth="1.2" />
-      <rect x="83" y="41" width="36" height="42" rx="8" fill="#D4CDFF" />
-      <rect x="1" y="57" width="36" height="26" rx="8" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 3" />
-      <path d="M8 40l9-10 7 7 5-4 6 7" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
-      <circle cx="27" cy="13" r="4" stroke="currentColor" strokeWidth="1.2" />
-    </svg>
   );
 }
