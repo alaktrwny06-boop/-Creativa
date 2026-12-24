@@ -1,0 +1,47 @@
+# Builds the بدء 2027 web app and publishes it to GitHub Pages at /bad-healthy-life/
+# Supabase keys: Settings → Secrets and variables → Actions → Variables
+#   VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY  (both are public, browser-side values)
+name: Publish planner web app
+
+on:
+  push:
+    branches: [main, claude/serene-meitner-jz6vzj]
+    paths: ['planner-2027/**', '.github/workflows/planner-pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: planner-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: planner-2027
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: planner-2027/package-lock.json
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+      - name: Report mode
+        run: |
+          if [ -n "${{ vars.VITE_SUPABASE_URL }}" ]; then echo "Built with Supabase (real accounts)"; else echo "::warning::No Supabase variables set: the app runs in demo mode"; fi
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: planner-2027/dist
+          destination_dir: bad-healthy-life
+          keep_files: true
+          commit_message: 'Publish بدء 2027 to /bad-healthy-life'

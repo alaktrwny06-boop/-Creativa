@@ -15,6 +15,8 @@ export interface Cloud {
   onChange(cb: (u: CloudUser | null, e: AuthEvent) => void): () => void;
   signUp(name: string, email: string, password: string): Promise<{ needsConfirm: boolean }>;
   signIn(email: string, password: string): Promise<void>;
+  /** redirects to Google and back; the session is picked up on return */
+  signInWithGoogle(): Promise<void>;
   resetPassword(email: string): Promise<void>;
   updatePassword(password: string): Promise<void>;
   signOut(): Promise<void>;
@@ -30,6 +32,8 @@ export interface Cloud {
 /** Arabic messages for the errors people actually hit. */
 export function authMessage(e: unknown): string {
   const m = String((e as { message?: string })?.message ?? e ?? '').toLowerCase();
+  if (m.includes('google-demo')) return 'الدخول بحساب Google يعمل بعد ربط التطبيق بقاعدة البيانات.';
+  if (m.includes('provider is not enabled') || m.includes('unsupported provider')) return 'الدخول بحساب Google غير مفعّل بعد.';
   if (m.includes('invalid login') || m.includes('invalid_credentials')) return 'البريد أو كلمة المرور غير صحيحة.';
   if (m.includes('already registered') || m.includes('already exists')) return 'هذا البريد مسجّل مسبقًا. سجّل الدخول بدلًا من ذلك.';
   if (m.includes('not confirmed')) return 'فعّل حسابك أولًا من الرسالة التي وصلت إلى بريدك.';
@@ -63,12 +67,12 @@ function supabaseCloud(url: string, key: string): Cloud {
   const sb = async () => {
     if (!client) {
       const { createClient } = await import('@supabase/supabase-js');
-      client = createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'bad-auth', detectSessionInUrl: true } });
+      client = createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'bad-auth', detectSessionInUrl: true, flowType: 'pkce' } });
     }
     return client;
   };
   const toUser = (u: { id: string; email?: string; user_metadata?: Record<string, unknown> } | null | undefined): CloudUser | null =>
-    u ? { id: u.id, email: u.email ?? '', name: (u.user_metadata?.name as string) || undefined } : null;
+    u ? { id: u.id, email: u.email ?? '', name: ((u.user_metadata?.name || u.user_metadata?.full_name || u.user_metadata?.given_name) as string) || undefined } : null;
   const redirect = () => window.location.origin + window.location.pathname;
   const check = <T extends { error: unknown }>(r: T) => {
     if (r.error) throw r.error;
@@ -97,6 +101,9 @@ function supabaseCloud(url: string, key: string): Cloud {
       // Supabase returns a user with no identities when the email is already taken (to avoid leaking accounts).
       if (r.data.user && r.data.user.identities?.length === 0) throw new Error('already registered');
       return { needsConfirm: !r.data.session };
+    },
+    async signInWithGoogle() {
+      check(await (await sb()).auth.signInWithOAuth({ provider: 'google', options: { redirectTo: redirect(), queryParams: { prompt: 'select_account' } } }));
     },
     async signIn(email, password) {
       check(await (await sb()).auth.signInWithPassword({ email, password }));
@@ -176,6 +183,9 @@ function localCloud(): Cloud {
       localStorage.setItem(SES, email);
       emit('SIGNED_IN');
       return { needsConfirm: false };
+    },
+    async signInWithGoogle() {
+      throw new Error('google-demo');
     },
     async signIn(email, password) {
       await wait();

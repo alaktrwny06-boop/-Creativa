@@ -1,11 +1,10 @@
-# تشغيل الحسابات ونسخة سطح المكتب
+# ربط قاعدة البيانات والدخول بحساب Google
 
-التطبيق جاهز بحسابات الإيميل وحفظ البيانات في السحابة، لكنه يعمل الآن في **وضع تجريبي**: الحسابات تُحفظ على الجهاز نفسه فقط. لتصير الحسابات حقيقية والبيانات محفوظة دائمًا في كل الأجهزة، اربطيه بقاعدة بيانات Supabase (مجانية)، ثم ارفعيه على رابط تثبّتينه على سطح المكتب.
+**رابط التطبيق:** https://alaktrwny06-boop.github.io/-Creativa/bad-healthy-life/
 
-المدة الإجمالية: نحو 20 دقيقة، كلها من المتصفح.
+التطبيق جاهز برمجيًا، لكنه يعمل الآن في **وضع تجريبي** (البيانات على الجهاز فقط). بعد الخطوات التالية يصير جاهزًا للعملاء: حسابات حقيقية بالإيميل أو Google، وبيانات محفوظة في السحابة لا تنحذف.
 
-> **الرابط الحالي للتطبيق:** https://alaktrwny06-boop.github.io/-Creativa/bad-healthy-life/
-> منشور على GitHub Pages (فرع `gh-pages`، مجلد `bad-healthy-life`)، ويمكن تثبيته على سطح المكتب مباشرة (الجزء 3). بعد ربط Supabase، ضعي هذا الرابط في **Site URL** و**Redirect URLs** بدل رابط Vercel، وأعيدي بناء النسخة بالمفتاحين.
+المدة: نحو 30 دقيقة، كلها من المتصفح. لا ترسلي أي مفتاح في المحادثة: كل المفاتيح تُوضع في إعدادات Supabase وGitHub مباشرة.
 
 ---
 
@@ -59,30 +58,49 @@
 
 ---
 
-## الجزء 2: رابط التطبيق (Vercel)
+## الجزء 2: ضعي المفتاحين في GitHub (يُبنى التطبيق تلقائيًا)
 
-1. ادخلي [vercel.com](https://vercel.com) ← **Sign Up** ← **Continue with GitHub**.
-2. **Add New…** ← **Project** ← اختاري المستودع `-Creativa` ← **Import**.
-3. الإعدادات:
-   - **Root Directory:** اضغطي Edit واختاري `planner-2027`
-   - **Framework Preset:** Vite (يُختار تلقائيًا)
-   - **Environment Variables:** أضيفي متغيرين:
+1. افتحي المستودع على GitHub ← **Settings** ← **Secrets and variables** ← **Actions** ← تبويب **Variables** ← **New repository variable**.
+2. أضيفي متغيرين:
 
-     | Name | Value |
-     |---|---|
-     | `VITE_SUPABASE_URL` | الـ Project URL |
-     | `VITE_SUPABASE_ANON_KEY` | الـ anon key |
+   | Name | Value |
+   |---|---|
+   | `VITE_SUPABASE_URL` | الـ Project URL |
+   | `VITE_SUPABASE_ANON_KEY` | الـ anon / publishable key |
 
-4. **Deploy**. بعد دقيقة تقريبًا يظهر رابطك، مثل `bad-2027.vercel.app`.
-
-> **مهم:** التحديثات الجديدة موجودة على الفرع `claude/serene-meitner-jz6vzj`. إما أن تدمجيه في `main` (أستطيع تجهيز طلب الدمج لك)، أو تغيّري في Vercel: **Settings** ← **Git** ← **Production Branch** إلى اسم الفرع.
+3. ارجعي إلى **Actions** ← **Publish planner web app** ← **Run workflow** (أو أخبريني وأعيد تشغيله). بعد دقيقتين يتحدّث الرابط، وتختفي رسالة «نسخة تجريبية» من شاشة الدخول.
 
 ### اربطي الرابط بـ Supabase
-ارجعي إلى Supabase ← **Authentication** ← **URL Configuration**:
-- **Site URL:** رابطك من Vercel
-- **Redirect URLs:** أضيفي رابطك نفسه، و`capacitor://localhost` (لتطبيق الآيفون لاحقًا)
+في Supabase ← **Authentication** ← **URL Configuration**:
+- **Site URL:** `https://alaktrwny06-boop.github.io/-Creativa/bad-healthy-life/`
+- **Redirect URLs:** أضيفي الرابط نفسه، و`capacitor://localhost` (لتطبيق الآيفون لاحقًا).
 
-بدون هذه الخطوة لن تعمل روابط التفعيل واستعادة كلمة المرور.
+بدون هذه الخطوة لن تعمل روابط التفعيل واستعادة كلمة المرور والدخول بـ Google.
+
+---
+
+## الجزء 2.5: الدخول بحساب Google
+
+### أ. من Google Cloud
+1. ادخلي [console.cloud.google.com](https://console.cloud.google.com) بحسابك ← أنشئي مشروعًا جديدًا باسم `bad-2027`.
+2. **APIs & Services** ← **OAuth consent screen** (أو **Google Auth Platform**):
+   - **App name:** بدء 2027
+   - **User support email:** بريدك
+   - **Audience:** External
+   - **Contact email:** بريدك ← **Create**.
+   - في **Branding** أضيفي شعار التطبيق ورابط سياسة الخصوصية.
+   - في **Audience** اضغطي **Publish app** حتى يقدر أي أحد يسجّل (وإلا يقتصر على حسابات التجربة).
+3. **Clients** (أو **Credentials** ← **Create credentials** ← **OAuth client ID**):
+   - **Application type:** Web application
+   - **Name:** BAD web
+   - **Authorized JavaScript origins:** `https://alaktrwny06-boop.github.io`
+   - **Authorized redirect URIs:** الرابط الذي تعطيك إياه Supabase في الخطوة التالية (شكله `https://xxxx.supabase.co/auth/v1/callback`).
+4. **Create**، وانسخي **Client ID** و**Client secret**.
+
+### ب. في Supabase
+**Authentication** ← **Sign In / Providers** ← **Google** ← فعّليه، والصقي Client ID وClient secret ← **Save**. انسخي **Callback URL** من نفس الصفحة وضعيه في الخطوة 3 أعلاه إن لم تفعلي.
+
+> الـ Client secret سري: يوضع في Supabase فقط، لا في التطبيق ولا في المحادثة.
 
 ---
 
@@ -104,4 +122,5 @@
 2. فعّلي الحساب من الرسالة، ثم سجّلي الدخول.
 3. أضيفي مهمة، وعلّمي صلاة، واكتبي في الفضفضة.
 4. افتحي الرابط من جوالك وسجّلي الدخول بالحساب نفسه. يجب أن تجدي كل شيء كما تركتِه.
-5. في **حسابي** يجب أن تظهر «محفوظة في حسابك» بدل «نسخة تجريبية».
+5. جرّبي «الدخول بحساب Google» من جهاز آخر.
+6. في **حسابي** يجب أن تظهر «محفوظة في حسابك» بدل «نسخة تجريبية».
