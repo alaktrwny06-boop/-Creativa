@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { CalendarDays, Check, Trash2 } from 'lucide-react';
+import { CalendarDays, Check, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
 import type { TaskPeriod, Todo } from '../lib/types';
 import { defaultDue, endOfMonth, endOfWeek, inPeriod, isOverdue, parseKey, relativeDay, shiftAnchor, today, toKey } from '../lib/dates';
@@ -40,8 +40,24 @@ export function useToggleTodo() {
   };
 }
 
+/** ✗: mark a task as not done (tapping again clears it). */
+export function useMissTodo() {
+  const setStatus = usePlanner((s) => s.setTodoStatus);
+  const toast = useToast();
+  return (todo: Todo) => {
+    haptic('light');
+    if (todo.missed) {
+      setStatus(todo.id, null);
+      return;
+    }
+    setStatus(todo.id, 'missed');
+    toast({ message: 'سجّلناها كغير منجزة. لا بأس، المهم تكمل.', action: { label: 'تراجع', run: () => setStatus(todo.id, null) } });
+  };
+}
+
 export function TodoItem({ todo, onEdit, showDate = true, extra }: { todo: Todo; onEdit: () => void; showDate?: boolean; extra?: React.ReactNode }) {
   const toggle = useToggleTodo();
+  const miss = useMissTodo();
   const overdue = isOverdue(todo);
   const due = parseKey(todo.date);
   return (
@@ -51,26 +67,11 @@ export function TodoItem({ todo, onEdit, showDate = true, extra }: { todo: Todo;
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, height: 0, marginTop: 0 }}
       transition={{ duration: 0.22 }}
-      className="flex items-center gap-3 rounded-[22px] bg-white p-3 pe-4 shadow-[0_8px_24px_-20px_rgba(33,37,41,0.5)]"
+      className="flex items-center gap-3 rounded-[22px] bg-white py-3 pe-3 ps-4 shadow-[0_8px_24px_-20px_rgba(33,37,41,0.5)]"
     >
-      <button
-        type="button"
-        role="checkbox"
-        aria-checked={todo.done}
-        aria-label={todo.done ? `إلغاء إنجاز «${todo.title}»` : `إنجاز «${todo.title}»`}
-        onClick={(e) => toggle(todo, e.currentTarget)}
-        className={cx(
-          'flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 transition-all active:scale-90',
-          todo.done ? 'border-brand bg-brand text-white' : 'border-sand-deep text-transparent hover:border-brand',
-        )}
-      >
-        <motion.span initial={false} animate={{ scale: todo.done ? 1 : 0.4, opacity: todo.done ? 1 : 0 }} transition={{ type: 'spring', stiffness: 500, damping: 22 }}>
-          <Check size={18} strokeWidth={3} />
-        </motion.span>
-      </button>
       <button type="button" onClick={onEdit} className="min-w-0 flex-1 text-start">
-        <span className={cx('block text-[15px] leading-6 transition-colors', todo.done ? 'text-ink-faint line-through decoration-sand-deep' : 'text-ink')}>{todo.title}</span>
-        {(showDate || overdue) && (
+        <span className={cx('block text-[15px] leading-6 transition-colors', todo.done ? 'text-ink-faint line-through decoration-sand-deep' : todo.missed ? 'text-[#C2334D]/80' : 'text-ink')}>{todo.title}</span>
+        {(showDate || overdue || todo.missed) && (
           <span className="mt-0.5 flex flex-wrap items-center gap-2 text-[12px]">
             {showDate && (
               <span className="inline-flex items-center gap-1 text-ink-faint">
@@ -79,10 +80,37 @@ export function TodoItem({ todo, onEdit, showDate = true, extra }: { todo: Todo;
               </span>
             )}
             {overdue && <span className="rounded-full bg-[#FDECEF] px-2 py-0.5 font-medium text-[#C2334D]">متأخرة</span>}
+            {todo.missed && <span className="rounded-full bg-[#FDECEF] px-2 py-0.5 font-medium text-[#C2334D]">لم تُنجز</span>}
           </span>
         )}
       </button>
       {extra}
+      <div className="flex shrink-0 items-center gap-1.5">
+        <button
+          type="button"
+          aria-pressed={todo.done}
+          aria-label={todo.done ? `إلغاء إنجاز «${todo.title}»` : `أنجزت «${todo.title}»`}
+          onClick={(e) => toggle(todo, e.currentTarget)}
+          className={cx(
+            'flex h-9 w-9 items-center justify-center rounded-full transition-all active:scale-90',
+            todo.done ? 'bg-[#22A06B] text-white shadow-[0_6px_14px_-6px_rgba(34,160,107,0.7)]' : 'bg-[#E8F6EF] text-[#22A06B] hover:bg-[#D3EFE1]',
+          )}
+        >
+          <Check size={18} strokeWidth={3} />
+        </button>
+        <button
+          type="button"
+          aria-pressed={!!todo.missed}
+          aria-label={todo.missed ? `إلغاء «لم تُنجز» عن «${todo.title}»` : `لم أنجز «${todo.title}»`}
+          onClick={() => miss(todo)}
+          className={cx(
+            'flex h-9 w-9 items-center justify-center rounded-full transition-all active:scale-90',
+            todo.missed ? 'bg-[#E5484D] text-white shadow-[0_6px_14px_-6px_rgba(229,72,77,0.7)]' : 'bg-[#FDECEF] text-[#E5484D] hover:bg-[#FAD9DF]',
+          )}
+        >
+          <X size={18} strokeWidth={3} />
+        </button>
+      </div>
     </motion.li>
   );
 }

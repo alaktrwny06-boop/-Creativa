@@ -1,3 +1,4 @@
+import { MonthTracker } from './MonthTracker';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Gift, Target } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -187,5 +188,10 @@ export function MonthlyHeader({ anchor }: { anchor: Date }) {
   const key = monthKey(anchor);
   const plan = usePlanner((s) => s.months[key]) ?? {};
   const updateMonth = usePlanner((s) => s.updateMonth);
-  return <FocusLine label="نية الشهر" placeholder="مثلًا: أعتني بصحتي أكثر" value={plan.focus ?? ''} onSave={(v) => updateMonth(key, { focus: v })} dep={key} />;
+  return (
+    <div className="space-y-3">
+      <FocusLine label="نية الشهر" placeholder="مثلًا: أعتني بصحتي أكثر" value={plan.focus ?? ''} onSave={(v) => updateMonth(key, { focus: v })} dep={key} />
+      <MonthTracker month={anchor} />
+    </div>
+  );
 }

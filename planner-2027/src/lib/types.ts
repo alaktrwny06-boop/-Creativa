@@ -54,6 +54,8 @@ export interface Todo {
   period: TaskPeriod;
   date: string;
   done: boolean;
+  /** marked ✗: the day passed without doing it */
+  missed?: boolean;
   doneAt?: number;
   createdAt: number;
 }
@@ -105,6 +107,20 @@ export interface Settings {
   coords?: { lat: number; lng: number };
 }
 
+export type TxType = 'expense' | 'income';
+
+/** A money entry in the finance section (amount in riyals). */
+export interface Transaction {
+  id: string;
+  type: TxType;
+  amount: number;
+  category: string;
+  note?: string;
+  /** yyyy-mm-dd */
+  date: string;
+  createdAt: number;
+}
+
 export interface PlannerData {
   name: string;
   reflection: Record<string, string>;
@@ -121,10 +137,13 @@ export interface PlannerData {
   /** yyyy-mm -> plan */
   months: Record<string, MonthPlan>;
   settings: Settings;
+  transactions: Transaction[];
+  /** yyyy-mm -> monthly spending budget */
+  budgets: Record<string, number>;
   visited: StepId[];
   updatedAt: number;
 }
 
 /** App tabs, in addition to the journey steps. */
-export type TabId = 'today' | 'tasks' | 'calendar' | 'tracker' | 'journey' | 'summary';
+export type TabId = 'today' | 'tasks' | 'calendar' | 'tracker' | 'journey' | 'summary' | 'finance';
 export type Route = StepId | Exclude<TabId, 'summary'>;

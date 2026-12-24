@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { BoardItem, DayLog, Goal, Habit, MonthPlan, PlannerData, PrayerId, Quarter, Settings, StepId, Task, Todo, WeekPlan } from '../lib/types';
+import type { BoardItem, DayLog, Goal, Habit, MonthPlan, PlannerData, PrayerId, Quarter, Settings, StepId, Task, Todo, Transaction, WeekPlan } from '../lib/types';
 import { REFLECTION_QUESTIONS, VISION_QUESTIONS } from '../lib/content';
 import { uid } from '../lib/utils';
 
@@ -37,6 +37,13 @@ interface Actions {
   addTodo: (t: Pick<Todo, 'title' | 'period' | 'date'>) => string;
   updateTodo: (id: string, patch: Partial<Todo>) => void;
   toggleTodo: (id: string) => boolean;
+  /** ✓ done, ✗ missed, or null to clear */
+  setTodoStatus: (id: string, status: 'done' | 'missed' | null) => void;
+  addTransaction: (t: Omit<Transaction, 'id' | 'createdAt'>) => void;
+  updateTransaction: (id: string, patch: Partial<Transaction>) => void;
+  removeTransaction: (id: string) => { tx: Transaction; index: number } | null;
+  restoreTransaction: (tx: Transaction, index: number) => void;
+  setBudget: (monthKey: string, amount: number | null) => void;
   removeTodo: (id: string) => { todo: Todo; index: number } | null;
   restoreTodo: (todo: Todo, index: number) => void;
 
@@ -64,6 +71,8 @@ const initial: PlannerData = {
   weeks: {},
   months: {},
   settings: { cityId: 'riyadh' },
+  transactions: [],
+  budgets: {},
   visited: [],
   updatedAt: Date.now(),
 };
@@ -176,10 +185,32 @@ export const usePlanner = create<PlannerData & Actions>()(
             todos: get().todos.map((t) => {
               if (t.id !== id) return t;
               nowDone = !t.done;
-              return { ...t, done: nowDone, doneAt: nowDone ? Date.now() : undefined };
+              return { ...t, done: nowDone, missed: false, doneAt: nowDone ? Date.now() : undefined };
             }),
           });
           return nowDone;
+        },
+        setTodoStatus: (id, status) =>
+          touch({
+            todos: get().todos.map((t) =>
+              t.id === id ? { ...t, done: status === 'done', missed: status === 'missed', doneAt: status === 'done' ? Date.now() : undefined } : t,
+            ),
+          }),
+        addTransaction: (t) => touch({ transactions: [{ ...t, id: uid(), createdAt: Date.now() }, ...get().transactions] }),
+        updateTransaction: (id, patch) => touch({ transactions: get().transactions.map((t) => (t.id === id ? { ...t, ...patch } : t)) }),
+        removeTransaction: (id) => {
+          const index = get().transactions.findIndex((t) => t.id === id);
+          if (index < 0) return null;
+          const tx = get().transactions[index];
+          touch({ transactions: get().transactions.filter((t) => t.id !== id) });
+          return { tx, index };
+        },
+        restoreTransaction: (tx, index) => touch({ transactions: insertAt(get().transactions, tx, index) }),
+        setBudget: (k, amount) => {
+          const budgets = { ...get().budgets };
+          if (amount === null) delete budgets[k];
+          else budgets[k] = amount;
+          touch({ budgets });
         },
         removeTodo: (id) => {
           const index = get().todos.findIndex((t) => t.id === id);
@@ -226,6 +257,8 @@ export const usePlanner = create<PlannerData & Actions>()(
         weeks: s.weeks,
         months: s.months,
         settings: s.settings,
+        transactions: s.transactions,
+        budgets: s.budgets,
         visited: s.visited,
         updatedAt: s.updatedAt,
       }),
@@ -237,7 +270,7 @@ export const usePlanner = create<PlannerData & Actions>()(
 export function snapshot(s: PlannerData): PlannerData {
   return {
     name: s.name, reflection: s.reflection, vision: s.vision, goals: s.goals, board: s.board, habits: s.habits,
-    letter: s.letter, todos: s.todos, days: s.days, weeks: s.weeks, months: s.months, settings: s.settings,
+    letter: s.letter, todos: s.todos, days: s.days, weeks: s.weeks, months: s.months, settings: s.settings, transactions: s.transactions, budgets: s.budgets,
     visited: s.visited, updatedAt: s.updatedAt,
   };
 }

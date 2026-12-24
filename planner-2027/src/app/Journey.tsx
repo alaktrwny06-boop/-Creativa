@@ -96,8 +96,6 @@ function Profile() {
           : { icon: <Cloud size={14} />, text: mode === 'local' ? 'محفوظة على هذا الجهاز (نسخة تجريبية)' : `محفوظة في حسابك${lastSaved ? '' : ''}`, cls: 'text-[#2F8F68]' };
   return (
     <section className="relative overflow-hidden rounded-[30px] bg-brand p-5 text-white">
-      <div aria-hidden className="absolute -left-10 -top-10 h-36 w-36 rounded-full bg-white/10" />
-      <div aria-hidden className="absolute -bottom-12 left-20 h-28 w-28 rounded-full bg-sun/30" />
       <div className="relative flex items-center gap-4">
         <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white text-[26px] font-semibold text-brand">{first ? first[0] : '؟'}</span>
         <div className="min-w-0 flex-1">

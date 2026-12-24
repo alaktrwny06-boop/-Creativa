@@ -40,7 +40,7 @@ export function inPeriod(t: Todo, period: TaskPeriod, anchor: Date) {
   return d.getFullYear() === anchor.getFullYear() && d.getMonth() === anchor.getMonth();
 }
 
-export const isOverdue = (t: Todo, now = today()) => !t.done && parseKey(t.date) < now;
+export const isOverdue = (t: Todo, now = today()) => !t.done && !t.missed && parseKey(t.date) < now;
 
 /** Default due date for a new task in a period: the day itself, the week's last day, or the month's last day. */
 export function defaultDue(period: TaskPeriod, anchor: Date) {

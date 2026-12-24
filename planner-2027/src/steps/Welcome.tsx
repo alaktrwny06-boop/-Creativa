@@ -6,7 +6,6 @@ import { completion, usePlanner } from '../store/planner';
 import { Button } from '../components/ui';
 import { YearRuler } from '../components/YearRuler';
 import { Logo } from '../components/Logo';
-import { StickerCheck, StickerPill, StickerSquiggle, StickerStar } from '../components/Illustrations';
 import { fmt } from '../lib/utils';
 
 const DIGITS = ['2', '0', '2', '7'];
@@ -62,11 +61,6 @@ export function Welcome({ go }: { go: (s: Route) => void }) {
 
           {/* The year */}
           <div className="relative order-1 lg:order-2" aria-hidden>
-            <Floating delay={1.0} className="absolute -top-10 left-[-1%] w-12 md:-top-16 md:w-16"><StickerCheck /></Floating>
-            <Floating delay={1.15} className="absolute right-[4%] top-[-14px] w-9 md:w-12" amp={8}><StickerStar /></Floating>
-            <Floating delay={1.3} className="absolute -right-4 bottom-[-6px] hidden w-20 md:block" amp={5}><StickerPill /></Floating>
-            <Floating delay={1.45} className="absolute -bottom-2 left-[-4%] w-14 md:bottom-0 md:w-20" amp={7}><StickerSquiggle /></Floating>
-            <Floating delay={1.6} className="absolute left-[44%] top-[-26px] hidden w-7 md:block" amp={9}><StickerStar color="#FED728" /></Floating>
             <div dir="ltr" className="flex select-none justify-center font-display font-semibold leading-[0.85] tracking-[-0.05em] text-brand lg:justify-end">
               {DIGITS.map((d, i) => (
                 <motion.span
@@ -97,28 +91,5 @@ export function Welcome({ go }: { go: (s: Route) => void }) {
         </motion.blockquote>
       </div>
     </div>
-  );
-}
-
-function Floating({ children, className, delay = 0, amp = 6 }: { children: React.ReactNode; className?: string; delay?: number; amp?: number }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, scale: 0.4, rotate: -20 }}
-      animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1, rotate: 0, y: [0, -amp, 0] }}
-      transition={
-        reduce
-          ? undefined
-          : {
-              opacity: { delay, duration: 0.4 },
-              scale: { delay, type: 'spring', stiffness: 260, damping: 14 },
-              rotate: { delay, type: 'spring', stiffness: 260, damping: 14 },
-              y: { delay: delay + 0.6, duration: 4 + amp / 4, repeat: Infinity, ease: 'easeInOut' },
-            }
-      }
-    >
-      {children}
-    </motion.div>
   );
 }

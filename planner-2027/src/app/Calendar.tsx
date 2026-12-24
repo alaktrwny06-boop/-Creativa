@@ -10,6 +10,7 @@ import { usePlanner } from '../store/planner';
 import { cx, fmt } from '../lib/utils';
 import { MoodFace, PrayerGlyph } from '../components/Art';
 import { TodoItem, TodoSheet } from '../components/Todos';
+import { MonthTracker } from '../components/MonthTracker';
 import { AppHeader } from './AppHeader';
 
 const hijriMonthFmt = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { month: 'long', year: 'numeric' });
@@ -71,6 +72,7 @@ export function Calendar() {
               const md = moodOf(day?.mood);
               const items = d.todos.filter((t) => inPeriod(t, 'daily', c));
               const allDone = items.length > 0 && items.every((t) => t.done);
+              const anyMissed = items.some((t) => t.missed);
               const pr = PRAYERS.filter((p) => day?.prayers?.[p.id]).length;
               const isSel = sameDay(c, selected);
               const isToday = sameDay(c, now);
@@ -95,6 +97,7 @@ export function Calendar() {
                   <span className={cx('text-[9px] tabular-nums', isSel ? 'text-white/70' : 'text-ink-faint')}>{hijriDay(c)}</span>
                   <span className="mt-0.5 flex h-1.5 items-center gap-0.5">
                     {items.length > 0 && <span className={cx('h-1.5 w-1.5 rounded-full', allDone ? 'bg-sun' : isSel ? 'bg-white' : 'bg-brand')} />}
+                    {anyMissed && <span className="h-1.5 w-1.5 rounded-full bg-[#E5484D]" />}
                     {pr === 5 && <span className={cx('h-1.5 w-1.5 rounded-full', isSel ? 'bg-sun' : 'bg-[#8ED1B5]')} />}
                   </span>
                 </button>
@@ -105,6 +108,7 @@ export function Calendar() {
         <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-ink-faint">
           <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-brand" />مهام</span>
           <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-sun" />أنجزت كل المهام</span>
+          <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-[#E5484D]" />مهمة لم تُنجز</span>
           <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-[#8ED1B5]" />الصلوات الخمس</span>
           <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#A57CFF]" />الشعور</span>
         </div>
@@ -116,6 +120,10 @@ export function Calendar() {
           </div>
         )}
       </section>
+
+      <div className="mt-4">
+        <MonthTracker month={month} />
+      </div>
 
       {/* selected day */}
       <section className="mt-6">
