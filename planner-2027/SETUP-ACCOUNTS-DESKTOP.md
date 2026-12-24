@@ -4,8 +4,8 @@
 
 المدة الإجمالية: نحو 20 دقيقة، كلها من المتصفح.
 
-> **الرابط الحالي للتطبيق:** https://alaktrwny06-boop.github.io/-Creativa/planner/
-> منشور على GitHub Pages (فرع `gh-pages`، مجلد `planner`)، ويمكن تثبيته على سطح المكتب مباشرة (الجزء 3). بعد ربط Supabase، ضعي هذا الرابط في **Site URL** و**Redirect URLs** بدل رابط Vercel، وأعيدي بناء النسخة بالمفتاحين.
+> **الرابط الحالي للتطبيق:** https://alaktrwny06-boop.github.io/-Creativa/bad-healthy-life/
+> منشور على GitHub Pages (فرع `gh-pages`، مجلد `bad-healthy-life`)، ويمكن تثبيته على سطح المكتب مباشرة (الجزء 3). بعد ربط Supabase، ضعي هذا الرابط في **Site URL** و**Redirect URLs** بدل رابط Vercel، وأعيدي بناء النسخة بالمفتاحين.
 
 ---
 
