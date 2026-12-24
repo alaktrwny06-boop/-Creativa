@@ -1,0 +1,39 @@
+{
+  "name": "2027 | سنة أحقق فيها أحلامي",
+  "short_name": "بدء 2027",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#8942FE",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "./",
+  "description": "مخطط يومي وسنوي: صلواتك وأذكارك ومشاعرك ومهامك في مكان واحد.",
+  "shortcuts": [
+    {
+      "name": "يومي",
+      "url": "./#today"
+    },
+    {
+      "name": "التخطيط",
+      "url": "./#tasks"
+    },
+    {
+      "name": "التقويم",
+      "url": "./#calendar"
+    }
+  ]
+}
