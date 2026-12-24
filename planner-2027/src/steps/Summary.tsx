@@ -228,7 +228,7 @@ export function Summary() {
       </div>
 
       <div className="mx-auto mt-4 flex max-w-4xl flex-col items-center gap-3 border-t border-sand pt-10 text-center print:hidden">
-        <p className="text-[14px] text-ink-muted">خطتك محفوظة على هذا الجهاز. ارجع إليها متى شئت، وعدّل ما تحتاج إليه.</p>
+        <p className="text-[14px] text-ink-muted">خطتك محفوظة في حسابك. ارجع إليها متى شئت، وعدّل ما تحتاج إليه.</p>
         <div className="flex flex-wrap justify-center gap-2">
           <Button variant="secondary" onClick={() => go('goals')}>
             الرجوع إلى أهدافي

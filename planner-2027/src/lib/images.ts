@@ -8,6 +8,17 @@ import { uid } from './utils';
 const PREFIX = 'planner2027:img:';
 const cache = new Map<string, string>();
 
+/** Set by the account layer so photos follow the user to every device. */
+interface Remote {
+  upload: (id: string, dataUrl: string) => Promise<void>;
+  download: (id: string) => Promise<string | null>;
+  remove: (id: string) => Promise<void>;
+}
+let remote: Remote | null = null;
+export const setImageRemote = (r: Remote | null) => {
+  remote = r;
+};
+
 export async function compressImage(file: File, maxSide = 1400, quality = 0.82): Promise<Blob> {
   const bitmapUrl = URL.createObjectURL(file);
   try {
@@ -48,17 +59,25 @@ export async function saveImage(file: File, existingId?: string): Promise<string
   const id = existingId ?? uid();
   await set(PREFIX + id, dataUrl);
   cache.set(id, dataUrl);
+  remote?.upload(id, dataUrl).catch(() => {});
   return id;
 }
 
 export async function loadImage(id: string): Promise<string | undefined> {
   if (cache.has(id)) return cache.get(id);
-  const v = await get<string>(PREFIX + id);
+  let v = await get<string>(PREFIX + id);
+  if (!v && remote) {
+    v = (await remote.download(id).catch(() => null)) ?? undefined;
+    if (v) await set(PREFIX + id, v);
+  }
   if (v) cache.set(id, v);
   return v;
 }
 
+export const clearImageCache = () => cache.clear();
+
 export async function deleteImage(id: string) {
   cache.delete(id);
   await del(PREFIX + id);
+  remote?.remove(id).catch(() => {});
 }

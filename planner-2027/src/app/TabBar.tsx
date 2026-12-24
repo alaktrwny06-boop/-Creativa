@@ -1,15 +1,15 @@
 import { motion } from 'framer-motion';
-import { BookOpen, House, ListChecks, Map, Repeat } from 'lucide-react';
+import { CalendarDays, House, NotebookPen, Repeat, UserRound } from 'lucide-react';
 import type { Route } from '../lib/types';
 import { haptic } from '../lib/native';
 import { cx } from '../lib/utils';
 
 const TABS: { id: Route; label: string; icon: typeof House }[] = [
-  { id: 'today', label: 'اليوم', icon: House },
-  { id: 'tasks', label: 'المهام', icon: ListChecks },
+  { id: 'today', label: 'يومي', icon: House },
+  { id: 'tasks', label: 'التخطيط', icon: NotebookPen },
+  { id: 'calendar', label: 'التقويم', icon: CalendarDays },
   { id: 'tracker', label: 'العادات', icon: Repeat },
-  { id: 'journey', label: 'رحلتي', icon: Map },
-  { id: 'summary', label: 'خطتي', icon: BookOpen },
+  { id: 'journey', label: 'حسابي', icon: UserRound },
 ];
 
 export function TabBar({ route, go }: { route: Route; go: (r: Route) => void }) {
@@ -20,7 +20,7 @@ export function TabBar({ route, go }: { route: Route; go: (r: Route) => void }) 
     >
       <ul className="flex h-[68px] items-stretch">
         {TABS.map(({ id, label, icon: I }) => {
-          const active = route === id;
+          const active = route === id || (id === 'journey' && route === 'summary');
           return (
             <li key={id} className="flex-1">
               <button

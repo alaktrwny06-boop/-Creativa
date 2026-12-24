@@ -53,7 +53,7 @@ export function Intro() {
             )}
           />
           <p id="name-msg" role={error ? 'alert' : undefined} className={cx('mt-3 text-[14px]', error ? 'text-[#C2334D]' : 'text-ink-faint')}>
-            {error || (name.trim() ? `أهلًا ${name.trim()}، رحلتك محفوظة على هذا الجهاز فقط.` : 'كل ما تكتبه يُحفظ على جهازك تلقائيًا.')}
+            {error || (name.trim() ? `أهلًا ${name.trim()}، رحلتك محفوظة في حسابك.` : 'كل ما تكتبه يُحفظ في حسابك تلقائيًا.')}
           </p>
         </div>
 

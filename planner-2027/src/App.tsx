@@ -11,6 +11,9 @@ import { TabBar } from './app/TabBar';
 import { Today } from './app/Today';
 import { Tasks } from './app/Tasks';
 import { Journey } from './app/Journey';
+import { Calendar } from './app/Calendar';
+import { AuthScreen } from './app/Auth';
+import { AuthProvider, useAuth } from './lib/auth';
 import { usePlanner } from './store/planner';
 import { TopBar } from './components/TopBar';
 import { ToastProvider } from './components/Overlay';
@@ -40,6 +43,30 @@ const VIEWS: Record<Exclude<StepId, 'welcome'>, (p: object) => JSX.Element> = {
 };
 
 export default function App() {
+  return (
+    <AuthProvider>
+      <Gate />
+    </AuthProvider>
+  );
+}
+
+function Gate() {
+  const { user, loading, recovery } = useAuth();
+  return (
+    <>
+      <Splash hold={loading} />
+      {loading ? null : !user || recovery ? (
+        <ToastProvider>
+          <AuthScreen />
+        </ToastProvider>
+      ) : (
+        <Main key={user.id} />
+      )}
+    </>
+  );
+}
+
+function Main() {
   const { step, direction, go } = useHashStep();
   const markVisited = usePlanner((s) => s.markVisited);
   const reduce = useReducedMotion();
@@ -50,7 +77,6 @@ export default function App() {
   return (
     <ToastProvider>
       <StepNavProvider go={go}>
-        <Splash />
         <Backdrop />
         {step === 'welcome' ? (
           <Welcome go={go} />
@@ -97,6 +123,7 @@ export default function App() {
 function TabView({ route, go }: { route: Route; go: (r: Route) => void }) {
   if (route === 'today') return <Today go={go} />;
   if (route === 'tasks') return <Tasks />;
+  if (route === 'calendar') return <Calendar />;
   if (route === 'tracker') return <Habits variant="tab" />;
   if (route === 'journey') return <Journey go={go} />;
   return <Summary />;

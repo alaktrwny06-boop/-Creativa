@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, ChevronDown, Download, MoreHorizontal, RotateCcw, Upload, X } from 'lucide-react';
+import { Check, ChevronDown, Download, MoreHorizontal, Upload, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { STEPS } from '../lib/content';
 import type { Route, StepId } from '../lib/types';
@@ -7,8 +7,8 @@ import { completion, stepScores, usePlanner } from '../store/planner';
 import { cx, fmt } from '../lib/utils';
 import { YearRuler } from './YearRuler';
 import { LogoMark } from './Logo';
-import { ConfirmDialog, useToast } from './Overlay';
-import { exportBackup, readBackup, clearImages } from '../lib/backup';
+import { useToast } from './Overlay';
+import { exportBackup, readBackup } from '../lib/backup';
 
 function useClickOutside(open: boolean, close: () => void) {
   const ref = useRef<HTMLDivElement>(null);
@@ -54,7 +54,6 @@ export function TopBar({ step, go }: { step: StepId; go: (s: Route) => void }) {
   const idx = STEPS.findIndex((s) => s.id === step);
   const [menu, setMenu] = useState(false);
   const [more, setMore] = useState(false);
-  const [confirmReset, setConfirmReset] = useState(false);
   const menuRef = useClickOutside(menu, () => setMenu(false));
   const moreRef = useClickOutside(more, () => setMore(false));
   const fileRef = useRef<HTMLInputElement>(null);
@@ -158,9 +157,6 @@ export function TopBar({ step, go }: { step: StepId; go: (s: Route) => void }) {
                     استعادة من نسخة احتياطية
                   </MenuItem>
                   <div className="my-1 h-px bg-sand" />
-                  <MenuItem icon={<RotateCcw size={16} />} danger onClick={() => { setConfirmReset(true); setMore(false); }}>
-                    البدء من جديد
-                  </MenuItem>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -195,19 +191,6 @@ export function TopBar({ step, go }: { step: StepId; go: (s: Route) => void }) {
           } catch {
             toast({ message: 'هذا الملف ليس نسخة احتياطية من التطبيق. اختر ملف ‎.json‎ حفظته منه.' });
           }
-        }}
-      />
-      <ConfirmDialog
-        open={confirmReset}
-        onClose={() => setConfirmReset(false)}
-        title="البدء من جديد؟"
-        body="سيُحذف كل ما كتبته على هذا الجهاز: الإجابات والأهداف والصور والعادات والمهام والرسالة. احفظ نسخة احتياطية أولًا إن أردت الاحتفاظ بها."
-        confirmLabel="حذف كل شيء"
-        onConfirm={async () => {
-          data.reset();
-          await clearImages();
-          localStorage.removeItem('planner-2027:onboarded');
-          go('welcome');
         }}
       />
     </header>

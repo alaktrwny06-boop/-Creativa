@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { STEPS } from './content';
 import type { Route, StepId } from './types';
 
-export const TAB_ROUTES: Route[] = ['today', 'tasks', 'tracker', 'journey', 'summary'];
+export const TAB_ROUTES: Route[] = ['today', 'tasks', 'calendar', 'tracker', 'journey', 'summary'];
 const VALID: Route[] = ['welcome', ...TAB_ROUTES, ...STEPS.map((s) => s.id)];
 const LAST_KEY = 'planner-2027:last-step';
 const ONBOARDED = 'planner-2027:onboarded';

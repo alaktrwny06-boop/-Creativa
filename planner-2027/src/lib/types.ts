@@ -70,6 +70,41 @@ export type StepId =
   | 'letter'
   | 'summary';
 
+export type PrayerId = 'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha';
+export type MoodId = 'happy' | 'calm' | 'grateful' | 'tired' | 'anxious' | 'sad';
+
+/** Everything recorded for one calendar day. */
+export interface DayLog {
+  prayers?: Partial<Record<PrayerId, boolean>>;
+  /** dhikr id -> times said, for the morning and evening sets */
+  adhkar?: { morning?: Record<string, number>; evening?: Record<string, number> };
+  mood?: MoodId;
+  moodNote?: string;
+  /** free writing: فضفضة */
+  vent?: string;
+  /** the day's top three */
+  priorities?: string[];
+}
+
+export interface WeekPlan {
+  focus?: string;
+  reward?: string;
+  /** % of the week's tasks to unlock the reward */
+  target?: number;
+  claimedAt?: number;
+}
+
+export interface MonthPlan {
+  focus?: string;
+  intentions?: string[];
+}
+
+export interface Settings {
+  cityId: string;
+  /** set when the city is taken from the device location */
+  coords?: { lat: number; lng: number };
+}
+
 export interface PlannerData {
   name: string;
   reflection: Record<string, string>;
@@ -79,10 +114,17 @@ export interface PlannerData {
   habits: Habit[];
   letter: string;
   todos: Todo[];
+  /** yyyy-mm-dd -> day log */
+  days: Record<string, DayLog>;
+  /** week start (Sunday) yyyy-mm-dd -> plan */
+  weeks: Record<string, WeekPlan>;
+  /** yyyy-mm -> plan */
+  months: Record<string, MonthPlan>;
+  settings: Settings;
   visited: StepId[];
   updatedAt: number;
 }
 
 /** App tabs, in addition to the journey steps. */
-export type TabId = 'today' | 'tasks' | 'tracker' | 'journey' | 'summary';
+export type TabId = 'today' | 'tasks' | 'calendar' | 'tracker' | 'journey' | 'summary';
 export type Route = StepId | Exclude<TabId, 'summary'>;

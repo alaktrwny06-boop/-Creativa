@@ -3,9 +3,11 @@ import { useEffect, useState } from 'react';
 import { Logo } from './Logo';
 
 /** Opening screen: only the logo, every time the site is opened. Tap to skip. */
-export function Splash() {
+export function Splash({ hold = false }: { hold?: boolean }) {
   const reduce = useReducedMotion();
-  const [show, setShow] = useState(true);
+  const [timeUp, setTimeUp] = useState(false);
+  const show = hold || !timeUp;
+  const setShow = (v: boolean) => setTimeUp(!v);
 
   useEffect(() => {
     const t = setTimeout(() => setShow(false), reduce ? 600 : 1600);

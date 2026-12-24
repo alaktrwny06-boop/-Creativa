@@ -5,9 +5,8 @@
   "dir": "rtl",
   "start_url": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#FFFFFF",
-  "theme_color": "#F7F7FA",
+  "theme_color": "#8942FE",
   "icons": [
     {
       "src": "icon-192.png",
@@ -19,6 +18,22 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "id": "./",
+  "description": "مخطط يومي وسنوي: صلواتك وأذكارك ومشاعرك ومهامك في مكان واحد.",
+  "shortcuts": [
+    {
+      "name": "يومي",
+      "url": "./#today"
+    },
+    {
+      "name": "التخطيط",
+      "url": "./#tasks"
+    },
+    {
+      "name": "التقويم",
+      "url": "./#calendar"
     }
   ]
 }

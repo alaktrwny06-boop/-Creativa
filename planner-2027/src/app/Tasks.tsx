@@ -8,9 +8,10 @@ import { usePlanner } from '../store/planner';
 import { haptic } from '../lib/native';
 import { cx, fmt } from '../lib/utils';
 import { PERIODS, TodoItem, TodoSheet } from '../components/Todos';
-import { Illustration } from '../components/Illustrations';
 import { Segmented } from '../components/ui';
 import { AppHeader } from './AppHeader';
+import { DailyHeader, MonthlyHeader, WeeklyHeader } from '../components/PlanHeaders';
+import { TasksArt } from '../components/Art';
 
 const PERIOD_KEY = 'planner-2027:tasks-period';
 export const openTasks = (p: TaskPeriod) => sessionStorage.setItem(PERIOD_KEY, p);
@@ -39,12 +40,12 @@ export function Tasks() {
 
   return (
     <div className="app-page">
-      <AppHeader title="المهام" subtitle="نظّم يومك وأسبوعك وشهرك، خطوة بخطوة." />
+      <AppHeader title="التخطيط" subtitle="خطّط ليومك وأسبوعك وشهرك، وكافئ نفسك على الإنجاز." />
 
       <Segmented name="نوع المهام" value={period} onChange={setPeriod} options={PERIODS.map((p) => ({ id: p.id, label: p.label }))} />
 
       {/* period navigator */}
-      <div className="mt-4 rounded-[24px] border border-sand bg-white p-3">
+      <div className="mt-4 rounded-[28px] bg-white p-3">
         <div className="flex items-center justify-between gap-2">
           <NavArrow label="السابق" onClick={() => setAnchor(shiftAnchor(period, anchor, -1))}>
             <ChevronRight size={20} />
@@ -66,6 +67,12 @@ export function Tasks() {
           </div>
         )}
       </div>
+
+      <div className="mt-4">
+        {period === 'daily' ? <DailyHeader anchor={anchor} /> : period === 'weekly' ? <WeeklyHeader anchor={anchor} /> : <MonthlyHeader anchor={anchor} />}
+      </div>
+
+      <h2 className="mb-1 mt-7 text-[17px] font-semibold text-cocoa">مهام {noun}</h2>
 
       {/* progress */}
       {list.length > 0 && (
@@ -109,10 +116,10 @@ export function Tasks() {
         </section>
       )}
 
-      <section className="mt-6">
+      <section className="mt-3">
         {list.length === 0 ? (
-          <div className="flex flex-col items-center rounded-[28px] border border-dashed border-sand-deep bg-white/60 px-6 py-10 text-center">
-            <Illustration name="plan" className="w-32" />
+          <div className="flex flex-col items-center rounded-[28px] bg-white/70 px-6 py-8 text-center">
+            <TasksArt className="w-32" />
             <h3 className="mt-2 text-[16px] font-semibold text-cocoa">لا توجد مهام {period === 'daily' ? 'في هذا اليوم' : period === 'weekly' ? 'في هذا الأسبوع' : 'في هذا الشهر'}</h3>
             <p className="mt-1 max-w-xs text-[13px] leading-6 text-ink-muted">ابدأ بمهمة واحدة واضحة، فالخطوة الأولى أهم الخطوات.</p>
             <button type="button" onClick={() => setSheet({})} className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-brand px-6 text-[14px] font-medium text-white">

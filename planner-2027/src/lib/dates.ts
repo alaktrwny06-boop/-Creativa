@@ -74,3 +74,11 @@ export function periodTitle(period: TaskPeriod, anchor: Date, now = today()) {
 }
 
 export { toKey };
+
+const hijriFmt = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' });
+const hijriDayFmt = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { day: 'numeric' });
+/** "15 رجب 1448 هـ" */
+export const hijriLabel = (d: Date) => hijriFmt.format(d);
+export const hijriDay = (d: Date) => hijriDayFmt.format(d);
+export const weekKey = (d: Date) => toKey(startOfWeek(d));
+export const monthKey = (d: Date) => toKey(d).slice(0, 7);

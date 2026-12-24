@@ -51,7 +51,7 @@ export function TodoItem({ todo, onEdit, showDate = true, extra }: { todo: Todo;
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, height: 0, marginTop: 0 }}
       transition={{ duration: 0.22 }}
-      className="flex items-center gap-3 rounded-[20px] border border-sand bg-white p-3 pe-4"
+      className="flex items-center gap-3 rounded-[22px] bg-white p-3 pe-4 shadow-[0_8px_24px_-20px_rgba(33,37,41,0.5)]"
     >
       <button
         type="button"

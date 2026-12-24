@@ -17,7 +17,7 @@ export function Backdrop() {
       <svg className="absolute left-[4%] top-[24%] h-7 w-7 opacity-60" viewBox="0 0 24 24">
         <path d="M12 3v18M3 12h18" stroke="#A57CFF" strokeWidth="3" strokeLinecap="round" />
       </svg>
-      <svg className="absolute right-[5%] top-[16%] h-10 w-10 opacity-70" viewBox="0 0 40 40">
+      <svg className="absolute right-[5%] top-[52%] h-10 w-10 opacity-50" viewBox="0 0 40 40">
         <circle cx="20" cy="20" r="14" fill="none" stroke="#FED728" strokeWidth="5" />
       </svg>
       <svg className="absolute bottom-[14%] left-[6%] hidden h-8 w-20 opacity-50 md:block" viewBox="0 0 80 30">

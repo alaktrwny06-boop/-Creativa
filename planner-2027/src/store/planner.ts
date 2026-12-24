@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { BoardItem, Goal, Habit, PlannerData, Quarter, StepId, Task, Todo } from '../lib/types';
+import type { BoardItem, DayLog, Goal, Habit, MonthPlan, PlannerData, PrayerId, Quarter, Settings, StepId, Task, Todo, WeekPlan } from '../lib/types';
 import { REFLECTION_QUESTIONS, VISION_QUESTIONS } from '../lib/content';
 import { uid } from '../lib/utils';
 
@@ -40,6 +40,13 @@ interface Actions {
   removeTodo: (id: string) => { todo: Todo; index: number } | null;
   restoreTodo: (todo: Todo, index: number) => void;
 
+  updateDay: (key: string, patch: Partial<DayLog>) => void;
+  setPrayer: (key: string, id: PrayerId, value: boolean) => void;
+  setDhikr: (key: string, set: 'morning' | 'evening', id: string, count: number) => void;
+  updateWeek: (weekKey: string, patch: Partial<WeekPlan>) => void;
+  updateMonth: (monthKey: string, patch: Partial<MonthPlan>) => void;
+  updateSettings: (patch: Partial<Settings>) => void;
+
   importData: (d: PlannerData) => void;
   reset: () => void;
 }
@@ -53,6 +60,10 @@ const initial: PlannerData = {
   habits: [],
   letter: '',
   todos: [],
+  days: {},
+  weeks: {},
+  months: {},
+  settings: { cityId: 'riyadh' },
   visited: [],
   updatedAt: Date.now(),
 };
@@ -179,13 +190,28 @@ export const usePlanner = create<PlannerData & Actions>()(
         },
         restoreTodo: (todo, index) => touch({ todos: insertAt(get().todos, todo, index) }),
 
-        importData: (d) => set({ ...initial, ...d, updatedAt: Date.now() }),
+        updateDay: (key, patch) => touch({ days: { ...get().days, [key]: { ...get().days[key], ...patch } } }),
+        setPrayer: (key, id, value) => {
+          const day = get().days[key] ?? {};
+          touch({ days: { ...get().days, [key]: { ...day, prayers: { ...day.prayers, [id]: value } } } });
+        },
+        setDhikr: (key, which, id, count) => {
+          const day = get().days[key] ?? {};
+          const adhkar = { ...day.adhkar, [which]: { ...day.adhkar?.[which], [id]: count } };
+          touch({ days: { ...get().days, [key]: { ...day, adhkar } } });
+        },
+        updateWeek: (k, patch) => touch({ weeks: { ...get().weeks, [k]: { ...get().weeks[k], ...patch } } }),
+        updateMonth: (k, patch) => touch({ months: { ...get().months, [k]: { ...get().months[k], ...patch } } }),
+        updateSettings: (patch) => touch({ settings: { ...get().settings, ...patch } }),
+
+        importData: (d) => set({ ...initial, ...d, updatedAt: d.updatedAt ?? Date.now() }),
         reset: () => set({ ...initial, updatedAt: Date.now() }),
       };
     },
     {
       name: 'planner-2027',
-      version: 1,
+      version: 2,
+      migrate: (state) => ({ ...initial, ...(state as Partial<PlannerData>) }),
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => ({
         name: s.name,
@@ -196,12 +222,26 @@ export const usePlanner = create<PlannerData & Actions>()(
         habits: s.habits,
         letter: s.letter,
         todos: s.todos,
+        days: s.days,
+        weeks: s.weeks,
+        months: s.months,
+        settings: s.settings,
         visited: s.visited,
         updatedAt: s.updatedAt,
       }),
     },
   ),
 );
+
+/** The plain data (no actions), for saving to the cloud. */
+export function snapshot(s: PlannerData): PlannerData {
+  return {
+    name: s.name, reflection: s.reflection, vision: s.vision, goals: s.goals, board: s.board, habits: s.habits,
+    letter: s.letter, todos: s.todos, days: s.days, weeks: s.weeks, months: s.months, settings: s.settings,
+    visited: s.visited, updatedAt: s.updatedAt,
+  };
+}
+export const emptyPlanner = initial;
 
 /* ---------- derived ---------- */
 

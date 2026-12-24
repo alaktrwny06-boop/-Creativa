@@ -3,7 +3,8 @@
 # Before the first build:
 #   1. In Codemagic: Team settings → Integrations → Developer Portal → add your App Store Connect API key
 #      and name it exactly: BAD 2027 API Key
-#   2. Make sure bundle_identifier below matches the Bundle ID you registered with Apple
+#   2. Add the Supabase keys as an environment group named "supabase" (see SETUP-ACCOUNTS-DESKTOP.md)
+#   3. Make sure bundle_identifier below matches the Bundle ID you registered with Apple
 #      (and appId in planner-2027/capacitor.config.ts).
 workflows:
   ios-release:
@@ -17,6 +18,10 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: sa.bad.planner2027
+      # Supabase keys: Codemagic → app → Environment variables → group "supabase"
+      # with VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+      groups:
+        - supabase
       vars:
         XCODE_PROJECT: ios/App/App.xcodeproj
         XCODE_SCHEME: App

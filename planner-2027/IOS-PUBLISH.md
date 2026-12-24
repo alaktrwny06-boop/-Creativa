@@ -3,6 +3,15 @@
 المشروع جاهز تقنيًا للنشر: مشروع Xcode موجود في مجلد `ios/`، والأيقونة وشاشة البداية واسم التطبيق وإعدادات iOS مضبوطة.
 بقيت خطوات تحتاج حسابك في Apple، إضافة إلى جهاز Mac **أو** خدمة البناء السحابية Codemagic إذا كان جهازك ويندوز (القسم التالي).
 
+
+> **تحديث الإصدار 2.0 (حسابات بالإيميل):** قبل إرسال التطبيق للمراجعة:
+> - اربطي Supabase أولًا (`SETUP-ACCOUNTS-DESKTOP.md`)، وأضيفي المفتاحين في Codemagic كمجموعة متغيرات باسم `supabase`.
+> - في **App Privacy** لم يعد الجواب «Data Not Collected». اختاري: **Contact Info** (Name, Email Address) و**User Content** (Other User Content, Photos)، وكلها **Linked to the user**، و**Not used for tracking**، والغرض **App Functionality**.
+> - التطبيق فيه «حذف حسابي» داخل حسابي ← بياناتي، كما تشترط Apple (Guideline 5.1.1).
+> - أعطي فريق المراجعة حساب تجربة في **App Review Information** ← **Sign-in required** (إيميل وكلمة مرور لحساب أنشأتِه مسبقًا).
+> - صور المتجر في `store-screenshots/` من الإصدار السابق. الصور الجديدة في `design-preview/`، وسأجهّز لك المقاس النهائي (1320 × 2868) عند الإرسال.
+
+
 ---
 
 ## للنشر من جهاز ويندوز (بدون ماك): Codemagic
