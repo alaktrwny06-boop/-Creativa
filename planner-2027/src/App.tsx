@@ -12,6 +12,7 @@ import { Today } from './app/Today';
 import { Tasks } from './app/Tasks';
 import { Journey } from './app/Journey';
 import { Finance } from './app/Finance';
+import { Health } from './app/Health';
 import { Calendar } from './app/Calendar';
 import { AuthScreen } from './app/Auth';
 import { AuthProvider, useAuth } from './lib/auth';
@@ -127,6 +128,7 @@ function TabView({ route, go }: { route: Route; go: (r: Route) => void }) {
   if (route === 'calendar') return <Calendar />;
   if (route === 'tracker') return <Habits variant="tab" />;
   if (route === 'finance') return <Finance />;
+  if (route === 'health') return <Health />;
   if (route === 'journey') return <Journey go={go} />;
   return <Summary />;
 }

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { BoardItem, DayLog, Goal, Habit, MonthPlan, PlannerData, PrayerId, Quarter, Settings, StepId, Task, Todo, Transaction, WeekPlan } from '../lib/types';
+import type { BoardItem, DayLog, Goal, Habit, MonthPlan, PlannerData, PrayerId, Quarter, Settings, StepId, Task, Todo, Transaction, WeekPlan, HealthDay, HealthProfile, Meal, Workout } from '../lib/types';
 import { REFLECTION_QUESTIONS, VISION_QUESTIONS } from '../lib/content';
 import { uid } from '../lib/utils';
 
@@ -44,6 +44,14 @@ interface Actions {
   removeTransaction: (id: string) => { tx: Transaction; index: number } | null;
   restoreTransaction: (tx: Transaction, index: number) => void;
   setBudget: (monthKey: string, amount: number | null) => void;
+  updateHealthDay: (key: string, patch: Partial<HealthDay>) => void;
+  addMeal: (key: string, m: Omit<Meal, 'id' | 'createdAt'>) => void;
+  updateMeal: (key: string, id: string, patch: Partial<Meal>) => void;
+  removeMeal: (key: string, id: string) => Meal | null;
+  addWorkout: (key: string, w: Omit<Workout, 'id' | 'createdAt'>) => void;
+  updateWorkout: (key: string, id: string, patch: Partial<Workout>) => void;
+  removeWorkout: (key: string, id: string) => void;
+  updateHealthProfile: (patch: Partial<HealthProfile>) => void;
   removeTodo: (id: string) => { todo: Todo; index: number } | null;
   restoreTodo: (todo: Todo, index: number) => void;
 
@@ -73,6 +81,8 @@ const initial: PlannerData = {
   settings: { cityId: 'riyadh' },
   transactions: [],
   budgets: {},
+  health: {},
+  healthProfile: {},
   visited: [],
   updatedAt: Date.now(),
 };
@@ -212,6 +222,34 @@ export const usePlanner = create<PlannerData & Actions>()(
           else budgets[k] = amount;
           touch({ budgets });
         },
+        updateHealthDay: (key, patch) => touch({ health: { ...get().health, [key]: { ...get().health[key], ...patch } } }),
+        addMeal: (key, m) => {
+          const day = get().health[key] ?? {};
+          touch({ health: { ...get().health, [key]: { ...day, meals: [...(day.meals ?? []), { ...m, id: uid(), createdAt: Date.now() }] } } });
+        },
+        updateMeal: (key, id, patch) => {
+          const day = get().health[key] ?? {};
+          touch({ health: { ...get().health, [key]: { ...day, meals: (day.meals ?? []).map((x) => (x.id === id ? { ...x, ...patch } : x)) } } });
+        },
+        removeMeal: (key, id) => {
+          const day = get().health[key] ?? {};
+          const meal = (day.meals ?? []).find((x) => x.id === id) ?? null;
+          touch({ health: { ...get().health, [key]: { ...day, meals: (day.meals ?? []).filter((x) => x.id !== id) } } });
+          return meal;
+        },
+        addWorkout: (key, w) => {
+          const day = get().health[key] ?? {};
+          touch({ health: { ...get().health, [key]: { ...day, workouts: [...(day.workouts ?? []), { ...w, id: uid(), createdAt: Date.now() }] } } });
+        },
+        updateWorkout: (key, id, patch) => {
+          const day = get().health[key] ?? {};
+          touch({ health: { ...get().health, [key]: { ...day, workouts: (day.workouts ?? []).map((x) => (x.id === id ? { ...x, ...patch } : x)) } } });
+        },
+        removeWorkout: (key, id) => {
+          const day = get().health[key] ?? {};
+          touch({ health: { ...get().health, [key]: { ...day, workouts: (day.workouts ?? []).filter((x) => x.id !== id) } } });
+        },
+        updateHealthProfile: (patch) => touch({ healthProfile: { ...get().healthProfile, ...patch } }),
         removeTodo: (id) => {
           const index = get().todos.findIndex((t) => t.id === id);
           if (index < 0) return null;
@@ -259,6 +297,8 @@ export const usePlanner = create<PlannerData & Actions>()(
         settings: s.settings,
         transactions: s.transactions,
         budgets: s.budgets,
+        health: s.health,
+        healthProfile: s.healthProfile,
         visited: s.visited,
         updatedAt: s.updatedAt,
       }),
@@ -270,7 +310,7 @@ export const usePlanner = create<PlannerData & Actions>()(
 export function snapshot(s: PlannerData): PlannerData {
   return {
     name: s.name, reflection: s.reflection, vision: s.vision, goals: s.goals, board: s.board, habits: s.habits,
-    letter: s.letter, todos: s.todos, days: s.days, weeks: s.weeks, months: s.months, settings: s.settings, transactions: s.transactions, budgets: s.budgets,
+    letter: s.letter, todos: s.todos, days: s.days, weeks: s.weeks, months: s.months, settings: s.settings, transactions: s.transactions, budgets: s.budgets, health: s.health, healthProfile: s.healthProfile,
     visited: s.visited, updatedAt: s.updatedAt,
   };
 }

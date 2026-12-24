@@ -121,6 +121,48 @@ export interface Transaction {
   createdAt: number;
 }
 
+export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
+
+export interface Meal {
+  id: string;
+  type: MealType;
+  name: string;
+  calories: number;
+  /** image id in the image store */
+  photo?: string;
+  healthy?: boolean;
+  createdAt: number;
+}
+
+export interface Workout {
+  id: string;
+  kind: string;
+  minutes: number;
+  calories: number;
+  note?: string;
+  createdAt: number;
+}
+
+export interface HealthDay {
+  meals?: Meal[];
+  workouts?: Workout[];
+  /** glasses of water */
+  water?: number;
+  steps?: number;
+  weight?: number;
+}
+
+export interface HealthProfile {
+  sex?: 'f' | 'm';
+  age?: number;
+  height?: number;
+  weight?: number;
+  activity?: 'low' | 'light' | 'moderate' | 'high';
+  goal?: 'lose' | 'keep' | 'gain';
+  calorieGoal?: number;
+  waterGoal?: number;
+}
+
 export interface PlannerData {
   name: string;
   reflection: Record<string, string>;
@@ -138,6 +180,9 @@ export interface PlannerData {
   months: Record<string, MonthPlan>;
   settings: Settings;
   transactions: Transaction[];
+  /** yyyy-mm-dd -> food, workouts and water */
+  health: Record<string, HealthDay>;
+  healthProfile: HealthProfile;
   /** yyyy-mm -> monthly spending budget */
   budgets: Record<string, number>;
   visited: StepId[];
@@ -145,5 +190,5 @@ export interface PlannerData {
 }
 
 /** App tabs, in addition to the journey steps. */
-export type TabId = 'today' | 'tasks' | 'calendar' | 'tracker' | 'journey' | 'summary' | 'finance';
+export type TabId = 'today' | 'tasks' | 'calendar' | 'tracker' | 'journey' | 'summary' | 'finance' | 'health';
 export type Route = StepId | Exclude<TabId, 'summary'>;
