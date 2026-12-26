@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Eye, EyeOff, Info, MailCheck } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, MailCheck } from 'lucide-react';
 import { useState } from 'react';
 import { authMessage, cloud } from '../lib/cloud';
 import { useAuth } from '../lib/auth';
@@ -14,7 +14,7 @@ type Mode = 'signin' | 'signup' | 'forgot' | 'sent' | 'confirm';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function AuthScreen() {
-  const { mode: backend, recovery } = useAuth();
+  const { recovery } = useAuth();
   const [mode, setMode] = useState<Mode>('signin');
   const now = new Date();
   const phase = dayPhase(now, prayerTimes({ cityId: 'riyadh' }, now));
@@ -48,12 +48,6 @@ export function AuthScreen() {
               )}
             </motion.div>
           </AnimatePresence>
-          {backend === 'local' && (
-            <p className="mt-8 flex items-start gap-2 rounded-2xl bg-sun-tint px-4 py-3 text-[12px] leading-6 text-sun-ink">
-              <Info size={15} className="mt-1 shrink-0" />
-              نسخة تجريبية: الحسابات والبيانات محفوظة على هذا الجهاز فقط إلى أن يُربط التطبيق بقاعدة البيانات.
-            </p>
-          )}
         </div>
       </main>
     </div>
