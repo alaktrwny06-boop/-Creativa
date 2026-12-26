@@ -32,11 +32,11 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY }}
       - name: Report mode
         run: |
-          if [ -n "${{ vars.VITE_SUPABASE_URL }}" ]; then echo "Built with Supabase (real accounts)"; else echo "::warning::No Supabase variables set: the app runs in demo mode"; fi
+          if [ -n "${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}" ]; then echo "Built with Supabase (real accounts)"; else echo "::warning::No Supabase variables set: the app runs in demo mode"; fi
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
