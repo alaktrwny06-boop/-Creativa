@@ -14,8 +14,6 @@ import { Journey } from './app/Journey';
 import { Finance } from './app/Finance';
 import { Health } from './app/Health';
 import { Calendar } from './app/Calendar';
-import { AuthScreen } from './app/Auth';
-import { AuthProvider, useAuth } from './lib/auth';
 import { usePlanner } from './store/planner';
 import { TopBar } from './components/TopBar';
 import { ToastProvider } from './components/Overlay';
@@ -46,24 +44,9 @@ const VIEWS: Record<Exclude<StepId, 'welcome'>, (p: object) => JSX.Element> = {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <Gate />
-    </AuthProvider>
-  );
-}
-
-function Gate() {
-  const { user, loading, recovery } = useAuth();
-  return (
     <>
-      <Splash hold={loading} />
-      {loading ? null : !user || recovery ? (
-        <ToastProvider>
-          <AuthScreen />
-        </ToastProvider>
-      ) : (
-        <Main key={user.id} />
-      )}
+      <Splash />
+      <Main />
     </>
   );
 }

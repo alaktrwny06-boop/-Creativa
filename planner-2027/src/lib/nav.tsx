@@ -13,7 +13,7 @@ export const isTab = (r: Route) => TAB_ROUTES.includes(r);
 function readHash(): Route {
   const h = window.location.hash.replace(/^#\/?/, '') as Route;
   if (VALID.includes(h)) return h;
-  return localStorage.getItem(ONBOARDED) ? 'today' : 'welcome';
+  return 'today';
 }
 
 export function useHashStep() {

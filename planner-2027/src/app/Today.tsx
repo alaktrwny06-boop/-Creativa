@@ -93,6 +93,7 @@ export function Today({ go }: { go: (r: Route) => void }) {
       {/* ---------- content sheet ---------- */}
       <div className="relative -mt-8 rounded-t-[36px] bg-cream pt-6 md:mx-auto md:mt-0 md:max-w-2xl md:bg-transparent">
         <div className="app-page space-y-9">
+          {!d.name.trim() && <NameCard />}
           {/* prayers */}
           <Block
             icon={<HandHeart size={18} />}
@@ -224,5 +225,32 @@ function Block({ icon, title, aside, children }: { icon: ReactNode; title: strin
       </div>
       {children}
     </section>
+  );
+}
+
+/** First visit: ask what to call the person, saved on this device. */
+function NameCard() {
+  const setName = usePlanner((s) => s.setName);
+  const [value, setValue] = useState('');
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!value.trim()) return;
+        setName(value.trim());
+        haptic('success');
+      }}
+      className="rounded-[28px] bg-brand-tint p-4"
+    >
+      <p className="text-[16px] font-semibold text-cocoa">أهلًا بك! وش نناديك؟</p>
+      <p className="mt-0.5 text-[13px] text-ink-muted">كل ما تكتبه هنا يُحفظ على جهازك أنت فقط.</p>
+      <div className="mt-3 flex gap-2">
+        <label htmlFor="first-name" className="sr-only">اسمك</label>
+        <input id="first-name" value={value} onChange={(e) => setValue(e.target.value)} maxLength={40} placeholder="اسمك" className="field h-12 min-w-0 flex-1 py-0" />
+        <button type="submit" className="h-12 shrink-0 rounded-full bg-brand px-5 text-[15px] font-medium text-white disabled:opacity-50" disabled={!value.trim()}>
+          حفظ
+        </button>
+      </div>
+    </form>
   );
 }

@@ -1,10 +1,11 @@
-import { Check, ChevronLeft, Cloud, CloudOff, Download, LoaderCircle, LocateFixed, LogOut, MapPin, ShieldCheck, Upload, UserX } from 'lucide-react';
+import { Check, ChevronLeft, Download, LoaderCircle, LocateFixed, MapPin, ShieldCheck, Smartphone, Trash2, Upload } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { Route } from '../lib/types';
 import { STEPS } from '../lib/content';
 import { completion, stepScores, usePlanner } from '../store/planner';
 import { exportBackup, readBackup } from '../lib/backup';
-import { useAuth } from '../lib/auth';
+import { clearImages } from '../lib/backup';
+import { clearImageCache } from '../lib/images';
 import { CITIES, cityName } from '../lib/prayer';
 import { cx, fmt } from '../lib/utils';
 import { Illustration } from '../components/Illustrations';
@@ -82,30 +83,21 @@ export function Journey({ go }: { go: (r: Route) => void }) {
 }
 
 function Profile() {
-  const { user, sync, lastSaved, mode } = useAuth();
   const name = usePlanner((s) => s.name);
   const setName = usePlanner((s) => s.setName);
-  const first = (name || user?.name || '').trim();
-  const status =
-    sync === 'saving'
-      ? { icon: <LoaderCircle size={14} className="animate-spin" />, text: 'جارٍ الحفظ…', cls: 'text-ink-muted' }
-      : sync === 'offline'
-        ? { icon: <CloudOff size={14} />, text: 'بلا اتصال، ستُحفظ تغييراتك عند عودة الإنترنت', cls: 'text-sun-ink' }
-        : sync === 'error'
-          ? { icon: <CloudOff size={14} />, text: 'تعذّر الحفظ، سنعيد المحاولة تلقائيًا', cls: 'text-[#C2334D]' }
-          : { icon: <Cloud size={14} />, text: mode === 'local' ? 'محفوظة على هذا الجهاز (نسخة تجريبية)' : `محفوظة في حسابك${lastSaved ? '' : ''}`, cls: 'text-[#2F8F68]' };
+  const first = name.trim();
   return (
     <section className="relative overflow-hidden rounded-[30px] bg-brand p-5 text-white">
       <div className="relative flex items-center gap-4">
         <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white text-[26px] font-semibold text-brand">{first ? first[0] : '؟'}</span>
         <div className="min-w-0 flex-1">
           <input value={name} onChange={(e) => setName(e.target.value)} aria-label="الاسم" maxLength={40} placeholder="اسمك" className="w-full bg-transparent text-[20px] font-semibold text-white outline-none placeholder:text-white/60" />
-          <p dir="ltr" className="truncate text-right text-[13px] text-white/75">{user?.email}</p>
+          <p className="text-[13px] text-white/75">اضغط على الاسم لتعديله</p>
         </div>
       </div>
-      <p className={cx('relative mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] font-medium', status.cls)}>
-        {status.icon}
-        {status.text}
+      <p className="relative mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] font-medium text-[#2F8F68]">
+        <Smartphone size={14} />
+        محفوظة تلقائيًا على جهازك
       </p>
     </section>
   );
@@ -163,19 +155,15 @@ function CityPicker() {
 
 function DataActions() {
   const data = usePlanner();
-  const { signOut, deleteAccount, mode } = useAuth();
   const toast = useToast();
   const fileRef = useRef<HTMLInputElement>(null);
-  const [confirm, setConfirm] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   return (
     <div className="overflow-hidden rounded-[24px] bg-white">
       <p className="flex items-start gap-3 border-b border-sand bg-brand-tint/60 px-4 py-3 text-[13px] leading-6 text-ink-muted">
         <ShieldCheck size={18} className="mt-0.5 shrink-0 text-brand" />
-        {mode === 'local'
-          ? 'نسخة تجريبية: بياناتك محفوظة على هذا الجهاز فقط. احفظ نسخة احتياطية بين حين وآخر.'
-          : 'كل ما تكتبه محفوظ في حسابك تلقائيًا، ويظهر لك في أي جهاز تسجّل الدخول منه. لا يطّلع عليه أحد غيرك.'}
+        كل ما تكتبه يُحفظ تلقائيًا على جهازك أنت فقط، ولا يصل إلى أحد غيرك حتى لو أرسلت له الرابط. لنقل بياناتك إلى جهاز آخر استخدم النسخة الاحتياطية.
       </p>
       <Row
         icon={<Download size={18} />}
@@ -193,24 +181,21 @@ function DataActions() {
       <Row icon={<Upload size={18} />} onClick={() => fileRef.current?.click()}>
         استعادة من نسخة احتياطية
       </Row>
-      <Row icon={<LogOut size={18} />} danger onClick={() => setConfirm(true)}>
-        تسجيل الخروج
-      </Row>
-      <Row icon={<UserX size={18} />} danger onClick={() => setConfirmDelete(true)}>
-        حذف حسابي
+      <Row icon={<Trash2 size={18} />} danger onClick={() => setConfirmDelete(true)}>
+        مسح كل بياناتي
       </Row>
       <ConfirmDialog
         open={confirmDelete}
         onClose={() => setConfirmDelete(false)}
-        title="حذف حسابك نهائيًا؟"
-        body="سيُحذف حسابك وكل ما كتبته فيه من كل أجهزتك: المهام والأهداف والفضفضة والصور. لا يمكن التراجع عن هذا. احفظ نسخة احتياطية أولًا إن أردت."
-        confirmLabel="حذف الحساب"
+        title="مسح كل بياناتك؟"
+        body="سيُمسح كل ما كتبته على هذا الجهاز: المهام والأهداف والفضفضة والمالية والصحة والصور. لا يمكن التراجع عن هذا. احفظ نسخة احتياطية أولًا إن أردت."
+        confirmLabel="مسح البيانات"
         onConfirm={async () => {
-          try {
-            await deleteAccount();
-          } catch {
-            toast({ message: 'تعذّر حذف الحساب. تأكد من اتصالك وحاول مرة أخرى.' });
-          }
+          usePlanner.getState().reset();
+          await clearImages().catch(() => {});
+          clearImageCache();
+          ['planner-2027:onboarded', 'planner-2027:last-step', 'planner-2027:celebrated'].forEach((k) => localStorage.removeItem(k));
+          window.location.hash = 'today';
         }}
       />
       <input
@@ -229,14 +214,6 @@ function DataActions() {
             toast({ message: 'هذا الملف ليس نسخة احتياطية من التطبيق. اختر ملف ‎.json‎ حفظته منه.' });
           }
         }}
-      />
-      <ConfirmDialog
-        open={confirm}
-        onClose={() => setConfirm(false)}
-        title="تسجيل الخروج؟"
-        body={mode === 'local' ? 'ستبقى بياناتك محفوظة على هذا الجهاز، وتعود إليها عند تسجيل الدخول بالبريد نفسه.' : 'بياناتك محفوظة في حسابك، وتعود إليها كاملة عند تسجيل الدخول مرة أخرى.'}
-        confirmLabel="تسجيل الخروج"
-        onConfirm={() => signOut()}
       />
     </div>
   );
