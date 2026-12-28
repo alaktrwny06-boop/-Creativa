@@ -42,6 +42,8 @@ export function Calendar() {
     <div className="app-page">
       <AppHeader title="التقويم" subtitle="أيامك في لمحة: مشاعرك وصلواتك ومهامك." />
 
+      <div className="lg:grid lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-8">
+      <div>
       <section className="rounded-[32px] bg-white p-4 shadow-[0_18px_40px_-30px_rgba(137,66,254,0.6)]">
         <div className="mb-3 flex items-center justify-between">
           <button type="button" aria-label="الشهر السابق" onClick={() => shift(-1)} className="flex h-10 w-10 items-center justify-center rounded-full text-ink-muted hover:bg-brand-tint hover:text-brand">
@@ -87,7 +89,7 @@ export function Calendar() {
                   aria-pressed={isSel}
                   aria-label={`${dayLabel(c)}${items.length ? `، ${fmt(items.length)} مهام` : ''}${md ? `، ${md.label}` : ''}`}
                   className={cx(
-                    'relative flex aspect-[4/5] flex-col items-center justify-center rounded-2xl transition-colors',
+                    'relative flex aspect-[4/5] flex-col items-center justify-center rounded-2xl transition-colors md:aspect-auto md:h-[4.5rem]',
                     isSel ? 'bg-brand text-white' : isToday ? 'bg-brand-tint' : 'hover:bg-sand-soft',
                     !inMonth && 'opacity-35',
                   )}
@@ -124,9 +126,10 @@ export function Calendar() {
       <div className="mt-4">
         <MonthTracker month={month} />
       </div>
+      </div>
 
       {/* selected day */}
-      <section className="mt-6">
+      <section className="mt-6 lg:mt-0">
         <div className="mb-3 flex items-end justify-between gap-3">
           <div>
             <h2 className="text-[20px] font-semibold text-cocoa">{relativeDay(selected)}</h2>
@@ -192,6 +195,7 @@ export function Calendar() {
           )}
         </div>
       </section>
+      </div>
 
       <TodoSheet open={!!sheet} onClose={() => setSheet(null)} todo={sheet?.todo} period="daily" anchor={selected} />
     </div>

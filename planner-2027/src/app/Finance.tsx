@@ -34,6 +34,8 @@ export function Finance() {
     <div className="app-page">
       <AppHeader title="المالية" subtitle="مصاريفك ودخلك وميزانيتك في مكان واحد." />
 
+      <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
+      <div>
       <div className="mb-4 flex items-center justify-between rounded-full bg-white p-1 shadow-[0_10px_30px_-24px_rgba(137,66,254,0.6)]">
         <button type="button" aria-label="الشهر السابق" onClick={() => shift(-1)} className="flex h-10 w-10 items-center justify-center rounded-full text-ink-muted hover:bg-brand-tint hover:text-brand">
           <ChevronRight size={20} />
@@ -121,9 +123,10 @@ export function Finance() {
           </ul>
         </section>
       )}
+      </div>
 
       {/* transactions */}
-      <section className="mt-6">
+      <section className="mt-6 lg:mt-0">
         <h2 className="mb-3 text-[17px] font-semibold text-cocoa">العمليات</h2>
         {items.length === 0 ? (
           <div className="rounded-[28px] bg-white px-6 py-10 text-center shadow-[0_18px_40px_-30px_rgba(137,66,254,0.6)]">
@@ -154,6 +157,7 @@ export function Finance() {
           </div>
         )}
       </section>
+      </div>
 
       <motion.button
         type="button"
@@ -163,7 +167,7 @@ export function Finance() {
           setSheet({});
         }}
         whileTap={{ scale: 0.9 }}
-        className="fixed bottom-[calc(6.25rem+max(0.75rem,env(safe-area-inset-bottom)))] left-5 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-[0_14px_30px_-10px_rgba(137,66,254,0.85)] md:left-[max(1.25rem,calc(50%-22rem))]"
+        className="fixed bottom-[calc(6.25rem+max(0.75rem,env(safe-area-inset-bottom)))] left-5 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-[0_14px_30px_-10px_rgba(137,66,254,0.85)] md:bottom-32 md:left-10 lg:bottom-8"
       >
         <Plus size={26} strokeWidth={2.4} />
       </motion.button>

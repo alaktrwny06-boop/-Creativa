@@ -204,7 +204,7 @@ export function MoodPicker({ dayKey }: { dayKey: string }) {
   const current = moodOf(day?.mood);
   return (
     <div>
-      <div className="-mx-5 flex gap-1 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:mx-0 md:px-0">
+      <div className="-mx-5 flex gap-1 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-6 md:gap-0 md:overflow-visible md:px-0">
         {MOODS.map((m) => {
           const active = day?.mood === m.id;
           return (
@@ -217,7 +217,7 @@ export function MoodPicker({ dayKey }: { dayKey: string }) {
                 haptic('light');
                 updateDay(dayKey, { mood: active ? undefined : m.id });
               }}
-              className="flex min-w-[60px] flex-1 flex-col items-center gap-1.5 rounded-[22px] py-2.5 transition-colors"
+              className="flex min-w-[60px] flex-1 flex-col items-center gap-1.5 rounded-[22px] py-2.5 transition-colors md:min-w-0"
               style={{ background: active ? m.soft : 'transparent' }}
             >
               <motion.span animate={{ scale: active ? 1.12 : 1, y: active ? -2 : 0 }} transition={{ type: 'spring', stiffness: 400, damping: 18 }}>

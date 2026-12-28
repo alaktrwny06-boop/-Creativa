@@ -22,7 +22,7 @@ export function Journey({ go }: { go: (r: Route) => void }) {
   const stations = STEPS.filter((s) => s.id !== 'summary');
 
   return (
-    <div className="app-page">
+    <div className="app-page app-narrow">
       <AppHeader title="حسابي" />
       <Profile />
 

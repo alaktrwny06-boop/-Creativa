@@ -66,7 +66,7 @@ function Main() {
         {step === 'welcome' ? (
           <Welcome go={go} />
         ) : isTab(step) ? (
-          <div className="min-h-dvh pb-[calc(7rem+env(safe-area-inset-bottom))] pt-[env(safe-area-inset-top)]">
+          <div className="min-h-dvh pb-[calc(7rem+env(safe-area-inset-bottom))] pt-[env(safe-area-inset-top)] md:pb-32 lg:pb-12 lg:ps-[17rem]">
             <AnimatePresence mode="wait" initial={false}>
               <motion.main
                 key={step}

@@ -37,7 +37,10 @@
     box-shadow: 0 0 0 4px rgba(137, 66, 254, 0.14);
   }
   .app-page {
-    @apply mx-auto w-full max-w-2xl px-5 md:px-8;
+    @apply mx-auto w-full max-w-2xl px-5 md:max-w-5xl md:px-10 xl:max-w-6xl;
+  }
+  .app-narrow {
+    @apply md:max-w-3xl xl:max-w-4xl;
   }
   .page {
     @apply mx-auto max-w-6xl px-5 pb-16 pt-10 md:px-8 md:pt-16;

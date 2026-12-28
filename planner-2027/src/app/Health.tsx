@@ -73,6 +73,7 @@ export function Health() {
       </div>
 
       {/* calories */}
+      <div className="md:grid md:grid-cols-2 md:items-stretch md:gap-4">
       <section className="rounded-[32px] p-5 text-white shadow-[0_24px_50px_-28px_rgba(34,160,107,0.9)]" style={{ background: 'linear-gradient(140deg, #3CC08A 0%, #22A06B 50%, #13805A 100%)' }}>
         <div className="flex items-center gap-5">
           <CalorieRing value={goal ? eaten / (goal + burned) : 0} label={goal ? fmt(Math.abs(remaining)) : fmt(eaten)} sub={goal ? (remaining >= 0 ? 'سعرة متبقية' : 'سعرة زيادة') : 'سعرة اليوم'} />
@@ -89,7 +90,7 @@ export function Health() {
       </section>
 
       {/* water */}
-      <section className={cx(card, 'mt-4')}>
+      <section className={cx(card, 'mt-4 md:mt-0')}>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="flex items-center gap-2 text-[16px] font-semibold text-cocoa">
             <Droplet size={18} className="text-[#3B82F6]" />
@@ -120,10 +121,11 @@ export function Health() {
           })}
         </div>
       </section>
+      </div>
 
       {/* meals */}
       <h2 className="mb-3 mt-7 text-[17px] font-semibold text-cocoa">وجباتي</h2>
-      <div className="space-y-3">
+      <div className="space-y-3 md:grid md:grid-cols-2 md:items-start md:gap-4 md:space-y-0">
         {MEAL_TYPES.map((t) => {
           const list = (day.meals ?? []).filter((m) => m.type === t.id);
           const sum = list.reduce((n, m) => n + m.calories, 0);

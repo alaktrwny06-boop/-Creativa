@@ -60,15 +60,15 @@ export function Today({ go }: { go: (r: Route) => void }) {
   return (
     <div>
       {/* ---------- hero scene ---------- */}
-      <section className="relative -mt-[env(safe-area-inset-top)] h-[calc(19rem+env(safe-area-inset-top))] overflow-hidden md:mx-auto md:mt-4 md:h-80 md:max-w-2xl md:rounded-[36px]">
+      <section className="relative -mt-[env(safe-area-inset-top)] h-[calc(19rem+env(safe-area-inset-top))] overflow-hidden md:mx-10 md:mt-6 md:h-[22rem] md:rounded-[40px] lg:mx-auto lg:w-[calc(100%-5rem)] lg:max-w-5xl xl:h-[24rem] xl:max-w-6xl">
         <SkyScene phase={phase} className="absolute inset-0 h-full w-full" />
         <div className={cx('relative app-page flex h-full flex-col pb-14 pt-[calc(1.25rem+env(safe-area-inset-top))]', ink === 'light' ? 'text-white' : 'text-cocoa')}>
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className={cx('text-[13px]', ink === 'light' ? 'text-white/80' : 'text-ink-muted')}>
+              <p className={cx('text-[13px] md:text-[15px]', ink === 'light' ? 'text-white/80' : 'text-ink-muted')}>
                 {dayLabel(day)} · {hijriLabel(day)}
               </p>
-              <h1 className="mt-1 font-display text-[30px] font-semibold leading-tight">
+              <h1 className="mt-1 font-display text-[30px] font-semibold leading-tight md:text-[42px]">
                 {greeting}
                 {first ? `، ${first}` : ''}
               </h1>
@@ -82,7 +82,7 @@ export function Today({ go }: { go: (r: Route) => void }) {
               {first ? first[0] : <Sparkles size={18} />}
             </button>
           </div>
-          <p className={cx('mt-2 max-w-[14rem] text-[13px] leading-6', ink === 'light' ? 'text-white/85' : 'text-ink-muted')}>{quoteOfDay()}</p>
+          <p className={cx('mt-2 max-w-[14rem] text-[13px] leading-6 md:max-w-sm md:text-[16px] md:leading-8', ink === 'light' ? 'text-white/85' : 'text-ink-muted')}>{quoteOfDay()}</p>
           <div className="mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-white/90 py-1.5 pe-4 ps-1.5 text-[13px] text-cocoa shadow-[0_10px_24px_-14px_rgba(33,37,41,0.6)] backdrop-blur">
             <span className="rounded-full bg-brand px-2.5 py-1 text-[12px] font-semibold text-white">{next.name}</span>
             بعد <b className="font-semibold tabular-nums">{countdown(next.at, now)}</b>
@@ -91,11 +91,12 @@ export function Today({ go }: { go: (r: Route) => void }) {
       </section>
 
       {/* ---------- content sheet ---------- */}
-      <div className="relative -mt-8 rounded-t-[36px] bg-cream pt-6 md:mx-auto md:mt-0 md:max-w-2xl md:bg-transparent">
-        <div className="app-page space-y-9">
+      <div className="relative -mt-8 rounded-t-[36px] bg-cream pt-6 md:mt-0 md:bg-transparent md:pt-8">
+        <div className="app-page space-y-9 md:grid md:grid-cols-2 md:items-start md:gap-x-6 md:gap-y-10 md:space-y-0">
           {!d.name.trim() && <NameCard />}
           {/* prayers */}
           <Block
+            wide
             icon={<HandHeart size={18} />}
             title="صلواتي"
             aside={
@@ -213,9 +214,9 @@ export function Today({ go }: { go: (r: Route) => void }) {
   );
 }
 
-function Block({ icon, title, aside, children }: { icon: ReactNode; title: string; aside?: ReactNode; children: ReactNode }) {
+function Block({ icon, title, aside, children, wide }: { icon: ReactNode; title: string; aside?: ReactNode; children: ReactNode; wide?: boolean }) {
   return (
-    <section>
+    <section className={wide ? 'md:col-span-2' : undefined}>
       <div className="mb-3 flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2.5 text-[18px] font-semibold text-cocoa">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-brand shadow-[0_6px_16px_-10px_rgba(137,66,254,0.7)]">{icon}</span>
@@ -240,7 +241,7 @@ function NameCard() {
         setName(value.trim());
         haptic('success');
       }}
-      className="rounded-[28px] bg-brand-tint p-4"
+      className="rounded-[28px] bg-brand-tint p-4 md:col-span-2"
     >
       <p className="text-[16px] font-semibold text-cocoa">أهلًا بك! وش نناديك؟</p>
       <p className="mt-0.5 text-[13px] text-ink-muted">كل ما تكتبه هنا يُحفظ على جهازك أنت فقط.</p>

@@ -25,7 +25,7 @@ export function Habits({ variant = 'step' }: { variant?: 'step' | 'tab' }) {
   const [editing, setEditing] = useState<Habit | 'new' | null>(null);
 
   return (
-    <div className={variant === 'tab' ? 'app-page' : 'page'}>
+    <div className={variant === 'tab' ? 'app-page app-narrow' : 'page'}>
       {variant === 'tab' ? (
         <AppHeader title="العادات" subtitle="سجّل كل يوم: ✓ إن أنجزت العادة، و✗ إن لم تُنجزها." />
       ) : (

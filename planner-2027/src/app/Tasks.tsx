@@ -39,7 +39,7 @@ export function Tasks() {
   const noun = PERIODS.find((p) => p.id === period)!.noun;
 
   return (
-    <div className="app-page">
+    <div className="app-page app-narrow">
       <AppHeader title="التخطيط" subtitle="خطّط ليومك وأسبوعك وشهرك، وكافئ نفسك على الإنجاز." />
 
       <Segmented name="نوع المهام" value={period} onChange={setPeriod} options={PERIODS.map((p) => ({ id: p.id, label: p.label }))} />
@@ -209,7 +209,7 @@ export function Fab({ onClick, label = 'إضافة مهمة' }: { onClick: () =>
         onClick();
       }}
       whileTap={{ scale: 0.9 }}
-      className="fixed bottom-[calc(6.25rem+max(0.75rem,env(safe-area-inset-bottom)))] left-5 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-[0_14px_30px_-10px_rgba(137,66,254,0.85)] md:left-[max(1.25rem,calc(50%-22rem))]"
+      className="fixed bottom-[calc(6.25rem+max(0.75rem,env(safe-area-inset-bottom)))] left-5 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-[0_14px_30px_-10px_rgba(137,66,254,0.85)] md:bottom-32 md:left-10 lg:bottom-8"
     >
       <Plus size={26} strokeWidth={2.4} />
     </motion.button>
