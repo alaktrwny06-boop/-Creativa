@@ -72,7 +72,9 @@ img{max-width:100%;display:block}
 .brand-mark svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
 .brand b{font-family:var(--font-display);font-weight:900;font-size:17px;display:block;line-height:1.2}
 .brand span{font-size:10.5px;letter-spacing:.14em;color:var(--ink-faint)}
-.tabs{display:flex;gap:4px;background:var(--mist);border-radius:var(--r-pill);padding:4px;margin-inline:auto}
+.tabs{display:flex;gap:4px;background:var(--mist);border-radius:var(--r-pill);padding:4px;margin-inline:auto;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap}
 .tabs button{border:0;background:none;padding:8px 20px;border-radius:var(--r-pill);cursor:pointer;color:var(--ink-muted);font-size:14.5px;white-space:nowrap;transition:background .2s,color .2s}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected="true"]{background:var(--card);color:var(--blue);font-weight:700;box-shadow:var(--sh-sm)}
@@ -128,6 +130,7 @@ textarea{resize:vertical;min-height:66px;font-size:14.5px}
     <div class="tabs" id="tabs" role="tablist">
       <button role="tab" data-v="day" aria-selected="true">يومي</button>
       <button role="tab" data-v="fit" aria-selected="false">خطة الوزن</button>
+      <button role="tab" data-v="work" aria-selected="false">مشاريعي</button>
       <button role="tab" data-v="vision" aria-selected="false">لوحة الأحلام</button>
       <button role="tab" data-v="month" aria-selected="false">شهري</button>
     </div>
@@ -963,6 +966,97 @@ textarea{resize:vertical;min-height:66px;font-size:14.5px}
 
   <p class="safe">الأرقام هنا تقديرية ومحسوبة بمعادلة Mifflin-St Jeor، والعجز ٥٠٠ سعرة يوميًا يعطي نزولًا صحيًا تقريبًا نصف كيلو بالأسبوع. ما ينزل الهدف عن ١٢٠٠ سعرة مهما كانت الأرقام. قبل ما تبدئين، وخصوصًا لو عندك أي حالة صحية أو تاخذين أدوية، راجعي طبيبك أو أخصائية تغذية — هذي خطة تحفيزية، مو بديل عن استشارة.</p>
 </section>
+
+<!-- ================= مشاريعي ================= -->
+<section class="view" id="v-work">
+<style>
+  .pk{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  .pk div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:14px}
+  .pk b{font-family:var(--font-display);font-weight:900;font-size:23px;display:block;line-height:1.2}
+  .pk span{font-size:12px;color:var(--ink-muted)}
+  .pfil{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+  .pfil button{border:1px solid var(--line-strong);background:var(--card);border-radius:var(--r-pill);padding:7px 15px;cursor:pointer;font-size:13px;color:var(--ink-muted)}
+  .pfil button.on{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--sh-sm);
+    display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+  .pcard:hover{transform:translateY(-5px);box-shadow:var(--sh-lg)}
+  .pcover{aspect-ratio:16/10;position:relative;display:grid;place-items:center;overflow:hidden}
+  .pcover img{width:100%;height:100%;object-fit:cover;display:block}
+  .pcover .ini{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:40px;line-height:1}
+  .pcover .ini i{font-style:normal;font-family:var(--font-display);font-weight:700;font-size:14px;color:#fff;opacity:.86;letter-spacing:.04em}
+  .pcover .st{position:absolute;inset-block-start:10px;inset-inline-start:10px;border-radius:var(--r-pill);padding:3px 11px;font-size:11px;font-weight:700;background:rgba(255,255,255,.93);color:#16436B}
+  .pcover .st.wip{background:var(--gold);color:#2A2212}
+  .pcover .st.quote{background:var(--berry);color:#fff}
+  .pbody{padding:14px 15px 15px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .pbody h4{font-size:16px;font-weight:900;line-height:1.4}
+  .pbody .cl{font-size:12.5px;color:var(--ink-muted)}
+  .pbody .nt{font-size:12.5px;color:var(--ink-faint);line-height:1.65;margin-top:3px}
+  .pmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .pmeta span{background:var(--mist);border-radius:var(--r-pill);padding:3px 10px;font-size:11px;color:var(--ink-muted)}
+  .pact{display:flex;gap:7px;margin-top:auto;padding-top:12px}
+  .pact a,.pact button{border:1px solid var(--line-strong);background:var(--raised);border-radius:var(--r-pill);padding:6px 12px;
+    font-size:12px;cursor:pointer;text-decoration:none;color:var(--ink-muted)}
+  .pact a:hover{border-color:var(--blue);color:var(--blue)}
+  .pact button:hover{border-color:var(--berry);color:var(--berry)}
+  .pform{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);padding:20px;box-shadow:var(--sh-md);margin-bottom:18px;display:none}
+  .pform.on{display:block}
+  .pform .g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .pform .g .wide{grid-column:1/-1}
+  .pcovpick{display:flex;align-items:center;gap:12px;margin-top:12px}
+  .pcovpick .prev{width:88px;height:56px;border-radius:10px;background:var(--mist);overflow:hidden;display:grid;place-items:center;font-size:11px;color:var(--ink-faint)}
+  .pcovpick .prev img{width:100%;height:100%;object-fit:cover}
+  @media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,1fr)}.pk{grid-template-columns:repeat(2,1fr)}.pform .g{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.pgrid{grid-template-columns:1fr}.pform .g{grid-template-columns:1fr}}
+</style>
+  <div class="vb-head" style="margin-bottom:18px">
+    <h2 style="font-size:clamp(23px,3.4vw,34px)">مشاريعي</h2>
+    <p style="color:var(--ink-muted);font-size:14px;margin-top:6px">كل مشروع صمّمتيه — أرشيفك ومعرض أعمالك في مكان واحد.</p>
+  </div>
+  <div class="pk" id="pKpi"></div>
+  <div class="row" style="margin-bottom:14px">
+    <button class="btn" id="pNew">＋ مشروع جديد</button>
+    <input type="search" id="pSearch" placeholder="ابحثي باسم المشروع أو العميل" style="flex:1;min-width:180px">
+  </div>
+  <div class="pform" id="pForm">
+    <div class="g">
+      <label class="fld">اسم المشروع<input type="text" id="pN" placeholder="متجر قيرما"></label>
+      <label class="fld">العميل<input type="text" id="pC" placeholder="اسم العميل"></label>
+      <label class="fld">السنة<input type="number" id="pY" min="2015" max="2035" step="1"></label>
+      <label class="fld">النوع
+        <select id="pT">
+          <option value="ux">UI/UX</option>
+          <option value="salla">متجر سلة</option>
+          <option value="web">موقع إلكتروني</option>
+          <option value="brand">هوية بصرية</option>
+          <option value="motion">موشن وفيديو</option>
+        </select>
+      </label>
+      <label class="fld">الحالة
+        <select id="pS">
+          <option value="done">منجز</option>
+          <option value="wip">قيد العمل</option>
+          <option value="quote">عرض سعر</option>
+        </select>
+      </label>
+      <label class="fld">الرابط<input type="url" id="pU" placeholder="https://"></label>
+      <label class="fld wide">نبذة<input type="text" id="pD" placeholder="وش سويتِ في المشروع؟"></label>
+    </div>
+    <div class="pcovpick">
+      <div class="prev" id="pPrev">بدون غلاف</div>
+      <button class="btn sm ghost" id="pPick">اختاري صورة الغلاف</button>
+      <button class="btn sm ghost" id="pClearImg">إزالة الصورة</button>
+      <input type="file" id="pFile" accept="image/*" hidden>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" id="pSave">حفظ المشروع</button>
+      <button class="btn sm ghost" id="pCancel">إلغاء</button>
+    </div>
+  </div>
+  <div class="pfil" id="pFil"></div>
+  <div class="pgrid" id="pGrid"></div>
+  <p class="vb-foot" id="pEmpty" style="display:none">ما فيه مشاريع بهذا التصنيف.</p>
+</section>
 <!--PART2-->
 </main>
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
@@ -1258,7 +1352,7 @@ function toast(msg){const w=$("#toasts"),t=el("div","toast",msg);w.appendChild(t
 function fire(id,msg){if(S.fired[id])return;S.fired[id]=true;save();toast(msg)}
 
 /* ============ التبويبات ============ */
-const VIEWS=["day","fit","vision","month"];
+const VIEWS=["day","fit","work","vision","month"];
 function go(v){
   if(!VIEWS.includes(v))v="day";
   const was=VIEWS.find(x=>$("#v-"+x).classList.contains("on"));
@@ -1269,6 +1363,7 @@ function go(v){
   if(v==="vision")renderVision();
   if(v==="month"){renderMonth();renderStats()}
   if(v==="fit")renderFit();
+  if(v==="work")renderWork();
   if(v==="day")requestAnimationFrame(()=>drawLane(parseFloat(getComputedStyle($("#road")).getPropertyValue("--d"))||0));
 }
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>go(b.dataset.v));
@@ -2060,6 +2155,118 @@ $("#wAdd").onclick=()=>{
   toast(lost>0?("سجّلنا "+v+" كجم · نزلتِ "+lost.toFixed(1)+" كجم 🤍"):"سجّلنا وزنك: "+v+" كجم");
 };
 
+
+/* ============ مشاريعي ============ */
+const PT={ux:"UI/UX",salla:"متجر سلة",web:"موقع إلكتروني",brand:"هوية بصرية",motion:"موشن وفيديو"};
+const PST={done:"منجز",wip:"قيد العمل",quote:"عرض سعر"};
+const PGRAD={ux:["#16436B","#2B6CA3"],salla:["#1F5A45","#3E8E6E"],web:["#5B3663","#9A5B86"],brand:["#8A5A1F","#D09A3C"],motion:["#7A2437","#C8566E"]};
+const PEM={ux:"🎨",salla:"🛍️",web:"🌐",brand:"✨",motion:"🎬"};
+const SEED=[
+ {n:"محمصة قيرما",c:"قيرما",t:"salla",y:2026,st:"done",url:"",d:"تصميم متجر سلة كامل لمحمصة قهوة — واجهة وبنرات وصفحات منتجات."},
+ {n:"متجر دخون الدانة",c:"دخون الدانة",t:"salla",y:2026,st:"done",url:"https://aldanhst.com",d:"متجر بخور ودخون على سلة، مع فيديو يشرح التصميم."},
+ {n:"متجر لغة التغيير",c:"غدير طلال",t:"salla",y:2026,st:"done",url:"https://languge-of-change.com",d:"متجر سلة لأخصائية تغذية — التصميم وكتابة المحتوى."},
+ {n:"متجر صحة ولياقة",c:"كوتش سارة الفيصل",t:"salla",y:2026,st:"done",url:"",d:"متجر صحة ولياقة، ومنه ريل Case Study عمودي."},
+ {n:"متجر بجايم",c:"عميلة",t:"salla",y:2026,st:"done",url:"",d:"متجر ملابس نوم نسائية على سلة، RTL ومتجاوب."},
+ {n:"منصة ATWAR للتدريب",c:"أكاديمية أطوار",t:"ux",y:2026,st:"done",url:"",d:"تصميم منصة تدريب كاملة في فيجما + Case Study على بيهانس."},
+ {n:"منصة الرصد الإجرائي الذكي",c:"طلاب ماجستير",t:"ux",y:2026,st:"done",url:"",d:"واجهة منصة رصد صمّمتها في فيجما، مع فيديو شرح عمودي."},
+ {n:"منصة ONFIX",c:"ONFIX",t:"ux",y:2026,st:"done",url:"",d:"صفحة هبوط لمنصة صيانة منزلية — نسخة لابتوب وجوال."},
+ {n:"Nova Academy",c:"منصة أمن سيبراني",t:"web",y:2026,st:"done",url:"",d:"منصة صمّمتها وبرمجتها بنفسي وسلّمت العميل الكود كامل."},
+ {n:"بلانر بَدء ٢٠٢٧",c:"منتج خاص",t:"web",y:2026,st:"done",url:"https://alaktrwny06-boop.github.io/-Creativa/bad-healthy-life/",d:"بلانر ٢٠٢٧ كتطبيق يضاف للشاشة الرئيسية."},
+ {n:"موقعي الشخصي HLM Studio",c:"حليمة الشهري",t:"web",y:2026,st:"done",url:"https://hlm-designer1.com",d:"معرض أعمالي الشخصي."},
+ {n:"إعلان بلاك فرايدي",c:"أكاديمية أطوار",t:"motion",y:2026,st:"done",url:"",d:"فيديو إعلاني عمودي لسناب وتيك توك."},
+ {n:"موقع أوثر للاستثمار",c:"شركة أوثر",t:"web",y:2027,st:"quote",url:"",d:"تصميم موقع الشركة — تصميم فقط."},
+ {n:"موقع Easy Way",c:"عبدالرحمن",t:"web",y:2027,st:"quote",url:"",d:"موقع ووردبريس لخدمات تنظيف المنازل."},
+ {n:"متجر هدايا كلدو",c:"هدايا كلدو",t:"salla",y:2027,st:"quote",url:"",d:"متجر هدايا وورود — تصميم UI/UX وبرمجة خاصة."}
+];
+let pFilter="all",pEdit=null,pImg=null;
+function seedProjects(){
+  if(!Array.isArray(S.projects)){
+    S.projects=SEED.map((p,i)=>Object.assign({id:"s"+i},p));
+    save();
+  }
+}
+function pMatch(p){
+  const q=($("#pSearch").value||"").trim();
+  if(pFilter!=="all"&&p.t!==pFilter)return false;
+  if(q&&!((p.n||"")+" "+(p.c||"")).includes(q))return false;
+  return true;
+}
+function renderWork(){
+  seedProjects();
+  const all=S.projects||[];
+  const kp=$("#pKpi");kp.innerHTML="";
+  [["كل المشاريع",all.length],["منجزة",all.filter(p=>p.st==="done").length],
+   ["قيد العمل",all.filter(p=>p.st==="wip").length],["عروض أسعار",all.filter(p=>p.st==="quote").length]]
+   .forEach(([n,v])=>kp.appendChild(el("div","","<b class='tnum'>"+ad(v)+"</b><span>"+n+"</span>")));
+
+  const fil=$("#pFil");fil.innerHTML="";
+  [["all","الكل"]].concat(Object.entries(PT)).forEach(([k,lbl])=>{
+    const c=k==="all"?all.length:all.filter(p=>p.t===k).length;
+    const b=el("button",(pFilter===k?"on":""),lbl+(c?" · "+ad(c):""));
+    b.onclick=()=>{pFilter=k;renderWork()};
+    fil.appendChild(b);
+  });
+
+  const g=$("#pGrid");g.innerHTML="";
+  const list=all.filter(pMatch);
+  $("#pEmpty").style.display=list.length?"none":"block";
+  list.forEach(p=>{
+    const card=el("div","pcard");
+    const gr=PGRAD[p.t]||PGRAD.ux;
+    const cov=el("div","pcover");
+    cov.style.background="linear-gradient(145deg,"+gr[0]+","+gr[1]+")";
+    cov.innerHTML=p.img?'<img src="'+p.img+'" alt="">':'<span class="ini">'+(PEM[p.t]||"🎨")+'<i>'+PT[p.t]+'</i></span>';
+    cov.insertAdjacentHTML("beforeend",'<span class="st '+(p.st==="done"?"":p.st)+'">'+PST[p.st]+'</span>');
+    card.appendChild(cov);
+    const body=el("div","pbody",
+      "<h4>"+p.n+"</h4>"+(p.c?"<div class='cl'>"+p.c+"</div>":"")+(p.d?"<div class='nt'>"+p.d+"</div>":"")+
+      "<div class='pmeta'><span>"+PT[p.t]+"</span>"+(p.y?"<span>"+ad(p.y)+"</span>":"")+"</div>");
+    const act=el("div","pact");
+    if(p.url){
+      const a=document.createElement("a");a.href=p.url;a.target="_blank";a.rel="noopener";a.textContent="فتح المشروع ↗";
+      act.appendChild(a);
+    }
+    const e=el("button","","تعديل");e.onclick=()=>openForm(p);
+    const d=el("button","","حذف");
+    d.onclick=()=>{if(confirm("تحذفين «"+p.n+"»؟")){S.projects=S.projects.filter(x=>x.id!==p.id);save();renderWork()}};
+    act.appendChild(e);act.appendChild(d);
+    body.appendChild(act);card.appendChild(body);g.appendChild(card);
+  });
+}
+function openForm(p){
+  pEdit=p||null;pImg=p?p.img||null:null;
+  $("#pForm").classList.add("on");
+  $("#pN").value=p?p.n||"":"";$("#pC").value=p?p.c||"":"";
+  $("#pY").value=p?p.y||new Date().getFullYear():new Date().getFullYear();
+  $("#pT").value=p?p.t||"ux":"ux";$("#pS").value=p?p.st||"done":"done";
+  $("#pU").value=p?p.url||"":"";$("#pD").value=p?p.d||"":"";
+  $("#pPrev").innerHTML=pImg?'<img src="'+pImg+'" alt="">':"بدون غلاف";
+  $("#pForm").scrollIntoView({block:"center",behavior:"smooth"});
+}
+$("#pNew").onclick=()=>openForm(null);
+$("#pCancel").onclick=()=>{$("#pForm").classList.remove("on");pEdit=null;pImg=null};
+$("#pPick").onclick=()=>$("#pFile").click();
+$("#pClearImg").onclick=()=>{pImg=null;$("#pPrev").innerHTML="بدون غلاف"};
+$("#pFile").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value="";
+  if(!f)return;
+  shrink(f,u=>{pImg=u;$("#pPrev").innerHTML='<img src="'+u+'" alt="">'});
+});
+$("#pSave").onclick=()=>{
+  const n=$("#pN").value.trim();
+  if(!n)return toast("اكتبي اسم المشروع أول.");
+  const o={id:pEdit?pEdit.id:"p"+Date.now(),n,c:$("#pC").value.trim(),t:$("#pT").value,
+    y:+$("#pY").value||new Date().getFullYear(),st:$("#pS").value,url:$("#pU").value.trim(),
+    d:$("#pD").value.trim(),img:pImg||null};
+  S.projects=S.projects||[];
+  if(pEdit){const i=S.projects.findIndex(x=>x.id===pEdit.id);if(i>-1)S.projects[i]=o;else S.projects.push(o)}
+  else S.projects.unshift(o);
+  save();pEdit=null;pImg=null;$("#pForm").classList.remove("on");
+  keepY(renderWork);
+  toast(n+" — انحفظ 🤍");
+};
+$("#pSearch").addEventListener("input",()=>keepY(renderWork));
+
 /* ============ الرفيق والمظهر ============ */
 const PH={morning:"🌤",day:"☀",evening:"🌇",night:"🌙"};
 function phaseNow(){const h=new Date().getHours();return h>=5&&h<11?"morning":h<16?"day":h<20?"evening":"night"}
@@ -2217,7 +2424,7 @@ $("#wipeAll").onclick=()=>{
 };
 
 /* ============ تشغيل ============ */
-function renderAll(){renderVision();renderDay();renderMonth();renderStats();renderFit()}
+function renderAll(){renderVision();renderDay();renderMonth();renderStats();renderFit();renderWork()}
 applyTheme();
 renderAll();
 renderSettings();
