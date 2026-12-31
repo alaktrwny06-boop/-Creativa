@@ -970,7 +970,8 @@ textarea{resize:vertical;min-height:66px;font-size:14.5px}
 <!-- ================= مشاريعي ================= -->
 <section class="view" id="v-work">
 <style>
-  .pk{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  .pk{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:18px}
+  .pk b{font-size:clamp(16px,1.5vw,22px)}
   .pk div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:14px}
   .pk b{font-family:var(--font-display);font-weight:900;font-size:23px;display:block;line-height:1.2}
   .pk span{font-size:12px;color:var(--ink-muted)}
@@ -994,6 +995,7 @@ textarea{resize:vertical;min-height:66px;font-size:14.5px}
   .pbody .nt{font-size:12.5px;color:var(--ink-faint);line-height:1.65;margin-top:3px}
   .pmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
   .pmeta span{background:var(--mist);border-radius:var(--r-pill);padding:3px 10px;font-size:11px;color:var(--ink-muted)}
+  .pmeta span.price{background:color-mix(in srgb,var(--gold) 26%,var(--card));color:#6B5116;font-weight:700}
   .pact{display:flex;gap:7px;margin-top:auto;padding-top:12px}
   .pact a,.pact button{border:1px solid var(--line-strong);background:var(--raised);border-radius:var(--r-pill);padding:6px 12px;
     font-size:12px;cursor:pointer;text-decoration:none;color:var(--ink-muted)}
@@ -1006,8 +1008,8 @@ textarea{resize:vertical;min-height:66px;font-size:14.5px}
   .pcovpick{display:flex;align-items:center;gap:12px;margin-top:12px}
   .pcovpick .prev{width:88px;height:56px;border-radius:10px;background:var(--mist);overflow:hidden;display:grid;place-items:center;font-size:11px;color:var(--ink-faint)}
   .pcovpick .prev img{width:100%;height:100%;object-fit:cover}
-  @media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,1fr)}.pk{grid-template-columns:repeat(2,1fr)}.pform .g{grid-template-columns:1fr 1fr}}
-  @media(max-width:620px){.pgrid{grid-template-columns:1fr}.pform .g{grid-template-columns:1fr}}
+  @media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,1fr)}.pk{grid-template-columns:repeat(3,1fr)}.pform .g{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.pgrid{grid-template-columns:1fr}.pform .g{grid-template-columns:1fr}.pk{grid-template-columns:1fr 1fr}}
 </style>
   <div class="vb-head" style="margin-bottom:18px">
     <h2 style="font-size:clamp(23px,3.4vw,34px)">مشاريعي</h2>
@@ -1039,6 +1041,7 @@ textarea{resize:vertical;min-height:66px;font-size:14.5px}
           <option value="quote">عرض سعر</option>
         </select>
       </label>
+      <label class="fld">قيمة المشروع (ريال)<input type="number" id="pV" min="0" step="50" placeholder="٣٥٠٠"></label>
       <label class="fld">الرابط<input type="url" id="pU" placeholder="https://"></label>
       <label class="fld wide">نبذة<input type="text" id="pD" placeholder="وش سويتِ في المشروع؟"></label>
     </div>
@@ -1055,7 +1058,7 @@ textarea{resize:vertical;min-height:66px;font-size:14.5px}
   </div>
   <div class="pfil" id="pFil"></div>
   <div class="pgrid" id="pGrid"></div>
-  <p class="vb-foot" id="pEmpty" style="display:none">ما فيه مشاريع بهذا التصنيف.</p>
+  <p class="vb-foot" id="pEmpty" style="display:none">ما فيه مشاريع هنا بعد — اضغطي «＋ مشروع جديد» وابدئي.</p>
 </section>
 <!--PART2-->
 </main>
@@ -1283,7 +1286,8 @@ let S=load();
 function load(){
   let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
   let o={};if(raw){try{o=JSON.parse(raw)||{}}catch(e){o={}}}
-  const s={settings:Object.assign({},DEF,o.settings||{}),days:o.days||{},fri:o.fri||{},fired:o.fired||{},fit:Object.assign({},FITDEF,o.fit||{})};
+  const s={settings:Object.assign({},DEF,o.settings||{}),days:o.days||{},fri:o.fri||{},fired:o.fired||{},
+    fit:Object.assign({},FITDEF,o.fit||{}),projects:Array.isArray(o.projects)?o.projects:[],pv:o.pv||0};
   if(!Array.isArray(s.fit.w))s.fit.w=[];
   s.fit.food=s.fit.food||{};s.fit.sur=s.fit.sur||{};s.fit.wk=s.fit.wk||{};s.fit.ex=s.fit.ex||{};s.fit.mode=s.fit.mode||"hard";s.fit.meals=s.fit.meals||{};
   return s;
@@ -2161,28 +2165,13 @@ const PT={ux:"UI/UX",salla:"متجر سلة",web:"موقع إلكتروني",bra
 const PST={done:"منجز",wip:"قيد العمل",quote:"عرض سعر"};
 const PGRAD={ux:["#16436B","#2B6CA3"],salla:["#1F5A45","#3E8E6E"],web:["#5B3663","#9A5B86"],brand:["#8A5A1F","#D09A3C"],motion:["#7A2437","#C8566E"]};
 const PEM={ux:"🎨",salla:"🛍️",web:"🌐",brand:"✨",motion:"🎬"};
-const SEED=[
- {n:"محمصة قيرما",c:"قيرما",t:"salla",y:2026,st:"done",url:"",d:"تصميم متجر سلة كامل لمحمصة قهوة — واجهة وبنرات وصفحات منتجات."},
- {n:"متجر دخون الدانة",c:"دخون الدانة",t:"salla",y:2026,st:"done",url:"https://aldanhst.com",d:"متجر بخور ودخون على سلة، مع فيديو يشرح التصميم."},
- {n:"متجر لغة التغيير",c:"غدير طلال",t:"salla",y:2026,st:"done",url:"https://languge-of-change.com",d:"متجر سلة لأخصائية تغذية — التصميم وكتابة المحتوى."},
- {n:"متجر صحة ولياقة",c:"كوتش سارة الفيصل",t:"salla",y:2026,st:"done",url:"",d:"متجر صحة ولياقة، ومنه ريل Case Study عمودي."},
- {n:"متجر بجايم",c:"عميلة",t:"salla",y:2026,st:"done",url:"",d:"متجر ملابس نوم نسائية على سلة، RTL ومتجاوب."},
- {n:"منصة ATWAR للتدريب",c:"أكاديمية أطوار",t:"ux",y:2026,st:"done",url:"",d:"تصميم منصة تدريب كاملة في فيجما + Case Study على بيهانس."},
- {n:"منصة الرصد الإجرائي الذكي",c:"طلاب ماجستير",t:"ux",y:2026,st:"done",url:"",d:"واجهة منصة رصد صمّمتها في فيجما، مع فيديو شرح عمودي."},
- {n:"منصة ONFIX",c:"ONFIX",t:"ux",y:2026,st:"done",url:"",d:"صفحة هبوط لمنصة صيانة منزلية — نسخة لابتوب وجوال."},
- {n:"Nova Academy",c:"منصة أمن سيبراني",t:"web",y:2026,st:"done",url:"",d:"منصة صمّمتها وبرمجتها بنفسي وسلّمت العميل الكود كامل."},
- {n:"بلانر بَدء ٢٠٢٧",c:"منتج خاص",t:"web",y:2026,st:"done",url:"https://alaktrwny06-boop.github.io/-Creativa/bad-healthy-life/",d:"بلانر ٢٠٢٧ كتطبيق يضاف للشاشة الرئيسية."},
- {n:"موقعي الشخصي HLM Studio",c:"حليمة الشهري",t:"web",y:2026,st:"done",url:"https://hlm-designer1.com",d:"معرض أعمالي الشخصي."},
- {n:"إعلان بلاك فرايدي",c:"أكاديمية أطوار",t:"motion",y:2026,st:"done",url:"",d:"فيديو إعلاني عمودي لسناب وتيك توك."},
- {n:"موقع أوثر للاستثمار",c:"شركة أوثر",t:"web",y:2027,st:"quote",url:"",d:"تصميم موقع الشركة — تصميم فقط."},
- {n:"موقع Easy Way",c:"عبدالرحمن",t:"web",y:2027,st:"quote",url:"",d:"موقع ووردبريس لخدمات تنظيف المنازل."},
- {n:"متجر هدايا كلدو",c:"هدايا كلدو",t:"salla",y:2027,st:"quote",url:"",d:"متجر هدايا وورود — تصميم UI/UX وبرمجة خاصة."}
-];
+
 let pFilter="all",pEdit=null,pImg=null;
 function seedProjects(){
-  if(!Array.isArray(S.projects)){
-    S.projects=SEED.map((p,i)=>Object.assign({id:"s"+i},p));
-    save();
+  if(!Array.isArray(S.projects))S.projects=[];
+  if(!S.pv){                                  // تنظيف المشاريع التجريبية مرة وحدة
+    S.projects=S.projects.filter(p=>!(p.id||"").startsWith("s"));
+    S.pv=1;save();
   }
 }
 function pMatch(p){
@@ -2195,9 +2184,11 @@ function renderWork(){
   seedProjects();
   const all=S.projects||[];
   const kp=$("#pKpi");kp.innerHTML="";
-  [["كل المشاريع",all.length],["منجزة",all.filter(p=>p.st==="done").length],
-   ["قيد العمل",all.filter(p=>p.st==="wip").length],["عروض أسعار",all.filter(p=>p.st==="quote").length]]
-   .forEach(([n,v])=>kp.appendChild(el("div","","<b class='tnum'>"+ad(v)+"</b><span>"+n+"</span>")));
+  const sum=a=>a.reduce((x,p)=>x+(+p.v||0),0);
+  [["كل المشاريع",ad(all.length)],["منجزة",ad(all.filter(p=>p.st==="done").length)],
+   ["قيد العمل",ad(all.filter(p=>p.st==="wip").length)],["عروض أسعار",ad(all.filter(p=>p.st==="quote").length)],
+   ["قيمة المنجز",ad(nf(sum(all.filter(p=>p.st==="done"))))+" ﷼"],["قيمة الكل",ad(nf(sum(all)))+" ﷼"]]
+   .forEach(([n,v])=>kp.appendChild(el("div","","<b class='tnum'>"+v+"</b><span>"+n+"</span>")));
 
   const fil=$("#pFil");fil.innerHTML="";
   [["all","الكل"]].concat(Object.entries(PT)).forEach(([k,lbl])=>{
@@ -2220,7 +2211,8 @@ function renderWork(){
     card.appendChild(cov);
     const body=el("div","pbody",
       "<h4>"+p.n+"</h4>"+(p.c?"<div class='cl'>"+p.c+"</div>":"")+(p.d?"<div class='nt'>"+p.d+"</div>":"")+
-      "<div class='pmeta'><span>"+PT[p.t]+"</span>"+(p.y?"<span>"+ad(p.y)+"</span>":"")+"</div>");
+      "<div class='pmeta'><span>"+PT[p.t]+"</span>"+(p.y?"<span>"+ad(p.y)+"</span>":"")+
+      (p.v?"<span class='price'>"+ad(nf(p.v))+" ﷼</span>":"")+"</div>");
     const act=el("div","pact");
     if(p.url){
       const a=document.createElement("a");a.href=p.url;a.target="_blank";a.rel="noopener";a.textContent="فتح المشروع ↗";
@@ -2239,7 +2231,7 @@ function openForm(p){
   $("#pN").value=p?p.n||"":"";$("#pC").value=p?p.c||"":"";
   $("#pY").value=p?p.y||new Date().getFullYear():new Date().getFullYear();
   $("#pT").value=p?p.t||"ux":"ux";$("#pS").value=p?p.st||"done":"done";
-  $("#pU").value=p?p.url||"":"";$("#pD").value=p?p.d||"":"";
+  $("#pU").value=p?p.url||"":"";$("#pD").value=p?p.d||"":"";$("#pV").value=p&&p.v?p.v:"";
   $("#pPrev").innerHTML=pImg?'<img src="'+pImg+'" alt="">':"بدون غلاف";
   $("#pForm").scrollIntoView({block:"center",behavior:"smooth"});
 }
@@ -2257,7 +2249,7 @@ $("#pSave").onclick=()=>{
   if(!n)return toast("اكتبي اسم المشروع أول.");
   const o={id:pEdit?pEdit.id:"p"+Date.now(),n,c:$("#pC").value.trim(),t:$("#pT").value,
     y:+$("#pY").value||new Date().getFullYear(),st:$("#pS").value,url:$("#pU").value.trim(),
-    d:$("#pD").value.trim(),img:pImg||null};
+    v:+$("#pV").value||0,d:$("#pD").value.trim(),img:pImg||null};
   S.projects=S.projects||[];
   if(pEdit){const i=S.projects.findIndex(x=>x.id===pEdit.id);if(i>-1)S.projects[i]=o;else S.projects.push(o)}
   else S.projects.unshift(o);
@@ -2418,7 +2410,7 @@ $("#copyData").onclick=()=>{
   else toast("النسخ غير مدعوم هنا.");
 };
 $("#wipeAll").onclick=()=>{
-  S={settings:Object.assign({},DEF),days:{},fri:{},fired:{},fit:Object.assign({},FITDEF,{w:[],food:{},sur:{},wk:{},ex:{}})};save();
+  S={settings:Object.assign({},DEF),days:{},fri:{},fired:{},projects:[],pv:1,fit:Object.assign({},FITDEF,{w:[],food:{},sur:{},wk:{},ex:{},meals:{}})};save();
   sel=iso(today());moCur=new Date(today().getFullYear(),today().getMonth(),1);
   renderAll();renderSettings();toast("حُذفت كل البيانات.");
 };
