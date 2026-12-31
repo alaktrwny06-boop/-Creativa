@@ -1261,10 +1261,11 @@ function fire(id,msg){if(S.fired[id])return;S.fired[id]=true;save();toast(msg)}
 const VIEWS=["day","fit","vision","month"];
 function go(v){
   if(!VIEWS.includes(v))v="day";
+  const was=VIEWS.find(x=>$("#v-"+x).classList.contains("on"));
   VIEWS.forEach(x=>$("#v-"+x).classList.toggle("on",x===v));
+  if(was!==v)window.scrollTo(0,0);   // عند تبديل الصفحة فقط، مو عند أي ضغطة
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
   try{if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v)}catch(e){}
-  window.scrollTo({top:0,behavior:"smooth"});
   if(v==="vision")renderVision();
   if(v==="month"){renderMonth();renderStats()}
   if(v==="fit")renderFit();
@@ -1332,7 +1333,10 @@ function renderStrip(){
     host.appendChild(b);
   }
   const on=host.querySelector("button.on");
-  if(on&&on.scrollIntoView)try{on.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}
+  if(on)try{
+    const want=on.offsetLeft-(host.clientWidth-on.offsetWidth)/2;
+    if(Math.abs(host.scrollLeft-want)>4)host.scrollLeft=want;   // أفقي فقط
+  }catch(e){}
 }
 function stateButtons(v,id,after){
   const w=el("span","st");
@@ -1342,6 +1346,13 @@ function stateButtons(v,id,after){
     w.appendChild(b);
   });
   return w;
+}
+function keepY(fn){
+  const y=window.scrollY||document.documentElement.scrollTop||0;
+  fn();
+  const back=()=>{const n=window.scrollY||document.documentElement.scrollTop||0;
+    if(Math.abs(n-y)>1)window.scrollTo(0,y)};
+  back();requestAnimationFrame(back);
 }
 function renderDay(){
   const d=fromIso(sel),v=rec(sel),isT=sel===iso(today()),h=new Date().getHours();
@@ -1355,13 +1366,13 @@ function renderDay(){
   const mh=$("#moods");mh.innerHTML="";
   MOODS.forEach((m,i)=>{
     const b=el("button",(v.m===i?"on":""),"<span class='f'>"+m.f+"</span><span class='l'>"+m.l+"</span>");
-    b.onclick=()=>{v.m=v.m===i?null:i;save();renderDay()};
+    b.onclick=()=>{v.m=v.m===i?null:i;save();keepY(renderDay)};
     mh.appendChild(b);
   });
   const ph=$("#prayers");ph.innerHTML="";
   PRAYERS.forEach((p,i)=>{
     const on=!!v.pr[i],b=el("button",on?"on":"","<b>"+p+"</b>"+(on?"✓":"—"));
-    b.onclick=()=>{if(v.pr[i])delete v.pr[i];else v.pr[i]=1;save();renderDay()};
+    b.onclick=()=>{if(v.pr[i])delete v.pr[i];else v.pr[i]=1;save();keepY(renderDay)};
     ph.appendChild(b);
   });
   const pc=PRAYERS.filter((_,i)=>v.pr[i]).length;
@@ -1379,7 +1390,7 @@ function renderDay(){
     const inner=el("div","inner");
     inner.appendChild(el("span","ico",TASK_EM[t.id]||"•"));
     inner.appendChild(el("div","txt","<b>"+t.n+"</b><small>"+t.d+"</small>"));
-    inner.appendChild(stateButtons(v,t.id,()=>{renderDay();renderVision()}));
+    inner.appendChild(stateButtons(v,t.id,()=>keepY(()=>{renderDay();renderVision()})));
     row.appendChild(inner);row.style.setProperty("--none","0");
     row.classList.add("flat");
     ad.appendChild(row);
@@ -1391,7 +1402,7 @@ function renderDay(){
   const sc=dayScore(sel);
   $("#dayPct").textContent=sc.pct+"%";
   $("#dayRing").setAttribute("stroke-dashoffset",String(233*(1-sc.pct/100)));
-  $("#dayNote").value=v.note||"";
+  if(document.activeElement!==$("#dayNote"))$("#dayNote").value=v.note||"";
   $("#taskPill").textContent=sc.yes+"/"+(tasksFor(d).length+ALLDAY.length);
   renderWater(v);renderIncome(v);renderPillars(d,v);
   renderBuddy();
@@ -1456,7 +1467,7 @@ function renderRoad(d,v,isT){
       if(t.wk)sub=t.d+" · هذا الأسبوع "+weekCount(sel,t.id)+"/"+(S.settings.sportWeek||4);
       inner.appendChild(el("div","txt","<b>"+t.n+"</b><small>"+sub+"</small><span class='tm'>"+t.t+"</span>"));
       inner.appendChild(stateButtons(v,t.id,()=>{
-        renderDay();renderVision();
+        keepY(()=>{renderDay();renderVision()});
         const s2=dayScore(sel);
         if(s2.yes===tasksFor(d).concat(ALLDAY).length)fire("full-"+sel,"خلّصتِ كل مهام اليوم 🤍 فخورة فيك.");
       }));
@@ -1542,12 +1553,12 @@ function renderWater(v){
 }
 function pour(step){
   const v=rec(sel),n=Math.max(0,Math.min(WGOAL,(+v.w||0)+step));
-  v.w=n;save();renderDay();
+  v.w=n;save();renderWater(v);
   if(step>0&&n===WGOAL)toast("ثمانية أكواب 💧 جسمك يشكرك.");
 }
 $("#glass").onclick=()=>pour(1);
 $("#wMinus").onclick=()=>pour(-1);
-$("#wZero").onclick=()=>{rec(sel).w=0;save();renderDay()};
+$("#wZero").onclick=()=>{const v=rec(sel);v.w=0;save();renderWater(v)};
 /* ===== الفلوس ===== */
 function renderIncome(v){
   const tot=incomeTotal(),goal=S.settings.incGoal||150000,p=Math.min(100,Math.round(tot/goal*100));
@@ -1569,9 +1580,9 @@ function renderPillars(d,v){
   const mon=Object.keys(S.days).filter(x=>x.startsWith(k.slice(0,7))).reduce((a,x)=>a+(+S.days[x].inc||0),0);
   const items=[
     {c:"p1",em:"🏃‍♀️",nm:"تمارين",v:exs.length?ad(exDoneN)+" من "+ad(exs.length):"—",s:wo.t||"التحدي ما بدأ",p:exs.length?exDoneN/exs.length*100:100,go:"fit"},
-    {c:"p2",em:"🕌",nm:"عبادة",v:ad(pr)+" من ٥ صلوات",s:"استغفار "+ad(nf(ist))+" من "+ad(nf(istG)),p:(pr/5*.7+Math.min(1,ist/istG)*.3)*100},
-    {c:"p3",em:"🎓",nm:"تعلم ذاتي",v:ad(learn)+" من ٢",s:"UX Design + الدبلوم",p:learn/2*100},
-    {c:"p4",em:"💰",nm:"خطة الفلوس",v:ad(nf(mon))+" ﷼",s:"هذا الشهر · من ١٢٬٥٠٠",p:Math.min(100,mon/(goal/12)*100)}
+    {c:"p2",em:"🕌",nm:"عبادة",v:ad(pr)+" من ٥ صلوات",s:"استغفار "+ad(nf(ist))+" من "+ad(nf(istG)),p:(pr/5*.7+Math.min(1,ist/istG)*.3)*100,to:"prayers"},
+    {c:"p3",em:"🎓",nm:"تعلم ذاتي",v:ad(learn)+" من ٢",s:"UX Design + الدبلوم",p:learn/2*100,to:"road"},
+    {c:"p4",em:"💰",nm:"خطة الفلوس",v:ad(nf(mon))+" ﷼",s:"هذا الشهر · من ١٢٬٥٠٠",p:Math.min(100,mon/(goal/12)*100),to:"incBox"}
   ];
   const host=$("#pillars");host.innerHTML="";
   items.forEach(it=>{
@@ -1579,20 +1590,25 @@ function renderPillars(d,v){
       "<div class='top'><span class='em'>"+it.em+"</span><span class='nm'>"+it.nm+"</span></div>"+
       "<b class='v tnum'>"+it.v+"</b><small>"+it.s+"</small>"+
       "<div class='bar'><span style='width:"+Math.min(100,Math.round(it.p))+"%'></span></div>");
-    b.onclick=()=>{ if(it.go)go(it.go); else window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"}) };
+    b.onclick=()=>{
+      if(it.go)return go(it.go);
+      const t=it.to&&document.getElementById(it.to);
+      if(t)t.scrollIntoView({block:"center",behavior:"smooth"});
+    };
     host.appendChild(b);
   });
 }
 $("#dAdd").onclick=()=>{
   const i=$("#dIn"),a=+i.value;
   if(!a||a<=0)return toast("اكتبي المبلغ أول.");
-  const v=rec(sel);v.inc=(+v.inc||0)+a;save();i.value="";renderDay();renderVision();renderStats();
+  const v=rec(sel);v.inc=(+v.inc||0)+a;save();i.value="";
+  keepY(()=>{renderIncome(v);renderPillars(fromIso(sel),v);renderVision();renderStats()});
   toast("سجّلنا "+nf(a)+" ريال 💰");
 };
 document.querySelectorAll("[data-ist]").forEach(b=>b.onclick=()=>{
   const v=rec(sel),n=+b.dataset.ist;
   v.ist=n===0?0:Math.max(0,(v.ist||0)+n);
-  save();renderDay();renderVision();
+  save();keepY(()=>{renderDay();renderVision()});
   if(n>0&&v.ist>=(S.settings.istGoal||100))fire("ist-"+sel,"وصلتِ هدف الاستغفار اليوم 🤍");
 });
 $("#dayNote").addEventListener("input",e=>{rec(sel).note=e.target.value;save()});
@@ -1607,9 +1623,9 @@ function renderFriday(d){
     left.innerHTML="<h3 style='font-size:18px'>فعالية هذي الجمعة</h3><p style='color:var(--ink-muted);font-size:13.5px;margin:5px 0 0'>إجازتك اليوم — بلا دوام ولا تصميم. طلعي من جو الشغل.</p>";
     const row=el("div","row");row.style.marginTop="11px";
     const b1=el("button","btn sm",done?"سويتها ✓":"سويتها");
-    b1.onclick=()=>{S.fri["d-"+k]=!S.fri["d-"+k];save();renderDay();if(S.fri["d-"+k])toast("يوم راحة مستحق 🤍")};
+    b1.onclick=()=>{S.fri["d-"+k]=!S.fri["d-"+k];save();keepY(renderDay);if(S.fri["d-"+k])toast("يوم راحة مستحق 🤍")};
     const b2=el("button","btn line sm","اقتراح ثاني ↻");
-    b2.onclick=()=>{S.fri["s-"+k]=(S.fri["s-"+k]||0)+1;save();renderDay()};
+    b2.onclick=()=>{S.fri["s-"+k]=(S.fri["s-"+k]||0)+1;save();keepY(renderDay)};
     row.appendChild(b1);row.appendChild(b2);left.appendChild(row);
     const fl=el("div","fri-list");FRIDAYS.forEach(f=>fl.appendChild(el("span","",f.em+" "+f.t)));
     left.appendChild(fl);
@@ -1836,7 +1852,7 @@ function renderWorkout(){
     a2.innerHTML='<svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.7 12 4.7 12 4.7s-5.9 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.5 7.6.5 7.6.5s5.9 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10 15.2V8.8l5.2 3.2z"/></svg>شوفي الشرح';
     row.appendChild(a2);
     const t=el("button","tick","✓");t.title="سويتها";
-    t.onclick=()=>{const o=S.fit.ex[k]||(S.fit.ex[k]={});o[i]=!o[i];save();renderWorkout();renderDay()};
+    t.onclick=()=>{const o=S.fit.ex[k]||(S.fit.ex[k]={});o[i]=!o[i];save();keepY(()=>{renderWorkout();renderDay()})};
     row.appendChild(t);L.appendChild(row);
   });
   const cRow=el("div","ex chal");
@@ -1844,7 +1860,7 @@ function renderWorkout(){
   cRow.appendChild(el("div","in","<b>تحدي اليوم</b><span>"+chal+"</span>"));
   const ct=el("button","tick"+(exDone(k,"c")?"":""),"✓");
   if(exDone(k,"c"))cRow.classList.add("on");
-  ct.onclick=()=>{const o=S.fit.ex[k]||(S.fit.ex[k]={});o.c=!o.c;save();renderWorkout();renderDay()};
+  ct.onclick=()=>{const o=S.fit.ex[k]||(S.fit.ex[k]={});o.c=!o.c;save();keepY(()=>{renderWorkout();renderDay()})};
   cRow.appendChild(ct);L.appendChild(cRow);
 }
 const DAY_SHORT=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
@@ -2178,7 +2194,7 @@ function renderSettings(){
   $("#setLead").value=st.lead;$("#setTheme").value=st.theme;$("#setSnow").checked=!!st.snow;
   syncBell();
 }
-const bindN=(s,k,mn,mx)=>$(s).addEventListener("input",e=>{let v=+e.target.value||0;v=Math.max(mn,Math.min(mx,v));S.settings[k]=v;save();renderDay();renderVision();renderStats()});
+const bindN=(s,k,mn,mx)=>$(s).addEventListener("input",e=>{let v=+e.target.value||0;v=Math.max(mn,Math.min(mx,v));S.settings[k]=v;save();keepY(()=>{renderDay();renderVision();renderStats()})});
 bindN("#setIst","istGoal",10,1000);bindN("#setInc","incGoal",1000,10000000);bindN("#setLead","lead",0,60);
 $("#setTheme").addEventListener("change",e=>{S.settings.theme=e.target.value;save();applyTheme();renderBuddy()});
 $("#setSnow").addEventListener("change",e=>{S.settings.snow=e.target.checked;save();startSnow()});
