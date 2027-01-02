@@ -252,18 +252,14 @@ textarea{resize:vertical;min-height:66px;font-size:14.5px}
     cursor:pointer;text-align:start;transition:transform .18s,border-color .2s,box-shadow .2s;position:relative;overflow:hidden}
   .pil:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
   .pil .top{display:flex;align-items:center;gap:9px;margin-bottom:9px}
-  .pil .em{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:var(--mist);flex:none}
+  .pil .em{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;flex:none;background:color-mix(in srgb,var(--dc,var(--blue)) 16%,transparent)}
   .pil .nm{font-size:13px;font-weight:700;color:var(--ink-muted)}
   .pil b.v{font-family:var(--font-display);font-weight:900;font-size:19px;display:block;line-height:1.25}
   .pil b.v,.pil small{unicode-bidi:plaintext}
   .pil small{font-size:11.5px;color:var(--ink-faint);display:block;margin-top:2px}
   .pil .bar{height:5px;border-radius:99px;background:var(--mist);margin-top:10px;overflow:hidden}
   .pil .bar span{display:block;height:100%;border-radius:99px;transition:width .4s}
-  .pil.p1 .em{background:color-mix(in srgb,var(--berry) 16%,transparent)} .pil.p1 .bar span{background:var(--berry)}
-  .pil.p2 .em{background:color-mix(in srgb,var(--pine) 16%,transparent)}  .pil.p2 .bar span{background:var(--pine)}
-  .pil.p3 .em{background:color-mix(in srgb,var(--blue) 16%,transparent)}  .pil.p3 .bar span{background:var(--blue)}
-  .pil.p4 .em{background:color-mix(in srgb,var(--gold) 22%,transparent)}  .pil.p4 .bar span{background:var(--gold)}
-  .pil.full{border-color:color-mix(in srgb,var(--pine) 45%,var(--line))}
+  .pil.full{border-color:color-mix(in srgb,var(--dc,var(--pine)) 55%,var(--line));box-shadow:0 0 0 2px color-mix(in srgb,var(--dc,var(--pine)) 14%,transparent)}
   .water{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .glass{border:0;background:none;padding:0;cursor:pointer;flex:none;width:104px;transition:transform .18s}
   .glass:hover{transform:translateY(-3px) scale(1.03)}
@@ -361,6 +357,10 @@ textarea{resize:vertical;min-height:66px;font-size:14.5px}
   .road .node{width:auto;margin:0}
   .road .node .inner{padding:12px 14px}
   .road .node .txt b{font-size:14px}
+  .dchip{display:inline-flex;align-items:center;gap:4px;margin-inline-start:6px;border-radius:var(--r-pill);
+    padding:2px 9px;font-size:10.5px;font-weight:700;background:color-mix(in srgb,var(--dc) 15%,transparent);
+    color:var(--dc);border:1px solid color-mix(in srgb,var(--dc) 35%,transparent)}
+  .road.night .dchip{background:color-mix(in srgb,var(--dc) 30%,transparent);color:#fff;border-color:color-mix(in srgb,#fff 26%,transparent)}
   .stop.l{grid-column:1}
   .stop.r{grid-column:3}
   .phaserow{grid-column:1/-1;display:flex;justify-content:center;margin:12px 0 6px;z-index:3;position:relative}
@@ -520,9 +520,10 @@ textarea{resize:vertical;min-height:66px;font-size:14.5px}
     </div>
   </div>
 
+  <div class="sec-t" style="margin-bottom:12px"><span class="fl"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg></span><h3>أحلامي — وين وصلت اليوم</h3></div>
   <div class="pillars" id="pillars"></div>
 
-  <div class="sec-t"><span class="fl"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg></span><h3>مهام اليوم</h3><span class="pill" id="taskPill" style="margin-inline-start:auto">—</span></div>
+  <div class="sec-t"><span class="fl"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg></span><h3>طريق اليوم</h3><span class="pill" id="taskPill" style="margin-inline-start:auto">—</span></div>
   <div class="road" id="road">
     <div class="stars" id="stars" aria-hidden="true"></div>
     <div class="orb sun" id="sun" aria-hidden="true"></div>
@@ -1070,25 +1071,43 @@ const YEAR=2027;
 const DAY_AR=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const WD_SHORT=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
 const MON_AR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const DREAMS=[
+  {id:"deen", n:"قريبة من ربي",   em:"🕌", c:"#3E8E6E"},
+  {id:"body", n:"أخسر وزني",      em:"🏃‍♀️", c:"#C8566E"},
+  {id:"ux",   n:"مصممة UX",       em:"🎨", c:"#2B6CA3"},
+  {id:"dip",  n:"أخلّص الدبلوم",   em:"📚", c:"#7A4B8C"},
+  {id:"cli",  n:"أصمّم لعملائي",   em:"💼", c:"#1F5A45"},
+  {id:"money",n:"أجمع ١٥٠ ألف",   em:"💰", c:"#C79A3C"},
+  {id:"course",n:"دورتي التدريبية",em:"🎓", c:"#B4612F"}
+];
+const DR={}; DREAMS.forEach(d=>DR[d.id]=d);
 const PHASES=[
-  {id:"morning",n:"الصباح",em:"🌅",s:"٤:٤٥ — ٧:٠٠"},
-  {id:"work",n:"التعلّم",em:"🎓",s:"١٠:٠٠ — ٢:٠٠"},
-  {id:"after",n:"المساء",em:"🎨",s:"٤:٠٠ — ٩:٠٠"},
-  {id:"night",n:"الليل",em:"🌙",s:"٩:٠٠ — ١٠:٠٠"}
+  {id:"morning",n:"قبل الدوام",em:"🌅",s:"٥:٠٠ — ٧:١٥"},
+  {id:"work",   n:"داخل الدوام",em:"💻",s:"٧:٣٠ — ٤:٠٠"},
+  {id:"after",  n:"بعد الدوام", em:"🎨",s:"٤:٣٠ — ٩:٠٠"},
+  {id:"night",  n:"الليل",      em:"🌙",s:"٩:٠٠ — ١٠:٣٠"}
 ];
 const TASKS=[
-  {id:"wake",ph:"morning",t:"04:45",n:"صباح الخير يا حليمة ☀",d:"قومي بهدوء وخذي نفس عميق"},
-  {id:"fajr",ph:"morning",t:"05:00",n:"صلاة الفجر",d:"في وقتها"},
-  {id:"athkar",ph:"morning",t:"05:30",n:"أذكار الصباح",d:"عشر دقائق تكفي"},
-  {id:"sport",ph:"morning",t:"06:00",n:"تمارين رياضية",d:"٤٠ دقيقة",wk:true},
-   {id:"ux",ph:"work",t:"10:00",n:"تعلّم UX Design",d:"ساعة كاملة بتركيز",off:true},
-  {id:"diploma",ph:"work",t:"13:00",n:"تكملة الدبلوم",d:"ساعة كاملة",off:true},
-  {id:"break",ph:"after",t:"16:00",n:"بريك ساعة",d:"ارتاحي بدون ذنب قبل ما تبدئين"},
-  {id:"design",ph:"after",t:"17:00",n:"تصميم مشاريعي",d:"من ٥ إلى ٩ · الطريق لـ ١٥٠ ألف",off:true},
-  {id:"book",ph:"night",t:"21:00",n:"قراءة كتاب",d:"من ٩ إلى ١٠"},
-  {id:"market",ph:"night",t:"21:30",n:"أسوّق لنفسي",d:"بوست أو ريل أو تواصل مع عميل",off:true}
+  {id:"fajr",   ph:"morning",t:"05:00",n:"صلاة الفجر في وقتها",   d:"أول خطوة في اليوم",dr:"deen"},
+  {id:"athkar", ph:"morning",t:"05:20",n:"أذكار الصباح + صفحة قرآن",d:"عشر دقائق تكفي",dr:"deen"},
+  {id:"sport",  ph:"morning",t:"05:45",n:"تمرين اليوم",            d:"من تحدي الـ٩٠ يوم",dr:"body"},
+  {id:"bfast",  ph:"morning",t:"06:40",n:"فطور بروتين + سجّلي سعراتك",d:"بيشبعك لين الغدا",dr:"body"},
+
+  {id:"uxmini", ph:"work",t:"09:30",n:"جرعة UX سريعة",        d:"مقال أو نقد واجهة · ١٥ دقيقة وقت الفراغ",dr:"ux",off:true},
+  {id:"walk",   ph:"work",t:"11:00",n:"مشي ١٠ دقايق + كوبين ماء",d:"قومي من الكرسي",dr:"body",off:true},
+  {id:"diploma",ph:"work",t:"13:00",n:"درس من الدبلوم",         d:"نصف ساعة · درس واحد يكفي",dr:"dip",off:true},
+  {id:"clients",ph:"work",t:"15:00",n:"ردّي على العملاء",        d:"رسائل وعروض أسعار · ١٥ دقيقة",dr:"money",off:true},
+
+  {id:"break",  ph:"after",t:"16:30",n:"بريك ساعة",             d:"ارتاحي بدون ذنب"},
+  {id:"design", ph:"after",t:"17:30",n:"تصميم مشاريع عملائي",    d:"ساعة ونص تركيز كامل",dr:"cli"},
+  {id:"uxdeep", ph:"after",t:"19:15",n:"ساعة UX تطبيقية",       d:"تصميم أو كيس ستدي لبيهانس",dr:"ux"},
+  {id:"course", ph:"after",t:"20:20",n:"درس من دورتي",          d:"٣٠ دقيقة · ٣ أيام بالأسبوع",dr:"course",wk:true},
+
+  {id:"book",   ph:"night",t:"21:00",n:"قراءة كتاب",            d:"نصف ساعة قبل النوم"},
+  {id:"market", ph:"night",t:"21:40",n:"أسوّق لنفسي",            d:"بوست أو ريل أو تواصل مع عميل",dr:"money",off:true},
+  {id:"evath",  ph:"night",t:"22:10",n:"أذكار المساء ومحاسبة اليوم",d:"دقيقتين مع نفسك",dr:"deen"}
 ];
-const ALLDAY=[{id:"diet",n:"الالتزام بالنظام الغذائي",d:"طول اليوم، بلا استثناءات"}];
+const ALLDAY=[{id:"diet",n:"الالتزام بالنظام الغذائي",d:"طول اليوم، بلا استثناءات",dr:"body"}];
 const PRAYERS=["الفجر","الظهر","العصر","المغرب","العشاء"];
 const MOODS=[{f:"🤩",l:"ممتازة"},{f:"😊",l:"سعيدة"},{f:"😐",l:"عادية"},{f:"😴",l:"متعبة"},{f:"😔",l:"زعلانة"}];
 const QUOTES=[
@@ -1145,7 +1164,7 @@ const PUNCH=[
   "كل يوم تأجّلين فيه، يبعد الحلم يوم",
   "أنتِ أقرب مما تتخيلين — بس كمّلي"
 ];
-const TASK_EM={wake:"☀️",fajr:"🕌",athkar:"📿",sport:"🏃‍♀️",work:"💼",ux:"🎨",diploma:"📚",break:"☕",design:"✏️",book:"📖",market:"📣",diet:"🥗"};
+const TASK_EM={fajr:"🕌",athkar:"📿",sport:"🏃‍♀️",bfast:"🍳",uxmini:"💡",walk:"🚶‍♀️",diploma:"📚",clients:"📨",break:"☕",design:"✏️",uxdeep:"🎨",course:"🎓",book:"📖",market:"📣",evath:"🌙",diet:"🥗"};
 const SURPRISES=[
   {em:"💧",t:"كوب ماء قبل كل وجبة",d:"يملى معدتك فتاكلين أقل بدون ما تحسّين"},
   {em:"🎧",t:"امشي ١٠ دقايق وأنتِ تسمعين بودكاست",d:"مو رياضة… هذي مشية"},
@@ -1272,10 +1291,11 @@ const PLAN=[
 const MROWS=[
   {id:"prayers",n:"الصلوات الخمس",num:true},
   {id:"ist",n:"الاستغفار",calc:true},
-  {id:"fajr",n:"صلاة الفجر"},{id:"athkar",n:"أذكار الصباح"},
-  {id:"sport",n:"التمارين"},{id:"diet",n:"النظام الغذائي"},
-  {id:"ux",n:"تعلّم UX"},{id:"diploma",n:"الدبلوم"},
-  {id:"design",n:"التصميم"},{id:"book",n:"القراءة"},{id:"market",n:"تسويق نفسي"}
+  {id:"fajr",n:"صلاة الفجر"},{id:"athkar",n:"أذكار الصباح"},{id:"evath",n:"أذكار المساء"},
+  {id:"sport",n:"التمارين"},{id:"walk",n:"مشي الدوام"},{id:"diet",n:"النظام الغذائي"},
+  {id:"uxmini",n:"جرعة UX"},{id:"uxdeep",n:"UX تطبيقي"},{id:"diploma",n:"الدبلوم"},
+  {id:"design",n:"تصميم العملاء"},{id:"clients",n:"ردّ العملاء"},{id:"course",n:"دورتي"},
+  {id:"book",n:"القراءة"},{id:"market",n:"تسويق نفسي"}
 ];
 
 /* ============ الحفظ ============ */
@@ -1563,8 +1583,10 @@ function renderRoad(d,v,isT){
       const inner=el("div","inner");
       inner.appendChild(el("span","ico",TASK_EM[t.id]||"•"));
       let sub=t.d;
-      if(t.wk)sub=t.d+" · هذا الأسبوع "+weekCount(sel,t.id)+"/"+(S.settings.sportWeek||4);
-      inner.appendChild(el("div","txt","<b>"+t.n+"</b><small>"+sub+"</small><span class='tm'>"+t.t+"</span>"));
+      if(t.wk)sub=t.d+" · هذا الأسبوع "+weekCount(sel,t.id)+"/"+(t.id==="sport"?(S.settings.sportWeek||4):3);
+      const dm=t.dr&&DR[t.dr];
+      inner.appendChild(el("div","txt","<b>"+t.n+"</b><small>"+sub+"</small><span class='tm'>"+t.t+"</span>"+
+        (dm?"<span class='dchip' style='--dc:"+dm.c+"'>"+dm.em+" "+dm.n+"</span>":"")));
       inner.appendChild(stateButtons(v,t.id,()=>{
         keepY(()=>{renderDay();renderVision()});
         const s2=dayScore(sel);
@@ -1669,30 +1691,42 @@ function renderIncome(v){
     "<div class='bar' style='height:8px;border-radius:99px;background:var(--mist);margin:11px 0 9px;overflow:hidden'><span style='display:block;height:100%;width:"+p+"%;border-radius:99px;background:var(--gold)'></span></div>"+
     "<div style='display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-muted)'><span>هذا الشهر: <b class='tnum'>"+nf(mon)+"</b> ريال</span><span>اليوم: <b class='tnum'>"+nf(+v.inc||0)+"</b> ريال</span></div>";
 }
-/* ===== ركائز اليوم ===== */
+/* ===== أحلامي اليوم ===== */
+function dreamStat(id,v,d){
+  const ts=tasksFor(d).concat(ALLDAY).filter(t=>t.dr===id);
+  let done=ts.filter(t=>v.h[t.id]===1).length,total=ts.length,extra="";
+  if(id==="deen"){
+    const pr=Object.keys(v.pr||{}).length,ist=Math.min(1,(+v.ist||0)/(S.settings.istGoal||100));
+    done+=pr/5+ist;total+=2;extra="الصلوات "+ad(pr)+"/٥";
+  }
+  if(id==="body"){
+    const w=Math.min(1,(+v.w||0)/8);done+=w;total+=1;extra="موية "+ad(v.w||0)+"/٨";
+  }
+  if(id==="money"){
+    const inc=+v.inc||0;if(inc>0)done+=1;total+=1;
+    extra=inc?ad(nf(inc))+" ﷼ اليوم":"ما سجّلتِ دخل اليوم";
+  }
+  const next=ts.find(t=>!v.h[t.id]);
+  return{done,total,pct:total?done/total*100:0,
+    tasksDone:ts.filter(t=>v.h[t.id]===1).length,tasksTotal:ts.length,
+    next:next?next.n+(next.t?" · "+next.t:""):"",extra};
+}
 function renderPillars(d,v){
-  const k=sel,isT=k===iso(today()),wo=woToday(d),exs=wo.ex||[];
-  const exDoneN=isT?exs.filter((_,i)=>exDone(k,i)).length:(v.h.sport===1?exs.length:0);
-  const pr=Object.keys(v.pr||{}).length, ist=+v.ist||0, istG=S.settings.istGoal||100;
-  const learn=(v.h.ux===1?1:0)+(v.h.diploma===1?1:0);
-  const tot=incomeTotal(),goal=S.settings.incGoal||150000;
-  const mon=Object.keys(S.days).filter(x=>x.startsWith(k.slice(0,7))).reduce((a,x)=>a+(+S.days[x].inc||0),0);
-  const items=[
-    {c:"p1",em:"🏃‍♀️",nm:"تمارين",v:exs.length?ad(exDoneN)+" من "+ad(exs.length):"—",s:wo.t||"التحدي ما بدأ",p:exs.length?exDoneN/exs.length*100:100,go:"fit"},
-    {c:"p2",em:"🕌",nm:"عبادة",v:ad(pr)+" من ٥ صلوات",s:"استغفار "+ad(nf(ist))+" من "+ad(nf(istG)),p:(pr/5*.7+Math.min(1,ist/istG)*.3)*100,to:"prayers"},
-    {c:"p3",em:"🎓",nm:"تعلم ذاتي",v:ad(learn)+" من ٢",s:"UX Design + الدبلوم",p:learn/2*100,to:"road"},
-    {c:"p4",em:"💰",nm:"خطة الفلوس",v:ad(nf(mon))+" ﷼",s:"هذا الشهر · من ١٢٬٥٠٠",p:Math.min(100,mon/(goal/12)*100),to:"incBox"}
-  ];
   const host=$("#pillars");host.innerHTML="";
-  items.forEach(it=>{
-    const b=el("button","pil "+it.c+(it.p>=100?" full":""),
-      "<div class='top'><span class='em'>"+it.em+"</span><span class='nm'>"+it.nm+"</span></div>"+
-      "<b class='v tnum'>"+it.v+"</b><small>"+it.s+"</small>"+
-      "<div class='bar'><span style='width:"+Math.min(100,Math.round(it.p))+"%'></span></div>");
+  DREAMS.forEach(dm=>{
+    const s=dreamStat(dm.id,v,d);
+    const full=s.pct>=99.5;
+    const b=el("button","pil"+(full?" full":""),
+      "<div class='top'><span class='em'>"+dm.em+"</span><span class='nm'>"+dm.n+"</span></div>"+
+      "<b class='v tnum'>"+ad(s.tasksDone)+" من "+ad(s.tasksTotal)+"</b>"+
+      "<small>"+(full?"كمّلتِ اليوم ✓":(s.next?"الجاي: "+s.next:s.extra||"—"))+"</small>"+
+      "<div class='bar'><span style='width:"+Math.min(100,Math.round(s.pct))+"%;background:"+dm.c+"'></span></div>");
+    b.style.setProperty("--dc",dm.c);
     b.onclick=()=>{
-      if(it.go)return go(it.go);
-      const t=it.to&&document.getElementById(it.to);
-      if(t)t.scrollIntoView({block:"center",behavior:"smooth"});
+      const t=tasksFor(d).find(x=>x.dr===dm.id&&!v.h[x.id])||tasksFor(d).find(x=>x.dr===dm.id);
+      const node=t&&[...document.querySelectorAll("#roadGrid .stop")].find(el2=>el2.textContent.includes(t.n));
+      if(node)node.scrollIntoView({block:"center",behavior:"smooth"});
+      else $("#road").scrollIntoView({block:"start",behavior:"smooth"});
     };
     host.appendChild(b);
   });
@@ -2288,7 +2322,7 @@ function renderBuddy(){
   else if(sc.pct>=90)msg="يومك شبه كامل! ما شاء الله";
   else if(v.m===3||v.m===4)msg="يومك ثقيل؟ سوّي اللي تقدرين عليه بس.";
   else if(ph==="morning")msg="نبدأ بالفجر والأذكار؟";
-  else msg="باقي "+left+" "+(left===1?"مهمة":"مهام")+" — تقدرين.";
+  else msg="باقي "+ad(left)+" "+(left===1?"مهمة":left===2?"مهمتين":left<=10?"مهام":"مهمة")+" — تقدرين.";
   $("#buddyMsg").textContent=msg;
 }
 
