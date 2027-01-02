@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رحلة حليمة نحو أحلامها ٢٠٢٧</title>
+<meta name="app-version" content="1798893770">
+<meta name="theme-color" content="#F3EEE6">
+<meta name="description" content="نظام حياة يومي يقرّبني من أحلامي في ٢٠٢٧">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="رحلتي ٢٠٢٧">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --beige:#F3EEE6; --choc:#604B3F; --olive:#7A8060; --cream:#FAF8F3; --gold:#B69A70;
+  --rose:#C2A091; --sage:#9BA888;
+  --ink:#3E3129; --ink-muted:#6E5F55; --ink-faint:#A29285;
+  --line:#E8DFD3; --line-strong:#D8CABA;
+  --bg:#F3EEE6; --card:#FFFFFF; --raised:#FAF8F3; --mist:#F0E9DE;
+  --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:28px; --r-pill:999px;
+  --sh-sm:0 1px 2px rgba(96,75,63,.04),0 2px 10px rgba(96,75,63,.05);
+  --sh-md:0 6px 22px rgba(96,75,63,.10);
+  --sh-lg:0 18px 48px rgba(96,75,63,.15);
+  --font:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.75;
+  font-size:15px;letter-spacing:0;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 12% 8%,rgba(182,154,112,.07),transparent 42%),
+                   radial-gradient(circle at 88% 92%,rgba(122,128,96,.07),transparent 46%);
+  background-attachment:fixed;min-height:100vh;
+}
+h1,h2,h3,h4{line-height:1.4;font-weight:600}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+.tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.wrap{max-width:1180px;margin-inline:auto;padding:0 20px 90px}
+
+/* ===== الترويسة ===== */
+header{position:sticky;top:0;z-index:60;background:rgba(243,238,230,.88);backdrop-filter:blur(14px);
+  border-block-end:1px solid var(--line);padding:12px 0}
+.hd{max-width:1180px;margin-inline:auto;padding:0 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand .mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(150deg,var(--gold),var(--choc));color:#fff;font-weight:700;font-size:14px;letter-spacing:-.5px}
+.brand b{font-size:15.5px;font-weight:600;display:block;line-height:1.3}
+.brand span{font-size:11.5px;color:var(--ink-faint);letter-spacing:.14em}
+.tabs{display:flex;gap:3px;background:var(--mist);border-radius:var(--r-pill);padding:4px;
+  margin-inline:auto;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:none;border-radius:var(--r-pill);padding:8px 15px;font-size:13.5px;
+  color:var(--ink-muted);white-space:nowrap;transition:background .22s,color .22s}
+.tabs button:hover{color:var(--choc)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--choc);font-weight:600;box-shadow:var(--sh-sm)}
+.hd .right{display:flex;gap:8px;flex:none;align-items:center}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  display:grid;place-items:center;font-size:15px;transition:border-color .2s,transform .2s}
+.iconbtn:hover{border-color:var(--gold);transform:translateY(-1px)}
+@media(max-width:900px){
+  .hd{gap:10px}
+  .tabs{order:3;width:100%;margin:4px 0 0}
+  .brand b{font-size:14px}
+}
+
+/* ===== عناصر عامة ===== */
+.view{display:none;animation:fade .45s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);padding:22px;box-shadow:var(--sh-sm)}
+.sec{margin-top:26px}
+.sec-t{display:flex;align-items:center;gap:11px;margin-bottom:14px;flex-wrap:wrap}
+.sec-t h3{font-size:17px;font-weight:600}
+.sec-t .fl{width:30px;height:30px;border-radius:10px;background:var(--mist);display:grid;place-items:center;font-size:14px;flex:none}
+.pill{background:var(--mist);border-radius:var(--r-pill);padding:4px 13px;font-size:12px;color:var(--ink-muted);
+  direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.pill.ok{background:color-mix(in srgb,var(--sage) 26%,var(--card));color:#4A5840}
+.pill.gold{background:color-mix(in srgb,var(--gold) 26%,var(--card));color:#6B5330}
+.btn{border:0;border-radius:var(--r-pill);background:var(--choc);color:#fff;padding:11px 22px;font-size:14px;
+  font-weight:500;transition:transform .2s,box-shadow .2s,filter .2s;box-shadow:0 4px 14px rgba(96,75,63,.22)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn:active{transform:translateY(0)}
+.btn.sm{padding:8px 16px;font-size:13px}
+.btn.ghost{background:var(--raised);color:var(--ink-muted);border:1px solid var(--line-strong);box-shadow:none}
+.btn.ghost:hover{border-color:var(--gold);color:var(--choc)}
+.btn.gold{background:linear-gradient(140deg,var(--gold),#9C8054)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--ink-muted)}
+input,select,textarea{background:var(--raised);border:1px solid var(--line-strong);border-radius:var(--r-md);
+  padding:10px 13px;transition:border-color .2s,background .2s;width:100%}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);background:var(--card)}
+textarea{resize:vertical;min-height:84px;line-height:1.8}
+.bar{height:7px;border-radius:99px;background:var(--mist);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--olive);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.muted{color:var(--ink-faint);font-size:12.5px;line-height:1.8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* ===== شريط الترحيب ===== */
+.hero{background:linear-gradient(145deg,var(--card),var(--cream));border:1px solid var(--line);
+  border-radius:var(--r-xl);padding:26px 28px;box-shadow:var(--sh-sm);margin-top:22px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset-block-start:-70px;inset-inline-start:-50px;width:230px;height:230px;
+  border-radius:50%;background:radial-gradient(circle,rgba(182,154,112,.14),transparent 70%)}
+.hero .dt{font-size:12.5px;color:var(--ink-faint);letter-spacing:.06em;position:relative}
+.hero h2{font-size:clamp(20px,2.8vw,27px);font-weight:600;margin:8px 0 10px;position:relative;line-height:1.55}
+.hero p{font-size:14px;color:var(--ink-muted);max-width:62ch;position:relative;line-height:1.9}
+.hero .ring{position:absolute;inset-block-start:26px;inset-inline-start:28px;text-align:center}
+.hero .ring b{font-size:19px;font-weight:600;display:block;line-height:1}
+.hero .ring span{font-size:10.5px;color:var(--ink-faint)}
+@media(max-width:760px){.hero{padding:22px}.hero .ring{position:static;margin-top:16px;display:flex;align-items:center;gap:12px;justify-content:flex-start}}
+
+/* ===== لوحة الأحلام ===== */
+.dreamgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px;margin-top:20px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;
+  box-shadow:var(--sh-sm);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.dcard:hover{transform:translateY(-6px);box-shadow:var(--sh-lg)}
+.dcard .ph{aspect-ratio:16/10;position:relative;overflow:hidden;background:var(--mist)}
+.dcard .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}
+.dcard:hover .ph img{transform:scale(1.05)}
+.dcard .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(62,49,41,.62),transparent 58%)}
+.dcard .ph .t{position:absolute;inset-block-end:14px;inset-inline:16px;color:#fff;z-index:2}
+.dcard .ph .t b{font-size:18px;font-weight:600;display:block;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.dcard .ph .t span{font-size:12px;opacity:.92}
+.dcard .ph .pct{position:absolute;inset-block-start:14px;inset-inline-end:14px;background:rgba(255,255,255,.93);
+  color:var(--choc);border-radius:var(--r-pill);padding:4px 12px;font-size:12px;font-weight:600;z-index:2}
+.dcard .bd{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.dcard .goal{font-size:13.5px;color:var(--ink-muted);line-height:1.85}
+.dcard .nx{background:var(--raised);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 13px;font-size:13px}
+.dcard .nx b{display:block;font-size:11px;color:var(--gold);letter-spacing:.1em;margin-bottom:3px;font-weight:600}
+.dcard ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.dcard li{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink-muted);line-height:1.7}
+.dcard li i{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--line-strong);flex:none;margin-top:4px;
+  display:grid;place-items:center;font-size:9px;color:#fff;font-style:normal}
+.dcard li.on i{background:var(--olive);border-color:var(--olive)}
+.dcard li.on{color:var(--ink-faint);text-decoration:line-through}
+.dcard .won{font-size:12px;color:var(--ink-faint);border-block-start:1px dashed var(--line);padding-top:11px;margin-top:auto}
+
+/* ===== بطاقات النص ===== */
+.quote{background:linear-gradient(145deg,var(--choc),#4A3930);color:#F6EFE6;border-radius:var(--r-xl);
+  padding:28px;box-shadow:var(--sh-md);position:relative;overflow:hidden}
+.quote::after{content:"";position:absolute;inset-block-start:-60px;inset-inline-end:-40px;width:200px;height:200px;
+  border-radius:50%;background:rgba(182,154,112,.18)}
+.quote .lbl{font-size:11px;letter-spacing:.2em;opacity:.7;position:relative}
+.quote p{font-size:clamp(15px,2vw,18px);line-height:1.95;margin-top:10px;position:relative}
+.rules{list-style:none;counter-reset:r;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rules li{counter-increment:r;display:flex;gap:11px;align-items:flex-start;background:var(--raised);
+  border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;font-size:13.5px;line-height:1.75}
+.rules li::before{content:counter(r);width:24px;height:24px;border-radius:8px;background:var(--gold);color:#fff;
+  display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+@media(max-width:760px){.rules{grid-template-columns:1fr}}
+
+/* ===== اليومي ===== */
+.period{margin-top:22px}
+.period .ph{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.period .ph .ic{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:17px;flex:none;
+  background:color-mix(in srgb,var(--pc) 18%,transparent)}
+.period .ph b{font-size:16px;font-weight:600;color:var(--pc)}
+.period .ph s{text-decoration:none;font-size:12px;color:var(--ink-faint)}
+.period .ph .pill{margin-inline-start:auto}
+.tasks{display:flex;flex-direction:column;gap:9px}
+.task{display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:14px 16px;box-shadow:var(--sh-sm);position:relative;overflow:hidden;
+  transition:transform .22s,border-color .22s,box-shadow .22s}
+.task::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:var(--pc);opacity:.55}
+.task:hover{transform:translateX(-3px);box-shadow:var(--sh-md)}
+.task.done{background:color-mix(in srgb,var(--sage) 11%,var(--card));border-color:color-mix(in srgb,var(--sage) 40%,var(--line))}
+.task.done .tx b{text-decoration:line-through;color:var(--ink-faint)}
+.chk{width:26px;height:26px;border-radius:9px;border:1.8px solid var(--line-strong);background:var(--raised);
+  flex:none;display:grid;place-items:center;font-size:13px;color:transparent;transition:all .22s;margin-top:1px}
+.task.done .chk{background:var(--olive);border-color:var(--olive);color:#fff;transform:scale(1.04)}
+.tx{flex:1;min-width:0}
+.tx b{font-size:14.5px;font-weight:600;display:block;line-height:1.6}
+.tx small{display:block;font-size:12.5px;color:var(--ink-muted);line-height:1.75;margin-top:2px}
+.tx .dtag{display:inline-flex;align-items:center;gap:5px;margin-top:8px;border-radius:var(--r-pill);
+  padding:2px 10px;font-size:10.5px;font-weight:600;background:color-mix(in srgb,var(--dc) 14%,transparent);color:var(--dc)}
+.daykpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.daykpi div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;text-align:center}
+.daykpi b{font-size:21px;font-weight:600;display:block;line-height:1.2}
+.daykpi span{font-size:11.5px;color:var(--ink-faint)}
+@media(max-width:700px){.daykpi{grid-template-columns:1fr 1fr}}
+.reflect{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.reflect{grid-template-columns:1fr}}
+
+/* ===== شريط الأيام ===== */
+.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;width:58px;border:1px solid var(--line);background:var(--card);border-radius:var(--r-md);
+  padding:9px 0;text-align:center;transition:all .22s}
+.strip button b{display:block;font-size:16px;font-weight:600;line-height:1.2}
+.strip button span{font-size:10.5px;color:var(--ink-faint)}
+.strip button.on{background:var(--choc);border-color:var(--choc);color:#fff}
+.strip button.on span{color:rgba(255,255,255,.72)}
+.strip button i{display:block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin:4px auto 0}
+
+/* ===== العادات ===== */
+.habits{display:flex;flex-direction:column;gap:8px}
+.habit{display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:13px 16px;box-shadow:var(--sh-sm);transition:all .22s}
+.habit:hover{border-color:var(--gold)}
+.habit.on{background:color-mix(in srgb,var(--sage) 11%,var(--card));border-color:color-mix(in srgb,var(--sage) 40%,var(--line))}
+.habit .chk{width:26px;height:26px;border-radius:9px;border:1.8px solid var(--line-strong);background:var(--raised);
+  flex:none;display:grid;place-items:center;font-size:13px;color:transparent;transition:all .22s}
+.habit.on .chk{background:var(--olive);border-color:var(--olive);color:#fff}
+.habit .em{font-size:18px;width:34px;height:34px;border-radius:11px;background:var(--mist);display:grid;place-items:center;flex:none}
+.habit .nm{flex:1;font-size:14px;font-weight:500}
+.habit .sk{font-size:11.5px;color:var(--ink-faint)}
+.hgrid{display:grid;grid-template-columns:auto repeat(7,1fr);gap:4px;font-size:11px;margin-top:14px;overflow-x:auto}
+.hgrid .hh{color:var(--ink-faint);text-align:center;padding:4px 0;font-size:10.5px}
+.hgrid .hn{color:var(--ink-muted);padding:6px 8px 6px 0;white-space:nowrap;font-size:11.5px}
+.hgrid i{display:block;height:26px;border-radius:7px;background:var(--mist)}
+.hgrid i.on{background:var(--olive)}
+.hgrid i.today{box-shadow:0 0 0 2px var(--gold)}
+
+/* ===== التعلّم ===== */
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);padding:18px;box-shadow:var(--sh-sm)}
+.wk.now{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 22%,transparent)}
+.wk h4{font-size:15px;font-weight:600;margin-bottom:2px}
+.wk .sb{font-size:11.5px;color:var(--ink-faint);margin-bottom:12px}
+.wk ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.wk li{display:flex;gap:9px;align-items:flex-start;font-size:13px;cursor:pointer;line-height:1.7}
+.wk li i{width:17px;height:17px;border-radius:6px;border:1.5px solid var(--line-strong);flex:none;margin-top:4px;
+  display:grid;place-items:center;font-size:9px;color:#fff;font-style:normal}
+.wk li.on i{background:var(--olive);border-color:var(--olive)}
+.wk li.on span{color:var(--ink-faint);text-decoration:line-through}
+.timer{display:flex;align-items:center;gap:14px;background:linear-gradient(145deg,var(--choc),#4A3930);color:#F6EFE6;
+  border-radius:var(--r-xl);padding:20px 24px;box-shadow:var(--sh-md);flex-wrap:wrap}
+.timer .clock{font-size:clamp(30px,5vw,44px);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.timer .lb{font-size:12px;opacity:.75}
+.timer button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;
+  border-radius:var(--r-pill);padding:9px 18px;font-size:13px}
+.timer button:hover{background:rgba(255,255,255,.22)}
+.timer .tot{margin-inline-start:auto;text-align:center}
+.timer .tot b{font-size:20px;display:block;font-weight:600}
+.timer .tot span{font-size:11px;opacity:.72}
+
+/* ===== الصحة ===== */
+.hkpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hkpi div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:15px;text-align:center}
+.hkpi b{font-size:20px;font-weight:600;display:block}
+.hkpi span{font-size:11.5px;color:var(--ink-faint)}
+@media(max-width:700px){.hkpi{grid-template-columns:1fr 1fr}}
+.chart{width:100%;height:auto;display:block;direction:ltr}
+.chart text{font-family:var(--font);font-size:10px;fill:var(--ink-faint)}
+.cups{display:flex;gap:7px;flex-wrap:wrap}
+.cups button{width:34px;height:42px;border:1.6px solid var(--line-strong);background:var(--card);
+  border-radius:7px 7px 14px 14px;font-size:14px;display:grid;place-items:center;transition:all .2s}
+.cups button.on{background:linear-gradient(180deg,#CFE3F2,#8FB8D8);border-color:#8FB8D8}
+.mealrow{display:flex;align-items:center;gap:10px;background:var(--raised);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:9px 13px;font-size:13.5px}
+.mealrow b{margin-inline-start:auto;font-variant-numeric:tabular-nums;font-weight:600}
+.mealrow button{border:0;background:none;color:var(--rose);font-size:15px;padding:0 3px}
+
+/* ===== السيارة ===== */
+.carhero{background:linear-gradient(145deg,var(--card),var(--cream));border:1px solid var(--line);
+  border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--sh-sm)}
+.carhero .ph{aspect-ratio:21/9;position:relative;overflow:hidden}
+.carhero .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.carhero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(62,49,41,.72),transparent 62%)}
+.carhero .ph .ov{position:absolute;inset-block-end:18px;inset-inline:22px;color:#fff;z-index:2}
+.carhero .ph .ov b{font-size:clamp(19px,2.6vw,26px);font-weight:600;display:block}
+.carhero .ph .ov span{font-size:13px;opacity:.92}
+.carhero .bd{padding:22px}
+.money{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.money div{text-align:center;background:var(--raised);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px}
+.money b{font-size:19px;font-weight:600;display:block;line-height:1.3}
+.money span{font-size:11.5px;color:var(--ink-faint)}
+@media(max-width:700px){.money{grid-template-columns:1fr 1fr}}
+.txlist{display:flex;flex-direction:column;gap:7px;max-height:290px;overflow:auto}
+.tx-i{display:flex;align-items:center;gap:11px;background:var(--raised);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:10px 13px;font-size:13px}
+.tx-i .amt{margin-inline-start:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.tx-i.out .amt{color:var(--rose)}
+.tx-i.in .amt{color:var(--olive)}
+.tx-i button{border:0;background:none;color:var(--ink-faint);font-size:14px}
+
+/* ===== الدورة ===== */
+.stages{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.stage{display:flex;align-items:center;gap:8px;border:1px solid var(--line-strong);background:var(--card);
+  border-radius:var(--r-pill);padding:8px 15px;font-size:13px;transition:all .22s}
+.stage.on{background:var(--olive);border-color:var(--olive);color:#fff}
+.stage i{width:19px;height:19px;border-radius:6px;background:var(--mist);display:grid;place-items:center;
+  font-size:10px;font-style:normal;flex:none}
+.stage.on i{background:rgba(255,255,255,.25);color:#fff}
+.module{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;margin-bottom:12px;box-shadow:var(--sh-sm)}
+.module .mh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.module .mh b{font-size:15px;font-weight:600;flex:1}
+.module .mh button{border:1px solid var(--line-strong);background:var(--raised);border-radius:var(--r-pill);
+  padding:5px 12px;font-size:12px;color:var(--ink-muted)}
+.lsn{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-block-start:1px solid var(--line);font-size:13.5px}
+.lsn:first-of-type{border-block-start:0}
+.lsn i{width:18px;height:18px;border-radius:6px;border:1.5px solid var(--line-strong);flex:none;margin-top:4px;
+  display:grid;place-items:center;font-size:9px;color:#fff;font-style:normal;cursor:pointer}
+.lsn.on i{background:var(--olive);border-color:var(--olive)}
+.lsn.on .ln{color:var(--ink-faint);text-decoration:line-through}
+.lsn .ln{flex:1;line-height:1.7}
+.lsn button{border:0;background:none;color:var(--ink-faint);font-size:13px}
+
+/* ===== مع الله ===== */
+.faith{background:linear-gradient(170deg,#F7F4EC,#EFE9DC);border:1px solid var(--line);
+  border-radius:var(--r-xl);padding:26px;box-shadow:var(--sh-sm)}
+.prayers{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.prayers button{border:1px solid var(--line-strong);background:var(--card);border-radius:var(--r-lg);
+  padding:14px 6px;text-align:center;font-size:13px;transition:all .22s}
+.prayers button.on{background:var(--olive);border-color:var(--olive);color:#fff}
+.prayers button i{display:block;font-size:17px;font-style:normal;margin-bottom:3px}
+@media(max-width:620px){.prayers{grid-template-columns:repeat(3,1fr)}}
+.wlist{display:flex;flex-direction:column;gap:8px}
+.witem{display:flex;gap:11px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:12px 14px;font-size:13.5px;line-height:1.85}
+.witem .d{font-size:11px;color:var(--ink-faint);flex:none}
+.witem button{border:0;background:none;color:var(--ink-faint);margin-inline-start:auto;font-size:14px}
+.ist{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ist .n{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.ist .btns{display:flex;gap:7px;flex-wrap:wrap}
+.ist .btns button{border:1px solid var(--line-strong);background:var(--card);border-radius:var(--r-pill);padding:8px 15px;font-size:13px}
+.ist .btns button:hover{border-color:var(--gold);color:var(--choc)}
+
+/* ===== الإحصائيات ===== */
+.skpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.skpi div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;box-shadow:var(--sh-sm)}
+.skpi b{font-size:24px;font-weight:600;display:block;line-height:1.2}
+.skpi span{font-size:12px;color:var(--ink-faint)}
+.skpi em{font-style:normal;font-size:11px;color:var(--gold);display:block;margin-top:4px}
+.sumbox{background:linear-gradient(145deg,var(--olive),#636A4C);color:#F7F5EE;border-radius:var(--r-xl);
+  padding:26px;box-shadow:var(--sh-md)}
+.sumbox .lbl{font-size:11.5px;letter-spacing:.16em;opacity:.78}
+.sumbox ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.sumbox li{font-size:14px;line-height:1.85;display:flex;gap:9px}
+.sumbox li::before{content:"•";opacity:.6}
+
+/* ===== التوست ===== */
+#toast{position:fixed;inset-block-end:24px;inset-inline:0;display:flex;justify-content:center;pointer-events:none;z-index:200}
+#toast div{background:var(--choc);color:#F7F1E8;border-radius:var(--r-pill);padding:12px 22px;font-size:13.5px;
+  box-shadow:var(--sh-lg);opacity:0;transform:translateY(14px);transition:all .35s}
+#toast div.on{opacity:1;transform:none}
+.empty{text-align:center;color:var(--ink-faint);font-size:13px;padding:22px}
+</style>
+</head>
+<body>
+<div id="toast"><div></div></div>
+<header>
+  <div class="hd">
+    <div class="brand">
+      <div class="mark">٢٧</div>
+      <div><b>رحلة حليمة نحو أحلامها</b><span>2027</span></div>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist">
+      <button role="tab" data-v="dreams" aria-selected="true">أحلامي</button>
+      <button role="tab" data-v="day" aria-selected="false">يومي</button>
+      <button role="tab" data-v="habits" aria-selected="false">عاداتي</button>
+      <button role="tab" data-v="learn" aria-selected="false">التعلّم</button>
+      <button role="tab" data-v="health" aria-selected="false">صحتي</button>
+      <button role="tab" data-v="car" aria-selected="false">سيارتي</button>
+      <button role="tab" data-v="course" aria-selected="false">دورتي</button>
+      <button role="tab" data-v="faith" aria-selected="false">مع الله</button>
+      <button role="tab" data-v="stats" aria-selected="false">تقدّمي</button>
+    </nav>
+    <div class="right">
+      <button class="iconbtn" id="exportBtn" title="تصدير تقريري">⤓</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+
+<!-- ========== أحلامي ========== -->
+<section class="view on" id="v-dreams">
+  <div class="hero">
+    <div class="ring"><b class="tnum" id="yearPct">٠٪</b><span>من السنة</span></div>
+    <div class="dt" id="heroDate">—</div>
+    <h2>خمسة أحلام، وسنة كاملة قدامك.</h2>
+    <p>كل حلم هنا ما يحتاج قفزة — يحتاج خطوة صغيرة كل يوم. افتحي «يومي» وشوفي خطوة اليوم، وارجعي هنا تشوفين كيف تكبر الأرقام.</p>
+  </div>
+  <div class="dreamgrid" id="dreamGrid"></div>
+
+  <div class="sec grid2">
+    <div class="card">
+      <div class="sec-t"><span class="fl">📜</span><h3>قواعد رحلتي</h3></div>
+      <ul class="rules">
+        <li>لا أنتظر الحماس حتى أبدأ.</li>
+        <li>لا أقارن رحلتي برحلة غيري.</li>
+        <li>كل يوم أتعلم شيئاً ولو بسيطاً.</li>
+        <li>لا أترك يومين متتاليين دون العودة لعاداتي.</li>
+        <li>أخصص جزءاً من دخلي لمستقبلي.</li>
+        <li>أحتفل بالإنجازات الصغيرة.</li>
+        <li>أرتاح دون تأنيب ضمير.</li>
+        <li>إذا تعثرت أعود من جديد ولا أستسلم.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="sec-t"><span class="fl">💌</span><h3>رسالة إلى حليمة في نهاية ٢٠٢٧</h3></div>
+      <textarea id="letter" rows="9" placeholder="اكتبي رسالتك…"></textarea>
+      <div class="row" style="margin-top:12px">
+        <button class="btn sm" id="letterSave">احفظي الرسالة</button>
+        <span class="muted" id="letterAt"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== يومي ========== -->
+<section class="view" id="v-day">
+  <div class="strip" id="strip"></div>
+  <div class="hero">
+    <div class="ring"><b class="tnum" id="dayPct">٠٪</b><span>إنجاز اليوم</span></div>
+    <div class="dt" id="dayDate">—</div>
+    <h2 id="greet">—</h2>
+    <p id="greetSub">—</p>
+  </div>
+  <div class="daykpi" id="dayKpi"></div>
+  <div class="card sec" style="padding:18px 20px">
+    <div class="sec-t" style="margin-bottom:10px"><span class="fl" id="themeEm">✨</span><h3 id="themeName">—</h3><span class="pill" id="themePill">—</span></div>
+    <p class="muted" id="themeSub">—</p>
+  </div>
+  <div id="periods"></div>
+  <div class="sec card">
+    <div class="sec-t"><span class="fl">🌙</span><h3>تقييم اليوم قبل النوم</h3></div>
+    <div class="reflect">
+      <label class="fld">ماذا أنجزت اليوم؟<textarea id="rf1" rows="3"></textarea></label>
+      <label class="fld">ما الشيء الجديد الذي تعلمته؟<textarea id="rf2" rows="3"></textarea></label>
+      <label class="fld">ما أكثر شيء أسعدني اليوم؟<textarea id="rf3" rows="3"></textarea></label>
+      <label class="fld">ما الذي أريد تحسينه غداً؟<textarea id="rf4" rows="3"></textarea></label>
+    </div>
+    <label class="fld" style="margin-top:14px">امتناني اليوم<textarea id="rf5" rows="2" placeholder="شيء واحد أشكر الله عليه…"></textarea></label>
+    <div class="row" style="margin-top:14px">
+      <button class="btn sm" id="rfSave">احفظي التقييم</button>
+      <button class="btn sm ghost" id="dayReset">إعادة تعيين متابعة اليوم</button>
+      <span class="muted">الإعادة تمسح علامات اليوم فقط، والسجل التاريخي يبقى.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== عاداتي ========== -->
+<section class="view" id="v-habits">
+  <div class="hero">
+    <div class="ring"><b class="tnum" id="hbPct">٠٪</b><span>اليوم</span></div>
+    <div class="dt">متابعة العادات</div>
+    <h2>عشر عادات تبني سنتك.</h2>
+    <p>ما نحتاج يوم مثالي. نحتاج يوم ما ينكسر فيه الخط — ولو بعادة وحدة.</p>
+  </div>
+  <div class="sec">
+    <div class="sec-t"><span class="fl">✅</span><h3>عادات اليوم</h3><span class="pill" id="hbPill">—</span></div>
+    <div class="habits" id="habitList"></div>
+  </div>
+  <div class="sec card">
+    <div class="sec-t"><span class="fl">📅</span><h3>آخر سبعة أيام</h3></div>
+    <div class="hgrid" id="hGrid"></div>
+  </div>
+  <div class="sec card">
+    <div class="sec-t"><span class="fl">📝</span><h3>ملاحظة اليوم</h3></div>
+    <textarea id="dayNote" rows="3" placeholder="كيف كان يومك؟"></textarea>
+    <div class="row" style="margin-top:12px"><button class="btn sm" id="noteSave">حفظ</button></div>
+  </div>
+</section>
+
+<!-- ========== التعلّم ========== -->
+<section class="view" id="v-learn">
+  <div class="hero">
+    <div class="ring"><b class="tnum" id="lnPct">٠٪</b><span>من الخطة</span></div>
+    <div class="dt">خطة ثمانية أسابيع</div>
+    <h2>من التعلّم إلى الاحتراف.</h2>
+    <p>ثمانية أسابيع مرتّبة: تبدئين من أساسيات UX وتنتهين بمعرض أعمال جاهز. علّمي كل درس تخلّصينه.</p>
+  </div>
+  <div class="sec">
+    <div class="timer">
+      <div>
+        <div class="clock tnum" id="clock">٠٠:٠٠</div>
+        <div class="lb">جلسة تعلّم</div>
+      </div>
+      <button id="tStart">ابدئي</button>
+      <button id="tStop">أوقفي واحفظي</button>
+      <div class="tot"><b class="tnum" id="totalH">٠</b><span>ساعة تعلّم هذه السنة</span></div>
+    </div>
+  </div>
+  <div class="sec weeks" id="weeks"></div>
+</section>
+
+<!-- ========== صحتي ========== -->
+<section class="view" id="v-health">
+  <div class="hero">
+    <div class="dt">لوحة الصحة</div>
+    <h2>تقدّم هادئ، بدون حرمان.</h2>
+    <p>ما فيه أرقام قاسية هنا. مشي يومي، أكل متوازن، ماء، ونوم — والباقي يجي لحاله.</p>
+  </div>
+  <div class="hkpi sec" id="hKpi"></div>
+  <div class="sec grid2">
+    <div class="card">
+      <div class="sec-t"><span class="fl">⚖️</span><h3>متابعة الوزن</h3></div>
+      <div class="row">
+        <input type="number" id="wIn" step="0.1" min="30" max="300" placeholder="وزن هذا الأسبوع" style="flex:1;min-width:130px">
+        <button class="btn sm" id="wAdd">سجّلي</button>
+      </div>
+      <svg class="chart" id="wChart" viewBox="0 0 520 200" role="img" aria-label="تطور الوزن" style="margin-top:14px"></svg>
+    </div>
+    <div class="card">
+      <div class="sec-t"><span class="fl">💧</span><h3>الماء والنوم والخطوات</h3></div>
+      <p class="muted" style="margin-bottom:8px">اضغطي على الكوب كل ما شربتِ</p>
+      <div class="cups" id="cups"></div>
+      <div class="grid2" style="margin-top:16px">
+        <label class="fld">ساعات النوم<input type="number" id="slIn" step="0.5" min="0" max="14"></label>
+        <label class="fld">خطوات اليوم<input type="number" id="stIn" step="100" min="0" max="60000"></label>
+      </div>
+      <label class="fld" style="margin-top:12px">دقائق المشي أو التمرين<input type="number" id="exIn" step="5" min="0" max="300"></label>
+    </div>
+  </div>
+  <div class="sec card">
+    <div class="sec-t"><span class="fl">🍽️</span><h3>وجبات اليوم</h3><span class="pill" id="mealPill">—</span></div>
+    <div class="row">
+      <input type="text" id="mName" placeholder="وش أكلتِ؟" style="flex:2;min-width:150px">
+      <select id="mType" style="flex:1;min-width:110px">
+        <option value="فطور">فطور</option><option value="غدا">غدا</option>
+        <option value="عشاء">عشاء</option><option value="سناك">سناك</option>
+      </select>
+      <button class="btn sm" id="mAdd">أضيفي</button>
+    </div>
+    <div class="wlist" id="mealList" style="margin-top:12px"></div>
+  </div>
+  <div class="sec card">
+    <div class="sec-t"><span class="fl">🌿</span><h3>عاداتي الصحية</h3></div>
+    <ul class="rules">
+      <li>المشي من ٢٠ إلى ٣٠ دقيقة كبداية.</li>
+      <li>وجبات متوازنة فيها بروتين وخضار.</li>
+      <li>تقليل المشروبات المحلاة.</li>
+      <li>تنظيم النوم والنوم بدري.</li>
+      <li>شرب الماء طول اليوم.</li>
+      <li>الحركة أهم من الكمال.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== سيارتي ========== -->
+<section class="view" id="v-car">
+  <div class="carhero" style="margin-top:22px">
+    <div class="ph"><img src="img/car.jpg" alt="سيارتي">
+      <div class="ov"><b id="carName">سيارتي الجديدة</b><span id="carSub">—</span></div>
+    </div>
+    <div class="bd">
+      <div class="money" id="carKpi"></div>
+      <div class="bar"><i id="carBar" style="width:0;background:var(--gold)"></i></div>
+      <div class="row" style="margin-top:18px">
+        <input type="number" id="cAmt" min="1" step="50" placeholder="المبلغ" style="flex:1;min-width:120px">
+        <input type="text" id="cNote" placeholder="ملاحظة (اختياري)" style="flex:2;min-width:140px">
+        <button class="btn gold sm" id="cIn">＋ إضافة للادخار</button>
+        <button class="btn ghost sm" id="cOut">− سحب</button>
+      </div>
+    </div>
+  </div>
+  <div class="sec grid2">
+    <div class="card">
+      <div class="sec-t"><span class="fl">⚙️</span><h3>إعدادات الهدف</h3></div>
+      <div class="grid2">
+        <label class="fld">اسم الهدف<input type="text" id="cTitle"></label>
+        <label class="fld">المبلغ المستهدف<input type="number" id="cTarget" step="500" min="1000"></label>
+        <label class="fld">الادخار الشهري<input type="number" id="cMonthly" step="100" min="50"></label>
+        <label class="fld">تاريخ البداية<input type="date" id="cStart"></label>
+      </div>
+      <p class="muted" style="margin-top:12px" id="cForecast">—</p>
+    </div>
+    <div class="card">
+      <div class="sec-t"><span class="fl">📈</span><h3>تقدّم الادخار</h3></div>
+      <svg class="chart" id="cChart" viewBox="0 0 520 200" role="img" aria-label="تقدم الادخار"></svg>
+    </div>
+  </div>
+  <div class="sec card">
+    <div class="sec-t"><span class="fl">🧾</span><h3>سجل الإيداعات والسحوبات</h3><span class="pill" id="txPill">—</span></div>
+    <div class="txlist" id="txList"></div>
+  </div>
+</section>
+
+<!-- ========== دورتي ========== -->
+<section class="view" id="v-course">
+  <div class="hero">
+    <div class="ring"><b class="tnum" id="crPct">٠٪</b><span>جاهزية</span></div>
+    <div class="dt">مشروعي التدريبي</div>
+    <h2 id="crTitle">دورتي التدريبية</h2>
+    <p>ثماني مراحل من الفكرة لين الإطلاق. علّمي كل مرحلة تخلّصينها، وابني محتواك درس درس.</p>
+  </div>
+  <div class="sec">
+    <div class="sec-t"><span class="fl">🧭</span><h3>مراحل المشروع</h3></div>
+    <div class="stages" id="stages"></div>
+  </div>
+  <div class="sec card">
+    <div class="sec-t"><span class="fl">📋</span><h3>بطاقة الدورة</h3></div>
+    <div class="grid2">
+      <label class="fld">اسم الدورة<input type="text" id="crName" placeholder="مثال: تعلّم Figma من الصفر"></label>
+      <label class="fld">الجمهور المستهدف<input type="text" id="crAud" placeholder="مصممات مبتدئات"></label>
+    </div>
+    <label class="fld" style="margin-top:12px">وصف الدورة<textarea id="crDesc" rows="3"></textarea></label>
+    <label class="fld" style="margin-top:12px">أهداف الدورة<textarea id="crGoals" rows="3" placeholder="بعد الدورة المتدربة تقدر…"></textarea></label>
+    <label class="fld" style="margin-top:12px">الوصف التسويقي<textarea id="crMkt" rows="3"></textarea></label>
+    <div class="row" style="margin-top:14px"><button class="btn sm" id="crSave">حفظ البطاقة</button></div>
+  </div>
+  <div class="sec">
+    <div class="sec-t"><span class="fl">📚</span><h3>المحاور والدروس</h3><span class="pill" id="crLsn">—</span></div>
+    <div id="modules"></div>
+    <div class="row" style="margin-top:12px">
+      <input type="text" id="modName" placeholder="اسم المحور الجديد" style="flex:1;min-width:170px">
+      <button class="btn sm" id="modAdd">＋ محور</button>
+    </div>
+  </div>
+  <div class="sec card">
+    <div class="sec-t"><span class="fl">💡</span><h3>أفكار دورات</h3></div>
+    <ul class="rules">
+      <li>تعلم تصميم المواقع للمبتدئين.</li>
+      <li>تعلم Figma من الصفر.</li>
+      <li>أساسيات الهوية البصرية.</li>
+      <li>الذكاء الاصطناعي في التصميم.</li>
+      <li>أساسيات UI Design.</li>
+      <li>من فكرة لمتجر: تصميم متاجر سلة.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== مع الله ========== -->
+<section class="view" id="v-faith">
+  <div class="faith" style="margin-top:22px">
+    <div class="dt muted">مساحة هادئة — ما فيها نقاط ولا منافسة</div>
+    <h2 style="font-size:clamp(19px,2.6vw,25px);margin:8px 0 6px">علاقتي مع الله</h2>
+    <p class="muted" style="max-width:60ch">هنا ما نقيس ولا نتسابق. نتابع عشان نستمر، وكل يوم تبدئين فيه من جديد.</p>
+  </div>
+  <div class="sec card">
+    <div class="sec-t"><span class="fl">🕌</span><h3>الصلوات الخمس</h3><span class="pill" id="prPill">٠ من ٥</span></div>
+    <div class="prayers" id="prayers"></div>
+  </div>
+  <div class="sec grid2">
+    <div class="card">
+      <div class="sec-t"><span class="fl">📿</span><h3>عبادات اليوم</h3></div>
+      <div class="habits" id="faithList"></div>
+    </div>
+    <div class="card">
+      <div class="sec-t"><span class="fl">🤲</span><h3>الاستغفار</h3></div>
+      <div class="ist">
+        <div><span class="n tnum" id="istN">٠</span><div class="muted">مرة اليوم</div></div>
+        <div class="btns">
+          <button data-ist="1">+١</button><button data-ist="10">+١٠</button>
+          <button data-ist="33">+٣٣</button><button data-ist="100">+١٠٠</button>
+          <button data-ist="-1">−١</button><button data-ist="0">تصفير</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec grid2">
+    <div class="card">
+      <div class="sec-t"><span class="fl">💭</span><h3>دعواتي وأمنياتي</h3></div>
+      <div class="row">
+        <input type="text" id="duaIn" placeholder="اكتبي دعوتك…" style="flex:1;min-width:160px">
+        <button class="btn sm" id="duaAdd">أضيفي</button>
+      </div>
+      <div class="wlist" id="duaList" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <div class="sec-t"><span class="fl">📖</span><h3>آية اليوم</h3></div>
+      <p class="muted" style="margin-bottom:10px">اكتبي الآية اللي لمست قلبك اليوم بخطك.</p>
+      <textarea id="ayaIn" rows="3" placeholder="الآية ومكانها…"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn sm" id="ayaAdd">احفظيها</button></div>
+      <div class="wlist" id="ayaList" style="margin-top:12px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== تقدّمي ========== -->
+<section class="view" id="v-stats">
+  <div class="hero">
+    <div class="dt">لوحة التقدّم</div>
+    <h2>أرقامك الحقيقية، بدون تجميل.</h2>
+    <p>كل رقم هنا جاي من اللي سجّلتيه بنفسك. لو فاضي، يعني بس ما بدأتِ بعد — وهذا عادي.</p>
+  </div>
+  <div class="skpi sec" id="sKpi"></div>
+  <div class="sec sumbox">
+    <div class="lbl">هذا الأسبوع اقتربت من أحلامي عندما…</div>
+    <ul id="weekSum"></ul>
+  </div>
+  <div class="sec grid2">
+    <div class="card">
+      <div class="sec-t"><span class="fl">📊</span><h3>التزامك آخر ١٤ يوم</h3></div>
+      <svg class="chart" id="cmChart" viewBox="0 0 520 190" role="img" aria-label="نسبة الالتزام"></svg>
+    </div>
+    <div class="card">
+      <div class="sec-t"><span class="fl">🎯</span><h3>تقدّم الأحلام</h3></div>
+      <div id="dreamBars"></div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+/* ================= أدوات ================= */
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const ad=s=>String(s).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
+const nf=n=>Math.round(n).toLocaleString("en-US");
+const ar=n=>ad(nf(n));
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const fromIso=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const today=()=>new Date();
+const DAY_AR=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const MON_AR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const dayIdx=d=>Math.floor(fromIso(iso(d)).getTime()/86400000);
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
+let _tt;
+function toast(m){const b=$("#toast div");b.textContent=m;b.classList.add("on");clearTimeout(_tt);_tt=setTimeout(()=>b.classList.remove("on"),2600)}
+
+/* ================= الأحلام ================= */
+const DREAMS=[
+ {id:"health",n:"الصحة والجسم",em:"🌿",c:"#7A8060",img:"img/gym.jpg",
+  goal:"وزن صحي، أكل متوازن، مشي يومي، ونوم منتظم — بدون حرمان ولا قسوة.",
+  steps:["المشي من ٢٠ إلى ٣٠ دقيقة","وجبات متوازنة فيها بروتين وخضار","شرب الماء طول اليوم","تنظيم النوم","متابعة الوزن أسبوعياً"]},
+ {id:"ux",n:"الاحتراف في UI/UX",em:"🎨",c:"#8C6E52",img:"img/desk.jpg",
+  goal:"أحترف UX وUI، وأتقن فيجما، وأبني معرض أعمال قوي بمشاريع حقيقية.",
+  steps:["أساسيات UX وأبحاث المستخدم","User Flow وWireframes","UI: ألوان وخطوط ومسافات","فيجما المتقدم والبروتوتايب","مشاريع حقيقية في البورتفوليو"]},
+ {id:"car",n:"شراء سيارتي",em:"🚗",c:"#B69A70",img:"img/car.jpg",
+  goal:"صندوق ادخار ثابت، ومبلغ شهري، وتاريخ واضح أوصل فيه لسيارتي.",
+  steps:["تحديد المبلغ المستهدف","ادخار شهري ثابت","تسجيل كل مبلغ","متابعة المتبقي شهرياً"]},
+ {id:"course",n:"دوراتي التدريبية",em:"🎓",c:"#9A7B6A",img:"img/course.jpg",
+  goal:"أصمّم دورة تدريبية كاملة في التصميم وأطلقها للبيع.",
+  steps:["اختيار الفكرة ودراستها","كتابة المحتوى","تصميم الشرائح","تسجيل الدروس","صفحة البيع والإطلاق"]},
+ {id:"deen",n:"القرب من الله",em:"🤍",c:"#6E7F72",img:"img/quran.jpg",
+  goal:"صلوات في وقتها، ورد قرآن، أذكار، وتر، استغفار، وصدقة — وطمأنينة تكبر.",
+  steps:["المحافظة على الصلوات الخمس","أذكار الصباح والمساء","ورد القرآن اليومي","صلاة الوتر","الاستغفار والدعاء والصدقة"]}
+];
+const DRM={};DREAMS.forEach(d=>DRM[d.id]=d);
+
+/* ================= الفترات ================= */
+const PERIODS=[
+ {id:"dawn", n:"الفترة الصباحية",   s:"بداية يومك",          em:"🌅",c:"#B69A70"},
+ {id:"morn", n:"الصباح",            s:"الاهتمام بالصحة",      em:"🌿",c:"#7A8060"},
+ {id:"mid",  n:"منتصف اليوم",       s:"تطوير المهارات",       em:"🎨",c:"#8C6E52"},
+ {id:"aft",  n:"فترة العصر",        s:"الصحة والحياة",        em:"🍃",c:"#9BA888"},
+ {id:"eve",  n:"المساء",            s:"بناء المستقبل",        em:"✨",c:"#9A7B6A"},
+ {id:"night",n:"قبل النوم",         s:"تقييم اليوم",          em:"🌙",c:"#6E7F72"}
+];
+
+/* ================= طابع كل يوم ================= */
+const THEMES={
+ 6:{n:"تطوير المهارة",em:"📘",s:"اليوم تتعلمين شيئاً جديداً وتطبّقينه على طول",slots:["learn","apply","move","save"]},
+ 0:{n:"مشروع عملي",  em:"🔍",s:"اليوم تشتغلين على مشروع حقيقي، مو مجرد تعلّم",slots:["audit","redesign","food","idea"]},
+ 1:{n:"بناء المستقبل",em:"🏗️",s:"اليوم تبنين اللي بيخدمك بعد سنة",slots:["advanced","apply","content","save"]},
+ 2:{n:"الإبداع والإنتاج",em:"💡",s:"اليوم تنتجين شيئاً تفتخرين فيه",slots:["design","learn","move","idea"]},
+ 3:{n:"بناء الاسم المهني",em:"🌟",s:"اليوم تخلّين الناس تعرفك",slots:["portfolio","publish","teachbit","budget"]},
+ 4:{n:"المشروع التدريبي",em:"🎓",s:"اليوم كله لدورتك التدريبية",slots:["course","coursewrite","record","fun"]},
+ 5:{n:"يوم التوازن",em:"🤍",s:"إجازتك: عبادة وراحة وأهل ومراجعة",slots:["kahf","family","rest","weekreview"]}
+};
+
+/* ================= بنوك المهام المتغيرة ================= */
+const POOL={
+ learn:[
+  ["درس UI/UX جديد","خذي درس واحد من خطة الأسابيع الثمانية في تبويب «التعلّم»، وسجّلي ملاحظاتك.","ux"],
+  ["قاعدة تصميم جديدة","تعلّمي قاعدة وحدة في التباين أو التسلسل البصري وطبّقيها على شاشة قديمة.","ux"],
+  ["مصطلح UX جديد","ابحثي عن مصطلح ما تعرفينه واكتبيه بكلماتك في ملاحظاتك.","ux"],
+  ["تحليل نظام ألوان","اختاري تطبيق تحبينه وحلّلي نظام ألوانه: ليش اشتغل؟","ux"],
+  ["الخطوط والتنسيق","ذاكري حجم الخط والمسافات: ليش بعض الواجهات مريحة والبعض متعب؟","ux"],
+  ["إمكانية الوصول","تعلّمي مبدأ واحد في الوصول (التباين، حجم الأزرار، النص البديل).","ux"],
+  ["دراسة حالة","اقرئي كيس ستدي واحد على بيهانس واكتبي وش تعلمتِ منه.","ux"]],
+ apply:[
+  ["طبّقي شاشة في فيجما","صمّمي شاشة وحدة — تسجيل دخول، ملف شخصي، أو سلة شراء.","ux"],
+  ["كوّني Component","حوّلي زرّاً أو كرتاً إلى Component مع Variants.","ux"],
+  ["Auto Layout","أعيدي بناء شاشة قديمة بالكامل باستخدام Auto Layout.","ux"],
+  ["بروتوتايب قصير","اربطي ثلاث شاشات ببعض وجرّبي التنقّل بينها.","ux"],
+  ["نسخة الجوال","خذي تصميم لابتوب عندك وحوّليه لنسخة جوال.","ux"],
+  ["Design System صغير","ابني ستايل جايد: ألوان، خطوط، أزرار، مسافات.","ux"]],
+ audit:[
+  ["حلّلي تجربة مستخدم","افتحي موقعاً سعودياً وجرّبي تسوي مهمة وحدة فيه، وسجّلي كل نقطة عطّلتك.","ux"],
+  ["اختبار خمس ثوانٍ","افتحي صفحة خمس ثوانٍ وسكّريها: وش فهمتِ؟ هذا اختبار حقيقي.","ux"],
+  ["رحلة مستخدم","ارسمي رحلة مستخدم لمتجر: من الدخول لين الدفع.","ux"],
+  ["قارني منافسين","قارني ثلاثة تطبيقات في نفس المجال واكتبي من الأفضل وليش.","ux"]],
+ redesign:[
+  ["أعيدي تصميم صفحة","خذي صفحة موجودة وأعيدي تصميمها، واكتبي ليش غيّرتِ كل عنصر.","ux"],
+  ["حسّني فورم","خذي نموذج تسجيل وخلّيه أبسط بنصف الحقول.","ux"],
+  ["صفحة منتج","أعيدي تصميم صفحة منتج من متجر تعرفينه.","ux"],
+  ["حالة فراغ","صمّمي Empty State لشاشة ما فيها بيانات — هذي تفرق.","ux"]],
+ advanced:[
+  ["مهارة تصميم متقدمة","تعلّمي شيئاً متقدماً: Variables، Grids، أو Micro-interactions.","ux"],
+  ["أنيميشن بسيط","جرّبي Smart Animate على انتقال بين شاشتين.","ux"],
+  ["تنظيم ملف فيجما","رتّبي ملفاً قديماً: تسمية الطبقات، صفحات، مكوّنات.","ux"],
+  ["توثيق قرار تصميمي","اكتبي فقرة تشرح قراراً تصميمياً اتخذتيه وليش.","ux"]],
+ design:[
+  ["صمّمي واجهة تطبيق","شاشة كاملة بعناصر حقيقية، مو بلوكات رمادية.","ux"],
+  ["أيقونات وتفاصيل","صمّمي طقم أيقونات صغير متناسق.","ux"],
+  ["واجهة داشبورد","جرّبي تصميم لوحة بيانات: الأرقام أولاً والتفاصيل بعدين.","ux"],
+  ["شاشة onboarding","ثلاث شاشات ترحيب تشرح المنتج بدون كلام كثير.","ux"]],
+ portfolio:[
+  ["طوّري معرض أعمالك","أضيفي مشروعاً أو حدّثي واحداً قديماً بصور أحسن.","ux"],
+  ["اكتبي قصة مشروع","المشكلة، وش سويتِ، والنتيجة — ثلاث فقرات تكفي.","ux"],
+  ["رتّبي ترتيب المشاريع","خلّي أقوى مشروع أول شيء يشوفونه.","ux"],
+  ["حدّثي نبذتك","اكتبي سطرين يوضحون وش تسوين ولمين.","ux"]],
+ publish:[
+  ["انشري محتوى تصميمي","بوست أو ريل عن شيء تعلمتيه أو صمّمتيه.","ux"],
+  ["شاركي قبل وبعد","أقوى محتوى: تصميم قديم وتصميم جديد.","ux"],
+  ["نصيحة في دقيقة","صوّري نفسك تشرحين فكرة تصميمية بسيطة.","ux"],
+  ["وراء الكواليس","صوّري شاشتك وأنتِ تشتغلين — الناس تحب هذا.","ux"]],
+ teachbit:[
+  ["تدرّبي على الشرح","اشرحي معلومة تصميمية بصوت عالٍ لمدة دقيقتين وسجّليها.","course"],
+  ["بسّطي مفهوماً","خذي مصطلحاً صعباً واشرحيه بمثال من الحياة.","course"],
+  ["جهّزي شريحة","صمّمي شريحة عرض وحدة لدرس من دورتك.","course"]],
+ course:[
+  ["جهّزي درساً من دورتك","اختاري درساً واكتبي نقاطه الأساسية الخمس.","course"],
+  ["رتّبي محاور الدورة","راجعي ترتيب المحاور: هل المتدربة تمشي بتسلسل منطقي؟","course"],
+  ["تمرين للمتدربات","صمّمي تمريناً عملياً لدرس من دروسك.","course"],
+  ["ملف PDF","جهّزي ملخصاً قابلاً للتحميل لأحد الدروس.","course"]],
+ coursewrite:[
+  ["اكتبي محتوى درس","اكتبي نص درس كامل — لو نصف صفحة يكفي.","course"],
+  ["اكتبي مقدمة الدورة","أول دقيقتين هي اللي تقرر يكمّلون أو لا.","course"],
+  ["اكتبي الوصف التسويقي","لمين هذي الدورة؟ وش بتتعلم فيها؟ ليش منك أنتِ؟","course"]],
+ record:[
+  ["سجّلي تجربة شرح","سجّلي مقطعاً قصيراً لدرس — ولا يهم لو أعدتيه.","course"],
+  ["اختبري الصوت والإضاءة","جربي الإعداد قبل التسجيل الحقيقي.","course"],
+  ["راجعي تسجيلاً قديماً","اسمعيه واكتبي وش تحسّنين.","course"]],
+ idea:[
+  ["ابحثي عن فكرة دورة","اسألي نفسك: وش الشيء اللي الناس دايم يسألونك عنه؟","course"],
+  ["استطلاع سريع","اسألي متابعينك: وش أكثر شيء تبونه؟","course"],
+  ["حلّلي دورة منافسة","شوفي دورة مشابهة واكتبي وش ناقصها.","course"]],
+ move:[
+  ["امشي ٣٠ دقيقة","برا البيت لو تقدرين، ومع بودكاست تحبينه.","health"],
+  ["تمرين خفيف في البيت","٢٠ دقيقة: سكوات، جلوت بريدج، بلانك.","health"],
+  ["تمدد وإطالة","١٥ دقيقة تفك شدّ الرقبة والظهر من الجلوس.","health"],
+  ["درج بدل المصعد","وثلاث مرات قومي من كرسيك خلال اليوم.","health"],
+  ["ارقصي على ٣ أغاني","هذي كارديو وأنتِ ما دريتِ.","health"]],
+ food:[
+  ["وجبة فيها بروتين وخضار","صحن فيه بروتين + خضار + نشويات بسيطة.","health"],
+  ["سلطة قبل الغدا","تاكلينها قبل، مو مع — بتشبعين أسرع.","health"],
+  ["اليوم بدون مشروبات محلاة","ماء وقهوة بدون سكر.","health"],
+  ["جهّزي سناك صحي","قطّعي خضار وحطيها جاهزة في الثلاجة.","health"],
+  ["كلي ببطء ٢٠ دقيقة","الشبع يوصل للمخ بعد عشرين دقيقة.","health"]],
+ save:[
+  ["حوّلي مبلغاً لصندوق السيارة","ولو خمسين ريال — المهم الاستمرار. سجّليه في تبويب «سيارتي».","car"],
+  ["راجعي ميزانية السيارة","كم صار عندك؟ وكم باقي؟","car"],
+  ["قلّلي مصروفاً واحداً","اللي توفّرينه حوّليه للصندوق على طول.","car"]],
+ budget:[
+  ["راجعي مصروفات الأسبوع","وين راحت الفلوس؟ وش تقدرين توفّرينه؟","car"],
+  ["احسبي المتبقي لسيارتك","وحدّثي الرقم في تبويب «سيارتي».","car"],
+  ["خطّطي ادخار الشهر الجاي","قرّري المبلغ قبل لا يجي الراتب.","car"]],
+ kahf:[["سورة الكهف","اليوم موعدها — اقرئيها كاملة بتدبّر.","deen"]],
+ family:[
+  ["صلة رحم","اتصلي أو زوري أحداً من أهلك.","deen"],
+  ["وقت مع العائلة","اجلسي معهم بدون جوال.","deen"],
+  ["تصدّقي","ولو بمبلغ بسيط — الصدقة تبارك في يومك.","deen"]],
+ rest:[
+  ["راحة بدون ذنب","نامي، شوفي شيئاً خفيفاً، أو ما تسوين شيء.","health"],
+  ["غيّري جو","اطلعي لكافيه أو مشي أو مكان جديد.","health"],
+  ["نظّمي مساحتك","رتّبي ركناً واحداً في بيتك — النظام يريّح البال.","health"]],
+ fun:[
+  ["نشاط بدني ممتع","سباحة، دراجة، رقص، أو مشي طويل مع صديقة.","health"],
+  ["اطلعي امشي في الطبيعة","الجو والمشي يفتحون نفسك.","health"]],
+ weekreview:[
+  ["راجعي إنجازات الأسبوع","افتحي «تقدّمي» وشوفي وش صار هذا الأسبوع.","ux"],
+  ["اكتبي خطة الأسبوع الجاي","ثلاثة أهداف بس — مو عشرة.","ux"]],
+ content:[
+  ["جهّزي محتوى تعليمياً","اكتبي نقاط درس أو صمّمي شريحة.","course"],
+  ["رتّبي مكتبة مواردك","اجمعي روابطك ومراجعك في مكان واحد.","course"]]
+};
+
+/* ================= المهام الثابتة لكل فترة ================= */
+const FIXED={
+ dawn:[
+  ["fajr","صلاة الفجر","في وقتها — وهذي أول خطوة في يومك.","deen"],
+  ["athkar","أذكار الصباح","عشر دقائق في نفس المكان كل يوم.","deen"],
+  ["quran","صفحة من القرآن","صفحة وحدة تكفي، بس كل يوم.","deen"],
+  ["water1","كوب ماء على الريق","قبل القهوة بدقائق.","health"],
+  ["bed","ترتيب السرير والغرفة","خمس دقائق تعطيك إحساس إنك بدأتِ اليوم صح.","health"],
+  ["top3","اكتبي أهم ثلاث مهام","ثلاثة بس — اللي لو خلّصتيها يصير اليوم ناجح.","ux"]],
+ morn:[
+  ["bfast","فطور متوازن","بروتين + خضار أو فاكهة + نشويات بسيطة.","health"],
+  ["water2","استمري على الماء","القارورة قدامك طول الوقت.","health"],
+  ["nojunk","تجنّبي الأكل العشوائي","لو جعتِ، سناك محضّر مسبقاً.","health"],
+  ["logmeal","سجّلي وجباتك","في تبويب «صحتي» — التسجيل وحده يغيّر سلوكك.","health"]],
+ mid:[],
+ aft:[
+  ["asr","صلاة العصر","خذي دقيقتين هدوء بعدها.","deen"],
+  ["evath","أذكار المساء","قبل المغرب بشوي.","deen"],
+  ["home","مهمة شخصية أو منزلية","وحدة بس — لا تحمّلين نفسك.","health"],
+  ["rest","وقت راحة","الراحة جزء من الخطة، مو مكافأة.","health"]],
+ eve:[
+  ["witr","صلاة الوتر","ولو ركعة — لا تنامين بدونها.","deen"],
+  ["istighfar","استغفار ودعاء","في تبويب «مع الله».","deen"]],
+ night:[
+  ["review","قيّمي يومك","أربعة أسئلة تحت الصفحة — جاوبيها بصدق.","ux"],
+  ["sleepath","أذكار النوم","وآخر شيء تشوفينه مو الجوال.","deen"]]
+};
+
+/* ================= توزيع المهام المتغيرة على الفترات ================= */
+const SLOT_PH={learn:"mid",apply:"mid",audit:"mid",redesign:"mid",advanced:"mid",design:"mid",
+ portfolio:"mid",publish:"eve",teachbit:"eve",course:"eve",coursewrite:"eve",record:"eve",
+ idea:"eve",move:"aft",food:"morn",save:"eve",budget:"eve",kahf:"dawn",family:"aft",
+ rest:"aft",fun:"aft",weekreview:"eve",content:"eve"};
+
+/* ================= العادات ================= */
+const HABITS=[
+ {id:"h_pray", n:"صلواتي وأذكاري", em:"🕌", dr:"deen"},
+ {id:"h_quran",n:"ورد القرآن",     em:"📖", dr:"deen"},
+ {id:"h_water",n:"شرب الماء",      em:"💧", dr:"health"},
+ {id:"h_food", n:"الأكل الصحي",    em:"🥗", dr:"health"},
+ {id:"h_move", n:"المشي أو الرياضة",em:"🚶‍♀️",dr:"health"},
+ {id:"h_learn",n:"تعلّم UI/UX",    em:"🎨", dr:"ux"},
+ {id:"h_apply",n:"تطبيق عملي على التصميم",em:"🖌️",dr:"ux"},
+ {id:"h_course",n:"العمل على الدورة",em:"🎓",dr:"course"},
+ {id:"h_save", n:"الادخار للسيارة", em:"🚗", dr:"car"},
+ {id:"h_review",n:"تقييم اليوم قبل النوم",em:"🌙",dr:"ux"}
+];
+const FAITH=[
+ {id:"f_athkar_m",n:"أذكار الصباح",em:"🌅"},
+ {id:"f_athkar_e",n:"أذكار المساء",em:"🌇"},
+ {id:"f_quran",  n:"ورد القرآن",   em:"📖"},
+ {id:"f_witr",   n:"صلاة الوتر",   em:"🌙"},
+ {id:"f_dua",    n:"الدعاء",       em:"🤲"},
+ {id:"f_sadaqa", n:"الصدقة",       em:"🤍"}
+];
+const PRAYERS=["الفجر","الظهر","العصر","المغرب","العشاء"];
+
+/* ================= خطة التعلّم ================= */
+const WEEKS=[
+ {n:"الأسبوع الأول",s:"أساسيات UX",l:["وش هو UX وليش يفرق","أبحاث المستخدم: كيف تسألين صح","الشخصيات Personas","فهم احتياج المستخدم الحقيقي","تحليل منافس واحد"]},
+ {n:"الأسبوع الثاني",s:"User Flow وWireframes",l:["رسم User Flow لمهمة وحدة","أنواع الـWireframes","هيكل الصفحات Information Architecture","وايرفريم لثلاث شاشات","مراجعة وتبسيط"]},
+ {n:"الأسبوع الثالث",s:"UI Design",l:["نظرية الألوان العملية","اختيار الخطوط وأحجامها","المسافات والشبكة Grid","التسلسل البصري","تطبيق: شاشة كاملة بألوانك"]},
+ {n:"الأسبوع الرابع",s:"Figma المتقدم",l:["Auto Layout من الصفر","Components وVariants","Styles وVariables","تنظيم الملف والتسمية","تطبيق: مكتبة عناصر صغيرة"]},
+ {n:"الأسبوع الخامس",s:"Prototyping",l:["ربط الشاشات","أنواع التفاعلات","Smart Animate","اختبار البروتوتايب على أحد","تحسين بناءً على الملاحظات"]},
+ {n:"الأسبوع السادس",s:"مشروع تطبيق متكامل",l:["تحديد فكرة التطبيق","البحث والـFlow","الوايرفريم","التصميم النهائي","البروتوتايب والعرض"]},
+ {n:"الأسبوع السابع",s:"مشروع موقع متكامل",l:["تحديد الموقع وجمهوره","هيكل الصفحات","تصميم الصفحة الرئيسية","الصفحات الداخلية","نسخة الجوال"]},
+ {n:"الأسبوع الثامن",s:"Portfolio",l:["اختيار أفضل ٣ مشاريع","كتابة قصة كل مشروع","تصميم صفحات العرض","النشر على بيهانس","تحديث النبذة والتواصل"]}
+];
+const STAGES=["اختيار فكرة الدورة","دراسة الموضوع","كتابة المحتوى","تصميم الشرائح","تسجيل الدروس","تجهيز الملفات","تصميم صفحة البيع","إطلاق الدورة"];
+
+/* ================= رسائل تحفيزية ================= */
+const MSG=[
+ "لا تنتظري اللحظة المثالية، ابدئي بما تستطيعين اليوم.",
+ "حلمك لا يحتاج إلى يوم مثالي، يحتاج إلى أيام متتالية من المحاولة.",
+ "كل ساعة تتعلمين فيها تقرّبك من احترافك.",
+ "كل مبلغ تدخرينه يقرّبك من سيارتك.",
+ "صحتك أمانة، اعتني بها.",
+ "لا تنسي أن النجاح الحقيقي يبدأ من علاقتك بالله.",
+ "أنتِ لا تتسابقين مع أحد، أنتِ تبنين حياتك.",
+ "الخطوة الصغيرة اللي تتكرر أقوى من القفزة اللي ما تتكرر.",
+ "ما يحتاج تنجزين كل شيء اليوم — يكفي خطوة وحدة للأمام.",
+ "اللي تبنينه اليوم، بتشكرين نفسك عليه بعد سنة.",
+ "التعب اللي تحسّينه الحين هو نفسه اللي بيصير فخراً بعدين.",
+ "رجعتِ بعد انقطاع؟ هذا بحد ذاته انتصار.",
+ "ثلاث مهام تخلصينها أحسن من عشر تكتبينها.",
+ "جسمك وعقلك وقلبك — كلهم يحتاجون نصيبهم اليوم."
+];
+const MSG_DONE=[
+ "ما شاء الله — يوم كامل. هذي الأيام هي اللي تبني السنة.",
+ "خلّصتِ كل شيء اليوم. ارتاحي وأنتِ مرتاحة الضمير.",
+ "يوم مكتمل. تستاهلين تفرحين فيه."
+];
+
+const T2H={
+ fajr:"h_pray",athkar:"h_pray",quran:"h_quran",water1:"h_water",water2:"h_water",
+ bfast:"h_food",logmeal:"h_food",nojunk:"h_food",review:"h_review",
+ v_move:"h_move",v_fun:"h_move",v_food:"h_food",
+ v_learn:"h_learn",v_advanced:"h_learn",v_audit:"h_learn",v_weekreview:"h_review",
+ v_apply:"h_apply",v_design:"h_apply",v_redesign:"h_apply",v_portfolio:"h_apply",v_publish:"h_apply",
+ v_course:"h_course",v_coursewrite:"h_course",v_record:"h_course",v_idea:"h_course",
+ v_teachbit:"h_course",v_content:"h_course",
+ v_save:"h_save",v_budget:"h_save",v_kahf:"h_quran",v_family:"h_pray",v_rest:"h_move"
+};
+/* ================= الحالة ================= */
+const KEY="rehla-2027-v1";
+const DEF=()=>({
+  days:{}, letter:{t:"",at:""},
+  learn:{w:{},notes:{},links:{},sessions:[]},
+  health:{weights:[]},
+  car:{title:"سيارتي الجديدة",target:30000,monthly:1000,start:iso(today()),tx:[]},
+  course:{name:"",desc:"",aud:"",goals:"",mkt:"",stages:{},modules:[]},
+  faith:{duas:[],ayat:[]}
+});
+let S=load(),sel=iso(today());
+function load(){
+  let o={};try{o=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+  const d=DEF();
+  return{
+    days:o.days&&typeof o.days==="object"?o.days:{},
+    letter:Object.assign({},d.letter,o.letter||{}),
+    learn:Object.assign({},d.learn,o.learn||{},{w:(o.learn&&o.learn.w)||{},notes:(o.learn&&o.learn.notes)||{},
+      links:(o.learn&&o.learn.links)||{},sessions:(o.learn&&Array.isArray(o.learn.sessions))?o.learn.sessions:[]}),
+    health:{weights:(o.health&&Array.isArray(o.health.weights))?o.health.weights:[]},
+    car:Object.assign({},d.car,o.car||{},{tx:(o.car&&Array.isArray(o.car.tx))?o.car.tx:[]}),
+    course:Object.assign({},d.course,o.course||{},{stages:(o.course&&o.course.stages)||{},
+      modules:(o.course&&Array.isArray(o.course.modules))?o.course.modules:[]}),
+    faith:{duas:(o.faith&&Array.isArray(o.faith.duas))?o.faith.duas:[],
+           ayat:(o.faith&&Array.isArray(o.faith.ayat))?o.faith.ayat:[]}
+  };
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("ما قدرنا نحفظ — مساحة الجهاز ممتلئة.")}}
+function rec(k){
+  if(!S.days[k])S.days[k]={t:{},hb:{},pr:{},ist:0,water:0,sleep:0,steps:0,ex:0,meals:[],note:"",rf:{}};
+  const r=S.days[k];
+  r.t=r.t||{};r.hb=r.hb||{};r.pr=r.pr||{};r.meals=r.meals||[];r.rf=r.rf||{};
+  return r;
+}
+const peek=k=>S.days[k]||{t:{},hb:{},pr:{},ist:0,water:0,sleep:0,steps:0,ex:0,meals:[],note:"",rf:{}};
+
+/* ================= توليد خطة اليوم ================= */
+function planFor(d){
+  const th=THEMES[d.getDay()],n=dayIdx(d);
+  const out=PERIODS.map(p=>({...p,tasks:[]}));
+  const byId={};out.forEach(p=>byId[p.id]=p);
+  PERIODS.forEach(p=>{
+    (FIXED[p.id]||[]).forEach(([id,nm,say,dr])=>byId[p.id].tasks.push({id,n:nm,say,dr,fixed:true}));
+  });
+  th.slots.forEach((slot,i)=>{
+    const pool=POOL[slot];if(!pool||!pool.length)return;
+    const it=pool[(n+i*3)%pool.length];
+    byId[SLOT_PH[slot]||"mid"].tasks.push({id:"v_"+slot,n:it[0],say:it[1],dr:it[2],slot});
+  });
+  return{theme:th,periods:out.filter(p=>p.tasks.length)};
+}
+const allTasks=d=>planFor(d).periods.flatMap(p=>p.tasks);
+function dayPct(k){
+  const ts=allTasks(fromIso(k)),v=peek(k);
+  if(!ts.length)return 0;
+  return Math.round(ts.filter(t=>v.t[t.id]).length/ts.length*100);
+}
+function habitPct(k){
+  const v=peek(k);
+  return Math.round(HABITS.filter(h=>v.hb[h.id]).length/HABITS.length*100);
+}
+
+/* ================= حسابات الأحلام ================= */
+const Y=()=>String(new Date().getFullYear());
+const yearDays=()=>Object.keys(S.days).filter(k=>k.startsWith(Y()));
+const countHabit=id=>yearDays().filter(k=>S.days[k].hb&&S.days[k].hb[id]).length;
+const countTask=id=>yearDays().filter(k=>S.days[k].t&&S.days[k].t[id]).length;
+const carSaved=()=>S.car.tx.reduce((a,t)=>a+(t.type==="in"?t.amt:-t.amt),0);
+const lessonsDone=()=>WEEKS.reduce((a,w,i)=>a+Object.values(S.learn.w[i]||{}).filter(Boolean).length,0);
+const lessonsTotal=()=>WEEKS.reduce((a,w)=>a+w.l.length,0);
+const learnHours=()=>S.learn.sessions.reduce((a,s)=>a+s.m,0)/60;
+const courseLessons=()=>{let d=0,t=0;S.course.modules.forEach(m=>m.l.forEach(l=>{t++;if(l.d)d++}));return[d,t]};
+const clamp=x=>Math.max(0,Math.min(1,x));
+
+function dreamPct(id){
+  if(id==="health"){
+    const mv=clamp(countHabit("h_move")/150),fd=clamp(countHabit("h_food")/200),
+          wt=clamp(yearDays().filter(k=>(S.days[k].water||0)>=8).length/200);
+    return Math.round((mv+fd+wt)/3*100);
+  }
+  if(id==="ux"){
+    const ls=clamp(lessonsDone()/lessonsTotal()),ap=clamp(countHabit("h_apply")/120);
+    return Math.round((ls*.6+ap*.4)*100);
+  }
+  if(id==="car")return Math.round(clamp(carSaved()/(S.car.target||1))*100);
+  if(id==="course"){
+    const st=clamp(Object.values(S.course.stages).filter(Boolean).length/STAGES.length);
+    const[cd,ct]=courseLessons();
+    return Math.round((st*.5+(ct?clamp(cd/ct):0)*.5)*100);
+  }
+  if(id==="deen"){
+    const pr=clamp(countHabit("h_pray")/300),qr=clamp(countHabit("h_quran")/300);
+    return Math.round((pr+qr)/2*100);
+  }
+  return 0;
+}
+function dreamNext(id){
+  if(id==="health"){
+    const v=peek(iso(today()));
+    if(!v.hb.h_move)return "امشي اليوم ٢٠ إلى ٣٠ دقيقة.";
+    if(!v.hb.h_water)return "كمّلي أكوابك الثمانية.";
+    if(!S.health.weights.length)return "سجّلي وزنك الأول في تبويب «صحتي».";
+    return "كمّلي على نفس النظام — أنتِ ماشية صح.";
+  }
+  if(id==="ux"){
+    for(let i=0;i<WEEKS.length;i++){
+      const dn=S.learn.w[i]||{};
+      const j=WEEKS[i].l.findIndex((_,x)=>!dn[x]);
+      if(j>-1)return WEEKS[i].n+": "+WEEKS[i].l[j];
+    }
+    return "خلّصتِ الخطة — وقت البورتفوليو.";
+  }
+  if(id==="car"){
+    const left=(S.car.target||0)-carSaved();
+    return left>0?("باقي "+ar(left)+" ريال — حوّلي مبلغك الشهري."):"وصلتِ للهدف 🎉";
+  }
+  if(id==="course"){
+    const j=STAGES.findIndex((_,i)=>!S.course.stages[i]);
+    return j>-1?("المرحلة القادمة: "+STAGES[j]):"جاهزة للإطلاق 🎉";
+  }
+  if(id==="deen"){
+    const v=peek(iso(today()));
+    if(Object.keys(v.pr).length<5)return "باقي عليك صلوات اليوم.";
+    if(!v.hb.h_quran)return "ورد القرآن ما خلص اليوم.";
+    return "حافظي على اللي أنتِ عليه.";
+  }
+  return "";
+}
+function dreamWon(id){
+  if(id==="health"){
+    const m=countHabit("h_move"),w=S.health.weights.length;
+    return m||w?("مشيتِ في "+ar(m)+" يوم"+(w?" · "+ar(w)+" قياس وزن":"")):"ما فيه إنجازات مسجّلة بعد";
+  }
+  if(id==="ux"){
+    const l=lessonsDone(),h=learnHours();
+    return l||h?(ar(l)+" درس مكتمل"+(h>=1?" · "+ar(h.toFixed(0))+" ساعة تعلّم":"")):"ما فيه إنجازات مسجّلة بعد";
+  }
+  if(id==="car"){
+    const t=S.car.tx.filter(x=>x.type==="in").length;
+    return t?(ar(t)+" إيداع · "+ar(carSaved())+" ريال"):"ما فيه إيداعات بعد";
+  }
+  if(id==="course"){
+    const st=Object.values(S.course.stages).filter(Boolean).length,[cd]=courseLessons();
+    return st||cd?(ar(st)+" مرحلة"+(cd?" · "+ar(cd)+" درس جاهز":"")):"ما فيه إنجازات مسجّلة بعد";
+  }
+  if(id==="deen"){
+    const p=countHabit("h_pray"),q=countHabit("h_quran");
+    return p||q?(ar(p)+" يوم صلوات · "+ar(q)+" يوم ورد"):"ما فيه إنجازات مسجّلة بعد";
+  }
+  return "";
+}
+
+/* ================= التبويبات ================= */
+const VIEWS=["dreams","day","habits","learn","health","car","course","faith","stats"];
+function go(v){
+  if(!VIEWS.includes(v))v="dreams";
+  const was=VIEWS.find(x=>$("#v-"+x).classList.contains("on"));
+  VIEWS.forEach(x=>$("#v-"+x).classList.toggle("on",x===v));
+  $$("#tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
+  if(was!==v)window.scrollTo(0,0);
+  try{history.replaceState(null,"","#"+v)}catch(e){}
+  ({dreams:renderDreams,day:renderDay,habits:renderHabits,learn:renderLearn,health:renderHealth,
+    car:renderCar,course:renderCourse,faith:renderFaith,stats:renderStats})[v]();
+}
+$$("#tabs button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+function keepY(fn){const y=scrollY;fn();if(Math.abs(scrollY-y)>1)scrollTo(0,y);
+  requestAnimationFrame(()=>{if(Math.abs(scrollY-y)>1)scrollTo(0,y)})}
+
+/* ================= لوحة الأحلام ================= */
+function renderDreams(){
+  const d=today(),y0=new Date(d.getFullYear(),0,1),y1=new Date(d.getFullYear(),11,31);
+  const pct=Math.round((d-y0)/(y1-y0)*100);
+  $("#yearPct").textContent=ad(pct)+"٪";
+  $("#heroDate").textContent=DAY_AR[d.getDay()]+" "+ad(d.getDate())+" "+MON_AR[d.getMonth()]+" "+ad(d.getFullYear());
+  const host=$("#dreamGrid");host.innerHTML="";
+  DREAMS.forEach(dr=>{
+    const p=dreamPct(dr.id);
+    const c=el("div","dcard");
+    c.style.setProperty("--dc",dr.c);
+    const ph=el("div","ph",'<img src="'+dr.img+'" alt="'+dr.n+'" loading="lazy">'+
+      '<div class="pct tnum">'+ad(p)+'٪</div>'+
+      '<div class="t"><b>'+dr.em+" "+dr.n+'</b><span>'+dr.goal.split("،")[0]+'</span></div>');
+    const bd=el("div","bd");
+    bd.appendChild(el("div","goal",dr.goal));
+    bd.appendChild(el("div","bar",'<i style="width:'+p+'%;background:'+dr.c+'"></i>'));
+    const ul=el("ul","");
+    dr.steps.forEach((s,i)=>{
+      const done=p>=Math.round((i+1)/dr.steps.length*100);
+      ul.appendChild(el("li",done?"on":"",'<i>'+(done?"✓":"")+'</i><span>'+s+'</span>'));
+    });
+    bd.appendChild(ul);
+    bd.appendChild(el("div","nx","<b>الخطوة القادمة</b>"+dreamNext(dr.id)));
+    bd.appendChild(el("div","won","الإنجازات: "+dreamWon(dr.id)));
+    c.appendChild(ph);c.appendChild(bd);host.appendChild(c);
+  });
+  $("#letter").value=S.letter.t||DEFAULT_LETTER;
+  $("#letterAt").textContent=S.letter.at?("آخر حفظ: "+ad(S.letter.at)):"";
+}
+const DEFAULT_LETTER=`إلى حليمة المستقبلية…
+
+أنا فخورة فيكِ.
+
+أتمنى أنكِ ما استسلمتِ في الأيام الصعبة، وأنكِ اهتممتِ بنفسك وصحتك، وطورتِ مهاراتك، وصنعتِ لنفسك اسماً في عالم التصميم، وبدأتِ مشروعك التدريبي، واقتربتِ من حلم سيارتك.
+
+والأهم من كل هذا، أتمنى أنكِ أصبحتِ أقرب إلى الله، وأكثر رضا وطمأنينة.
+
+كل خطوة صغيرة صنعت حليمة الجديدة.`;
+$("#letterSave").onclick=()=>{S.letter={t:$("#letter").value,at:iso(today())};save();
+  $("#letterAt").textContent="آخر حفظ: "+ad(S.letter.at);toast("انحفظت رسالتك 🤍")};
+
+/* ================= يومي ================= */
+function renderStrip(){
+  const host=$("#strip");host.innerHTML="";
+  const t=today();
+  for(let i=-3;i<=3;i++){
+    const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i),k=iso(d);
+    const b=el("button",k===sel?"on":"","<b>"+ad(d.getDate())+"</b><span>"+DAY_AR[d.getDay()].replace("الا","ا")+"</span>"+
+      (S.days[k]&&Object.keys(S.days[k].t||{}).length?"<i></i>":""));
+    b.onclick=()=>{sel=k;renderDay()};
+    host.appendChild(b);
+  }
+  const on=host.querySelector("button.on");
+  if(on)host.scrollLeft=on.offsetLeft-(host.clientWidth-on.offsetWidth)/2;
+}
+function renderDay(){
+  renderStrip();
+  const d=fromIso(sel),v=rec(sel),isT=sel===iso(today());
+  const{theme,periods}=planFor(d);
+  $("#dayDate").textContent=DAY_AR[d.getDay()]+" "+ad(d.getDate())+" "+MON_AR[d.getMonth()]+" "+ad(d.getFullYear())+(isT?" · اليوم":"");
+  const pct=dayPct(sel);
+  $("#dayPct").textContent=ad(pct)+"٪";
+  const h=new Date().getHours();
+  const hi=!isT?"مرحباً حليمة 🤎":h<12?"صباح الخير حليمة 🤎":h<17?"نهارك طيب حليمة 🤎":"مساء الخير حليمة 🤎";
+  $("#greet").textContent=hi;
+  $("#greetSub").textContent=pct===100?MSG_DONE[dayIdx(d)%MSG_DONE.length]
+    :"يوم جديد يعني فرصة جديدة للاقتراب من أحلامك. "+MSG[dayIdx(d)%MSG.length];
+  $("#themeEm").textContent=theme.em;
+  $("#themeName").textContent="طابع اليوم: "+theme.n;
+  $("#themeSub").textContent=theme.s;
+  const all=periods.flatMap(p=>p.tasks);
+  $("#themePill").textContent=ad(all.filter(t=>v.t[t.id]).length)+" من "+ad(all.length);
+
+  const kpi=$("#dayKpi");kpi.innerHTML="";
+  const byDream={};all.forEach(t=>{if(!t.dr)return;byDream[t.dr]=byDream[t.dr]||[0,0];
+    byDream[t.dr][1]++;if(v.t[t.id])byDream[t.dr][0]++});
+  DREAMS.slice(0,4).forEach(dr=>{
+    const x=byDream[dr.id]||[0,0];
+    kpi.appendChild(el("div","","<b class='tnum' style='color:"+dr.c+"'>"+ad(x[0])+" من "+ad(x[1])+"</b><span>"+dr.em+" "+dr.n+"</span>"));
+  });
+
+  const host=$("#periods");host.innerHTML="";
+  periods.forEach(p=>{
+    const sec=el("div","period");sec.style.setProperty("--pc",p.c);
+    const done=p.tasks.filter(t=>v.t[t.id]).length;
+    sec.appendChild(el("div","ph","<span class='ic'>"+p.em+"</span><b>"+p.n+"</b><s>"+p.s+"</s>"+
+      "<span class='pill"+(done===p.tasks.length?" ok":"")+"'>"+ad(done)+" من "+ad(p.tasks.length)+"</span>"));
+    const list=el("div","tasks");
+    p.tasks.forEach(t=>{
+      const row=el("div","task"+(v.t[t.id]?" done":""));
+      row.style.setProperty("--pc",p.c);
+      const dr=t.dr&&DRM[t.dr];
+      row.appendChild(el("span","chk","✓"));
+      row.appendChild(el("div","tx","<b>"+t.n+"</b><small>"+t.say+"</small>"+
+        (dr?"<span class='dtag' style='--dc:"+dr.c+"'>"+dr.em+" "+dr.n+"</span>":"")));
+      row.onclick=()=>{
+        if(v.t[t.id])delete v.t[t.id];else v.t[t.id]=1;
+        const hb=T2H[t.id];
+        if(hb){ if(v.t[t.id])v.hb[hb]=1; else delete v.hb[hb]; }
+        save();keepY(()=>{renderDay();});
+        if(dayPct(sel)===100)toast(MSG_DONE[dayIdx(d)%MSG_DONE.length]);
+      };
+      list.appendChild(row);
+    });
+    sec.appendChild(list);host.appendChild(sec);
+  });
+  ["rf1","rf2","rf3","rf4","rf5"].forEach((id,i)=>{
+    const e=$("#"+id);if(document.activeElement!==e)e.value=(v.rf["q"+i])||"";
+  });
+}
+$("#rfSave").onclick=()=>{
+  const v=rec(sel);
+  ["rf1","rf2","rf3","rf4","rf5"].forEach((id,i)=>v.rf["q"+i]=$("#"+id).value);
+  save();toast("انحفظ تقييمك 🤍");
+};
+$("#dayReset").onclick=()=>{
+  if(!confirm("نمسح علامات اليوم فقط؟ السجل التاريخي ما يتأثر."))return;
+  const v=rec(sel);v.t={};save();renderDay();toast("رجّعنا اليوم من البداية.");
+};
+
+/* ================= عاداتي ================= */
+function renderHabits(){
+  const v=rec(sel);
+  const p=habitPct(sel);
+  $("#hbPct").textContent=ad(p)+"٪";
+  $("#hbPill").textContent=ad(HABITS.filter(h=>v.hb[h.id]).length)+" من "+ad(HABITS.length);
+  const host=$("#habitList");host.innerHTML="";
+  HABITS.forEach(hb=>{
+    const on=!!v.hb[hb.id],dr=DRM[hb.dr];
+    const row=el("div","habit"+(on?" on":""),
+      "<span class='em'>"+hb.em+"</span><span class='nm'>"+hb.n+"</span>"+
+      "<span class='sk'>"+(dr?dr.em+" "+dr.n:"")+"</span><span class='chk'>"+(on?"✓":"")+"</span>");
+    row.querySelector(".chk").className="chk";
+    row.onclick=()=>{if(v.hb[hb.id])delete v.hb[hb.id];else v.hb[hb.id]=1;save();keepY(renderHabits)};
+    host.appendChild(row);
+  });
+  const g=$("#hGrid");g.innerHTML="";
+  const days=[];for(let i=6;i>=0;i--){const t=today();days.push(new Date(t.getFullYear(),t.getMonth(),t.getDate()-i))}
+  g.appendChild(el("div","hn",""));
+  days.forEach(d=>g.appendChild(el("div","hh",ad(d.getDate()))));
+  HABITS.forEach(hb=>{
+    g.appendChild(el("div","hn",hb.n));
+    days.forEach(d=>{
+      const k=iso(d),on=S.days[k]&&S.days[k].hb&&S.days[k].hb[hb.id];
+      g.appendChild(el("div","",'<i class="'+(on?"on":"")+(k===iso(today())?" today":"")+'"></i>'));
+    });
+  });
+  const n=$("#dayNote");if(document.activeElement!==n)n.value=v.note||"";
+}
+$("#noteSave").onclick=()=>{rec(sel).note=$("#dayNote").value;save();toast("انحفظت ملاحظتك.")};
+
+/* ================= التعلّم ================= */
+let tRun=null,tSec=0;
+function fmtClock(s){return ad(pad(Math.floor(s/60))+":"+pad(s%60))}
+function renderLearn(){
+  const done=lessonsDone(),tot=lessonsTotal();
+  $("#lnPct").textContent=ad(Math.round(done/tot*100))+"٪";
+  $("#totalH").textContent=ad(learnHours().toFixed(1));
+  $("#clock").textContent=fmtClock(tSec);
+  const host=$("#weeks");host.innerHTML="";
+  let curSet=false;
+  WEEKS.forEach((w,i)=>{
+    const dn=S.learn.w[i]||{},cnt=w.l.filter((_,j)=>dn[j]).length;
+    const isNow=!curSet&&cnt<w.l.length;if(isNow)curSet=true;
+    const c=el("div","wk"+(isNow?" now":""));
+    c.appendChild(el("h4","",w.n));
+    c.appendChild(el("div","sb",w.s+" · "+ad(cnt)+" من "+ad(w.l.length)));
+    const ul=el("ul","");
+    w.l.forEach((ls,j)=>{
+      const li=el("li",dn[j]?"on":"","<i>"+(dn[j]?"✓":"")+"</i><span>"+ls+"</span>");
+      li.onclick=()=>{const o=S.learn.w[i]||(S.learn.w[i]={});if(o[j])delete o[j];else o[j]=1;save();keepY(renderLearn)};
+      ul.appendChild(li);
+    });
+    c.appendChild(ul);
+    c.appendChild(el("div","bar",'<i style="width:'+(cnt/w.l.length*100)+'%"></i>'));
+    const nt=el("textarea","");nt.rows=2;nt.placeholder="ملاحظاتي وروابط الدروس…";
+    nt.value=S.learn.notes[i]||"";nt.style.marginTop="12px";
+    nt.onchange=()=>{S.learn.notes[i]=nt.value;save()};
+    c.appendChild(nt);
+    host.appendChild(c);
+  });
+}
+$("#tStart").onclick=()=>{
+  if(tRun)return;
+  tRun=setInterval(()=>{tSec++;$("#clock").textContent=fmtClock(tSec)},1000);
+  toast("بدأت الجلسة — ركّزي 🤍");
+};
+$("#tStop").onclick=()=>{
+  if(!tRun)return toast("ما فيه جلسة شغالة.");
+  clearInterval(tRun);tRun=null;
+  const m=Math.round(tSec/60);
+  if(m>0){S.learn.sessions.push({d:iso(today()),m});save();toast("سجّلنا "+ad(m)+" دقيقة تعلّم 👏")}
+  tSec=0;renderLearn();
+};
+
+/* ================= الصحة ================= */
+function renderHealth(){
+  const v=rec(sel),ws=S.health.weights;
+  const first=ws[0],last=ws[ws.length-1];
+  const diff=first&&last?(first.kg-last.kg):0;
+  const k=$("#hKpi");k.innerHTML="";
+  [["الوزن الحالي",last?ad(last.kg)+" كجم":"—"],
+   ["التغيّر",ws.length>1?(diff>0?"−":"+")+ad(Math.abs(diff).toFixed(1))+" كجم":"—"],
+   ["أيام المشي",ad(countHabit("h_move"))],
+   ["أيام الماء كاملة",ad(yearDays().filter(x=>(S.days[x].water||0)>=8).length)]]
+   .forEach(([n,val])=>k.appendChild(el("div","","<b class='tnum'>"+val+"</b><span>"+n+"</span>")));
+  const c=$("#cups");c.innerHTML="";
+  for(let i=1;i<=8;i++){
+    const b=el("button",i<=(v.water||0)?"on":"",i<=(v.water||0)?"💧":"");
+    b.onclick=()=>{v.water=(v.water||0)===i?i-1:i;save();keepY(renderHealth)};
+    c.appendChild(b);
+  }
+  $("#slIn").value=v.sleep||"";$("#stIn").value=v.steps||"";$("#exIn").value=v.ex||"";
+  const ml=$("#mealList");ml.innerHTML="";
+  $("#mealPill").textContent=ad(v.meals.length)+" وجبة";
+  if(!v.meals.length)ml.appendChild(el("div","empty","ما سجّلتِ وجبات اليوم."));
+  v.meals.forEach((m,i)=>{
+    const r=el("div","mealrow","<span class='pill'>"+m.t+"</span><span>"+m.n+"</span>");
+    const x=el("button","","✕");x.onclick=()=>{v.meals.splice(i,1);save();keepY(renderHealth)};
+    r.appendChild(x);ml.appendChild(r);
+  });
+  drawLine($("#wChart"),ws.map(w=>w.kg),ws.map(w=>w.d),"كجم");
+}
+["slIn","stIn","exIn"].forEach((id,i)=>{
+  $("#"+id).addEventListener("change",e=>{
+    const v=rec(sel),key=["sleep","steps","ex"][i];
+    v[key]=+e.target.value||0;save();renderHealth();
+  });
+});
+$("#wAdd").onclick=()=>{
+  const x=+$("#wIn").value;
+  if(!x||x<30||x>300)return toast("اكتبي وزناً صحيحاً.");
+  S.health.weights.push({d:iso(today()),kg:x});save();$("#wIn").value="";renderHealth();
+  toast("سجّلنا وزنك — المهم الاتجاه مو الرقم.");
+};
+$("#mAdd").onclick=()=>{
+  const n=$("#mName").value.trim();
+  if(!n)return toast("اكتبي اسم الوجبة.");
+  rec(sel).meals.push({n,t:$("#mType").value});save();$("#mName").value="";renderHealth();
+};
+
+/* ================= الرسوم ================= */
+function drawLine(svg,vals,labels,unit){
+  const W=520,H=svg.id==="cmChart"?190:200,pl=14,pr=50,pt=16,pb=28;
+  if(!vals.length){svg.innerHTML='<text x="260" y="100" text-anchor="middle" style="font-size:12px">ما فيه بيانات بعد</text>';return}
+  const pts=vals.slice(-14),lbs=labels.slice(-14);
+  const mx=Math.max(...pts)*1.02+.5,mn=Math.min(...pts)*0.98-.5,rg=Math.max(.5,mx-mn);
+  const iw=W-pl-pr,ih=H-pt-pb;
+  const X=i=>pl+iw-(pts.length===1?iw/2:i*iw/(pts.length-1));
+  const Yp=v=>pt+ih-((v-mn)/rg)*ih;
+  let s="";
+  for(let i=0;i<=3;i++){const y=pt+ih*i/3;
+    s+='<line x1="'+pl+'" y1="'+y+'" x2="'+(W-pr)+'" y2="'+y+'" stroke="#E8DFD3"/>'+
+       '<text x="'+(W-pr+8)+'" y="'+(y+4)+'" text-anchor="start">'+(mx-rg*i/3).toFixed(1)+'</text>'}
+  let dp="";pts.forEach((p,i)=>{dp+=(i?" L":"M")+X(i)+" "+Yp(p)});
+  s+='<path d="'+dp+'" fill="none" stroke="#7A8060" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+  pts.forEach((p,i)=>{s+='<circle cx="'+X(i)+'" cy="'+Yp(p)+'" r="4.5" fill="#FFF" stroke="#7A8060" stroke-width="3"/>'});
+  s+='<text x="'+X(pts.length-1)+'" y="'+(Yp(pts[pts.length-1])-12)+'" text-anchor="middle" style="fill:#3E3129;font-weight:600">'+pts[pts.length-1]+'</text>';
+  if(lbs&&lbs.length)s+='<text x="'+X(0)+'" y="'+(H-8)+'" text-anchor="middle">'+String(lbs[0]).slice(5)+'</text>'+
+    '<text x="'+X(pts.length-1)+'" y="'+(H-8)+'" text-anchor="middle">'+String(lbs[lbs.length-1]).slice(5)+'</text>';
+  svg.innerHTML=s;
+}
+function drawBars(svg,vals,labels){
+  const W=520,H=190,pl=14,pr=40,pt=14,pb=26;
+  if(!vals.length){svg.innerHTML='<text x="260" y="95" text-anchor="middle" style="font-size:12px">ما فيه بيانات بعد</text>';return}
+  const iw=W-pl-pr,ih=H-pt-pb,bw=iw/vals.length*.62;
+  let s="";
+  for(let i=0;i<=2;i++){const y=pt+ih*i/2;
+    s+='<line x1="'+pl+'" y1="'+y+'" x2="'+(W-pr)+'" y2="'+y+'" stroke="#E8DFD3"/>'+
+       '<text x="'+(W-pr+8)+'" y="'+(y+4)+'">'+(100-i*50)+'٪</text>'}
+  vals.forEach((v,i)=>{
+    const x=pl+iw-(i+1)*(iw/vals.length)+(iw/vals.length-bw)/2;
+    const hh=Math.max(2,v/100*ih);
+    s+='<rect x="'+x+'" y="'+(pt+ih-hh)+'" width="'+bw+'" height="'+hh+'" rx="4" fill="'+(v>=70?"#7A8060":v>=40?"#B69A70":"#D8CABA")+'"/>';
+  });
+  s+='<text x="'+(pl+iw-bw/2-2)+'" y="'+(H-8)+'" text-anchor="middle">'+String(labels[0]).slice(8)+'</text>';
+  s+='<text x="'+(pl+bw/2+2)+'" y="'+(H-8)+'" text-anchor="middle">'+String(labels[labels.length-1]).slice(8)+'</text>';
+  svg.innerHTML=s;
+}
+
+/* ================= سيارتي ================= */
+function renderCar(){
+  const c=S.car,saved=carSaved(),left=Math.max(0,c.target-saved),p=Math.min(100,saved/(c.target||1)*100);
+  $("#carName").textContent=c.title||"سيارتي الجديدة";
+  $("#carSub").textContent="الهدف "+ar(c.target)+" ريال · ادخار شهري "+ar(c.monthly)+" ريال";
+  const k=$("#carKpi");k.innerHTML="";
+  [["المبلغ المستهدف",ar(c.target)],["المدخَر",ar(saved)],["المتبقي",ar(left)],["نسبة الإنجاز",ad(Math.round(p))+"٪"]]
+   .forEach(([n,v])=>k.appendChild(el("div","","<b class='tnum'>"+v+"</b><span>"+n+"</span>")));
+  $("#carBar").style.width=p+"%";
+  $("#cTitle").value=c.title;$("#cTarget").value=c.target;$("#cMonthly").value=c.monthly;$("#cStart").value=c.start;
+  const months=c.monthly>0?Math.ceil(left/c.monthly):0;
+  const end=new Date();end.setMonth(end.getMonth()+months);
+  $("#cForecast").textContent=left<=0?"وصلتِ لهدفك 🎉":
+    "على الادخار الحالي، تحتاجين "+ad(months)+" شهر — يعني تقريباً "+MON_AR[end.getMonth()]+" "+ad(end.getFullYear())+".";
+  const tl=$("#txList");tl.innerHTML="";
+  $("#txPill").textContent=ad(c.tx.length)+" حركة";
+  if(!c.tx.length)tl.appendChild(el("div","empty","ما فيه حركات بعد. أول إيداع يبدأ الحلم."));
+  [...c.tx].reverse().forEach(t=>{
+    const i=c.tx.indexOf(t);
+    const r=el("div","tx-i "+t.type,"<span class='pill'>"+ad(t.d)+"</span><span>"+(t.note||(t.type==="in"?"إيداع":"سحب"))+"</span>"+
+      "<span class='amt tnum'>"+(t.type==="in"?"+":"−")+ar(t.amt)+"</span>");
+    const x=el("button","","✕");x.onclick=()=>{c.tx.splice(i,1);save();keepY(renderCar);renderDreams()};
+    r.appendChild(x);tl.appendChild(r);
+  });
+  let run=0;const series=c.tx.map(t=>{run+=t.type==="in"?t.amt:-t.amt;return run});
+  drawLine($("#cChart"),series,c.tx.map(t=>t.d),"ريال");
+}
+function carTx(type){
+  const a=+$("#cAmt").value;
+  if(!a||a<=0)return toast("اكتبي المبلغ أول.");
+  S.car.tx.push({d:iso(today()),amt:a,type,note:$("#cNote").value.trim()});
+  save();$("#cAmt").value="";$("#cNote").value="";
+  keepY(renderCar);
+  if(type==="in"){
+    const v=rec(iso(today()));v.hb.h_save=1;save();
+    toast("سجّلنا "+ar(a)+" ريال — قربتِ خطوة من سيارتك 🚗");
+  }else toast("سجّلنا السحب.");
+}
+$("#cIn").onclick=()=>carTx("in");
+$("#cOut").onclick=()=>carTx("out");
+[["cTitle","title","s"],["cTarget","target","n"],["cMonthly","monthly","n"],["cStart","start","s"]].forEach(([id,key,t])=>{
+  $("#"+id).addEventListener("change",e=>{
+    S.car[key]=t==="n"?(+e.target.value||0):e.target.value;save();renderCar();
+  });
+});
+
+/* ================= دورتي ================= */
+function renderCourse(){
+  const c=S.course;
+  $("#crTitle").textContent=c.name||"دورتي التدريبية";
+  $("#crPct").textContent=ad(dreamPct("course"))+"٪";
+  const st=$("#stages");st.innerHTML="";
+  STAGES.forEach((s,i)=>{
+    const on=!!c.stages[i];
+    const b=el("button","stage"+(on?" on":""),"<i>"+(on?"✓":ad(i+1))+"</i>"+s);
+    b.onclick=()=>{if(c.stages[i])delete c.stages[i];else c.stages[i]=1;save();keepY(renderCourse)};
+    st.appendChild(b);
+  });
+  ["crName:name","crDesc:desc","crAud:aud","crGoals:goals","crMkt:mkt"].forEach(p=>{
+    const[id,k]=p.split(":");const e=$("#"+id);if(document.activeElement!==e)e.value=c[k]||"";
+  });
+  const[cd,ct]=courseLessons();
+  $("#crLsn").textContent=ct?ad(cd)+" من "+ad(ct)+" درس":"ما فيه دروس بعد";
+  const host=$("#modules");host.innerHTML="";
+  if(!c.modules.length)host.appendChild(el("div","empty","أضيفي أول محور وابدئي تبنين دورتك."));
+  c.modules.forEach((m,mi)=>{
+    const box=el("div","module");
+    const head=el("div","mh","<b>"+m.n+"</b>");
+    const del=el("button","","حذف المحور");
+    del.onclick=()=>{if(confirm("تحذفين «"+m.n+"»؟")){c.modules.splice(mi,1);save();keepY(renderCourse)}};
+    head.appendChild(del);box.appendChild(head);
+    m.l.forEach((ls,li)=>{
+      const r=el("div","lsn"+(ls.d?" on":""),"<i>"+(ls.d?"✓":"")+"</i><span class='ln'>"+ls.n+"</span>");
+      r.querySelector("i").onclick=()=>{ls.d=!ls.d;save();keepY(renderCourse);renderDreams()};
+      const x=el("button","","✕");x.onclick=()=>{m.l.splice(li,1);save();keepY(renderCourse)};
+      r.appendChild(x);box.appendChild(r);
+    });
+    const add=el("div","row");add.style.marginTop="10px";
+    const inp=el("input","");inp.placeholder="اسم الدرس";inp.style.flex="1";inp.style.minWidth="150px";
+    const btn=el("button","btn sm ghost","＋ درس");
+    btn.onclick=()=>{const n=inp.value.trim();if(!n)return;m.l.push({n,d:false});save();keepY(renderCourse)};
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter")btn.click()});
+    add.appendChild(inp);add.appendChild(btn);box.appendChild(add);
+    host.appendChild(box);
+  });
+}
+$("#crSave").onclick=()=>{
+  ["crName:name","crDesc:desc","crAud:aud","crGoals:goals","crMkt:mkt"].forEach(p=>{
+    const[id,k]=p.split(":");S.course[k]=$("#"+id).value;
+  });
+  save();renderCourse();toast("انحفظت بطاقة الدورة 🤍");
+};
+$("#modAdd").onclick=()=>{
+  const n=$("#modName").value.trim();
+  if(!n)return toast("اكتبي اسم المحور.");
+  S.course.modules.push({n,l:[]});save();$("#modName").value="";renderCourse();
+};
+
+/* ================= مع الله ================= */
+function renderFaith(){
+  const v=rec(sel);
+  const pr=$("#prayers");pr.innerHTML="";
+  PRAYERS.forEach((p,i)=>{
+    const on=!!v.pr[i];
+    const b=el("button",on?"on":"","<i>"+(on?"✓":"○")+"</i>"+p);
+    b.onclick=()=>{
+      if(v.pr[i])delete v.pr[i];else v.pr[i]=1;
+      if(Object.keys(v.pr).length===5)v.hb.h_pray=1;
+      save();keepY(renderFaith);
+    };
+    pr.appendChild(b);
+  });
+  $("#prPill").textContent=ad(Object.keys(v.pr).length)+" من ٥";
+  const fl=$("#faithList");fl.innerHTML="";
+  FAITH.forEach(f=>{
+    const on=!!v.hb[f.id];
+    const row=el("div","habit"+(on?" on":""),
+      "<span class='em'>"+f.em+"</span><span class='nm'>"+f.n+"</span><span class='chk'>"+(on?"✓":"")+"</span>");
+    row.onclick=()=>{
+      if(v.hb[f.id])delete v.hb[f.id];else v.hb[f.id]=1;
+      if(f.id==="f_quran")v.hb.h_quran=v.hb[f.id]?1:undefined;
+      save();keepY(renderFaith);
+    };
+    fl.appendChild(row);
+  });
+  $("#istN").textContent=ad(v.ist||0);
+  const dl=$("#duaList");dl.innerHTML="";
+  if(!S.faith.duas.length)dl.appendChild(el("div","empty","اكتبي أول دعوة."));
+  S.faith.duas.forEach((d,i)=>{
+    const r=el("div","witem","<span class='d'>"+ad(d.d.slice(5))+"</span><span>"+d.t+"</span>");
+    const x=el("button","","✕");x.onclick=()=>{S.faith.duas.splice(i,1);save();keepY(renderFaith)};
+    r.appendChild(x);dl.appendChild(r);
+  });
+  const al=$("#ayaList");al.innerHTML="";
+  S.faith.ayat.forEach((a,i)=>{
+    const r=el("div","witem","<span class='d'>"+ad(a.d.slice(5))+"</span><span>"+a.t+"</span>");
+    const x=el("button","","✕");x.onclick=()=>{S.faith.ayat.splice(i,1);save();keepY(renderFaith)};
+    r.appendChild(x);al.appendChild(r);
+  });
+}
+$$("[data-ist]").forEach(b=>b.onclick=()=>{
+  const v=rec(sel),n=+b.dataset.ist;
+  v.ist=n===0?0:Math.max(0,(v.ist||0)+n);
+  save();keepY(renderFaith);
+});
+$("#duaAdd").onclick=()=>{
+  const t=$("#duaIn").value.trim();if(!t)return;
+  S.faith.duas.unshift({t,d:iso(today())});save();$("#duaIn").value="";renderFaith();
+};
+$("#ayaAdd").onclick=()=>{
+  const t=$("#ayaIn").value.trim();if(!t)return;
+  S.faith.ayat.unshift({t,d:iso(today())});save();$("#ayaIn").value="";renderFaith();toast("انحفظت 🤍");
+};
+
+/* ================= تقدّمي ================= */
+function renderStats(){
+  const ds=yearDays();
+  const active=ds.filter(k=>Object.keys(S.days[k].hb||{}).length||Object.keys(S.days[k].t||{}).length).length;
+  const habitsDone=ds.reduce((a,k)=>a+Object.keys(S.days[k].hb||{}).length,0);
+  const last7=[];for(let i=6;i>=0;i--){const t=today();last7.push(iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()-i)))}
+  const wkPct=Math.round(last7.reduce((a,k)=>a+habitPct(k),0)/7);
+  const[cd,ct]=courseLessons();
+  const ws=S.health.weights,diff=ws.length>1?(ws[0].kg-ws[ws.length-1].kg):0;
+  const k=$("#sKpi");k.innerHTML="";
+  [["أيام التزمتِ فيها",ad(active),"من بداية السنة"],
+   ["عادات مكتملة",ad(habitsDone),"إجمالي"],
+   ["التزام هذا الأسبوع",ad(wkPct)+"٪","متوسط سبعة أيام"],
+   ["ساعات تعلّم التصميم",ad(learnHours().toFixed(1)),ad(lessonsDone())+" درس مكتمل"],
+   ["أيام المشي",ad(countHabit("h_move")),"حركة حقيقية"],
+   ["تغيّر الوزن",ws.length>1?((diff>0?"−":"+")+ad(Math.abs(diff).toFixed(1))+" كجم"):"—",ad(ws.length)+" قياس"],
+   ["المدخَر للسيارة",ar(carSaved())+" ﷼",ad(Math.round(carSaved()/(S.car.target||1)*100))+"٪ من الهدف"],
+   ["جاهزية الدورة",ad(dreamPct("course"))+"٪",ct?ad(cd)+" من "+ad(ct)+" درس":"ما بدأتِ بعد"],
+   ["عباداتي",ad(countHabit("h_pray"))+" يوم","بدون مقارنة، بس استمرار"]]
+   .forEach(([n,v,e])=>k.appendChild(el("div","","<b class='tnum'>"+v+"</b><span>"+n+"</span><em>"+e+"</em>")));
+
+  const ul=$("#weekSum");ul.innerHTML="";
+  const lines=[];
+  const mv=last7.filter(x=>S.days[x]&&S.days[x].hb&&S.days[x].hb.h_move).length;
+  if(mv)lines.push("مشيتِ أو تمرّنتِ في "+ad(mv)+" يوم من سبعة.");
+  const lr=last7.filter(x=>S.days[x]&&S.days[x].hb&&S.days[x].hb.h_learn).length;
+  if(lr)lines.push("تعلّمتِ UI/UX في "+ad(lr)+" يوم.");
+  const sv=S.car.tx.filter(t=>last7.includes(t.d)&&t.type==="in").reduce((a,t)=>a+t.amt,0);
+  if(sv)lines.push("ادّخرتِ "+ar(sv)+" ريال لسيارتك.");
+  const pq=last7.filter(x=>S.days[x]&&S.days[x].hb&&S.days[x].hb.h_quran).length;
+  if(pq)lines.push("قرأتِ وردك في "+ad(pq)+" يوم.");
+  const cs=S.learn.sessions.filter(s=>last7.includes(s.d)).reduce((a,s)=>a+s.m,0);
+  if(cs)lines.push("جلستِ "+ad(Math.round(cs))+" دقيقة تعلّم مركّز.");
+  const cw=last7.filter(x=>S.days[x]&&S.days[x].hb&&S.days[x].hb.h_course).length;
+  if(cw)lines.push("اشتغلتِ على دورتك في "+ad(cw)+" يوم.");
+  if(!lines.length)lines.push("ما فيه إنجازات مسجّلة هذا الأسبوع — ابدئي بعادة وحدة اليوم.");
+  lines.forEach(l=>ul.appendChild(el("li","",l)));
+
+  const last14=[];for(let i=13;i>=0;i--){const t=today();last14.push(iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()-i)))}
+  drawBars($("#cmChart"),last14.map(habitPct),last14);
+
+  const db=$("#dreamBars");db.innerHTML="";
+  DREAMS.forEach(dr=>{
+    const p=dreamPct(dr.id);
+    const r=el("div","");r.style.marginBottom="14px";
+    r.innerHTML="<div style='display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px'>"+
+      "<span>"+dr.em+" "+dr.n+"</span><b class='tnum'>"+ad(p)+"٪</b></div>"+
+      "<div class='bar'><i style='width:"+p+"%;background:"+dr.c+"'></i></div>";
+    db.appendChild(r);
+  });
+}
+
+/* ================= تصدير ================= */
+$("#exportBtn").onclick=()=>{
+  const L=[];
+  L.push("رحلة حليمة نحو أحلامها ٢٠٢٧");
+  L.push("تقرير بتاريخ "+iso(today()));
+  L.push("");
+  L.push("— الأحلام —");
+  DREAMS.forEach(d=>L.push(d.n+": "+dreamPct(d.id)+"٪ · "+dreamWon(d.id)));
+  L.push("");
+  L.push("— التعلّم —");
+  L.push("دروس مكتملة: "+lessonsDone()+" من "+lessonsTotal());
+  L.push("ساعات تعلّم: "+learnHours().toFixed(1));
+  L.push("");
+  L.push("— الصحة —");
+  L.push("قياسات الوزن: "+S.health.weights.map(w=>w.d+" = "+w.kg+"كجم").join(" | ")||"—");
+  L.push("أيام المشي: "+countHabit("h_move"));
+  L.push("");
+  L.push("— السيارة —");
+  L.push("المدخَر: "+carSaved()+" من "+S.car.target+" ريال");
+  L.push("عدد الحركات: "+S.car.tx.length);
+  L.push("");
+  L.push("— الدورة —");
+  L.push("المراحل المكتملة: "+Object.values(S.course.stages).filter(Boolean).length+" من "+STAGES.length);
+  const[cd,ct]=courseLessons();L.push("الدروس: "+cd+" من "+ct);
+  L.push("");
+  L.push("— العادات —");
+  HABITS.forEach(h=>L.push(h.n+": "+countHabit(h.id)+" يوم"));
+  const blob=new Blob([L.join("\n")],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="تقرير-رحلتي-"+iso(today())+".txt";
+  document.body.appendChild(a);a.click();a.remove();
+  toast("نزّلنا تقريرك 📄");
+};
+
+/* ================= البداية ================= */
+function boot(){
+  go((location.hash||"#dreams").slice(1));
+  renderDreams();renderDay();
+}
+boot();
+</script>
+<script>
+(function(){try{
+  var cur=document.querySelector('meta[name="app-version"]').content;
+  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():null}).then(function(t){
+    if(!t)return;t=t.trim();
+    if(t&&t!==cur&&sessionStorage.getItem("vr")!==t){
+      sessionStorage.setItem("vr",t);location.replace(location.pathname+"?v="+t+location.hash);
+    }
+  }).catch(function(){});
+}catch(e){}})();
+</script>
+</body>
+</html>
