@@ -7,6 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
+<meta name="app-version" content="1798890706">
 <meta name="theme-color" content="#EEF4FA">
 <meta name="description" content="لوحة أحلام ٢٠٢٧ وخريطة اليوم: الفجر والأذكار والتمارين والدوام والتصميم والقراءة، مع متتبع شهري.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -260,6 +261,34 @@ textarea{resize:vertical;min-height:66px;font-size:14.5px}
   .pil .bar{height:5px;border-radius:99px;background:var(--mist);margin-top:10px;overflow:hidden}
   .pil .bar span{display:block;height:100%;border-radius:99px;transition:width .4s}
   .pil.full{border-color:color-mix(in srgb,var(--dc,var(--pine)) 55%,var(--line));box-shadow:0 0 0 2px color-mix(in srgb,var(--dc,var(--pine)) 14%,transparent)}
+  .sysbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);padding:4px 18px 16px;box-shadow:var(--sh-sm);margin-bottom:18px}
+  .sysbox summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:14px 0;list-style:none;flex-wrap:wrap}
+  .sysbox summary::-webkit-details-marker{display:none}
+  .sysbox summary .ic{font-size:19px}
+  .sysbox summary b{font-family:var(--font-display);font-weight:900;font-size:16px}
+  .sysbox summary .hint{font-size:12px;color:var(--ink-faint);margin-inline-start:auto}
+  .sysrows{display:flex;flex-direction:column;gap:2px}
+  .sysrow{display:grid;grid-template-columns:auto 1.4fr 1fr auto;gap:14px;align-items:center;padding:13px 0;border-block-start:1px solid var(--line)}
+  .sysrow .dm{display:flex;align-items:center;gap:8px;min-width:0}
+  .sysrow .dm i{font-style:normal;font-size:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+    background:color-mix(in srgb,var(--dc) 16%,transparent);flex:none}
+  .sysrow .dm b{font-size:13.5px;font-weight:700;color:var(--dc)}
+  .sysrow .hb{font-size:13px;line-height:1.6}
+  .sysrow .hb small{display:block;font-size:11.5px;color:var(--ink-faint);margin-top:2px}
+  .sysrow .mt{font-size:12.5px;color:var(--ink-muted);line-height:1.6}
+  .sysrow .pg{min-width:118px;text-align:center}
+  .sysrow .pg b{font-family:var(--font-display);font-weight:900;font-size:15px;display:block}
+  .sysrow .pg span{font-size:11px;color:var(--ink-faint)}
+  .sysrow .pg .bar{height:5px;border-radius:99px;background:var(--mist);margin-top:6px;overflow:hidden}
+  .sysrow .pg .bar i{display:block;height:100%;border-radius:99px;background:var(--dc)}
+  .sysnote{font-size:12.5px;color:var(--ink-faint);line-height:1.8;margin-top:14px;background:var(--mist);border-radius:var(--r-md);padding:11px 14px}
+  @media(max-width:820px){
+    .sysrow{grid-template-columns:1fr auto;gap:8px 12px}
+    .sysrow .dm{grid-column:1}
+    .sysrow .pg{grid-column:2;grid-row:1}
+    .sysrow .hb,.sysrow .mt{grid-column:1/-1}
+    .sysbox summary .hint{margin-inline-start:0;flex:1 1 100%}
+  }
   .water{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .glass{border:0;background:none;padding:0;cursor:pointer;flex:none;width:104px;transition:transform .18s}
   .glass:hover{transform:translateY(-3px) scale(1.03)}
@@ -357,6 +386,9 @@ textarea{resize:vertical;min-height:66px;font-size:14.5px}
   .road .node{width:auto;margin:0}
   .road .node .inner{padding:12px 14px}
   .road .node .txt b{font-size:14px}
+  .why{display:block;margin-top:7px;padding-top:7px;border-block-start:1px dashed var(--line);
+    font-style:normal;font-size:11.5px;color:var(--ink-faint);line-height:1.55}
+  .road.night .why{border-color:rgba(255,255,255,.14);color:#8FA3BD}
   .dchip{display:inline-flex;align-items:center;gap:4px;margin-inline-start:6px;border-radius:var(--r-pill);
     padding:2px 9px;font-size:10.5px;font-weight:700;background:color-mix(in srgb,var(--dc) 15%,transparent);
     color:var(--dc);border:1px solid color-mix(in srgb,var(--dc) 35%,transparent)}
@@ -522,6 +554,12 @@ textarea{resize:vertical;min-height:66px;font-size:14.5px}
 
   <div class="sec-t" style="margin-bottom:12px"><span class="fl"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg></span><h3>أحلامي — وين وصلت اليوم</h3></div>
   <div class="pillars" id="pillars"></div>
+
+  <details class="sysbox" id="sysBox" open>
+    <summary><span class="ic">🧭</span><b>نظامي لسنة ٢٠٢٧</b><span class="hint">العادة اللي توصلني للحلم — واللي وصلته منها لين اليوم</span></summary>
+    <div class="sysrows" id="sysRows"></div>
+    <p class="sysnote">القاعدة: ما نحتاج يوم مثالي، نحتاج يوم <b>ما ينكسر فيه الخط</b>. لو فاتك يوم، لا تفوّتين اليوم اللي بعده.</p>
+  </details>
 
   <div class="sec-t"><span class="fl"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg></span><h3>طريق اليوم</h3><span class="pill" id="taskPill" style="margin-inline-start:auto">—</span></div>
   <div class="road" id="road">
@@ -1078,7 +1116,7 @@ const DREAMS=[
   {id:"dip",  n:"أخلّص الدبلوم",   em:"📚", c:"#7A4B8C"},
   {id:"cli",  n:"أصمّم لعملائي",   em:"💼", c:"#1F5A45"},
   {id:"money",n:"أجمع ١٥٠ ألف",   em:"💰", c:"#C79A3C"},
-  {id:"course",n:"دورتي التدريبية",em:"🎓", c:"#B4612F"}
+  {id:"course",n:"دورتي التدريبية",em:"🎓", c:"#B4612F",why:"نصف ساعة × ١٥٦ جلسة = دورة كاملة"}
 ];
 const DR={}; DREAMS.forEach(d=>DR[d.id]=d);
 const PHASES=[
@@ -1088,24 +1126,24 @@ const PHASES=[
   {id:"night",  n:"الليل",      em:"🌙",s:"٩:٠٠ — ١٠:٣٠"}
 ];
 const TASKS=[
-  {id:"fajr",   ph:"morning",t:"05:00",n:"صلاة الفجر في وقتها",   d:"أول خطوة في اليوم",dr:"deen"},
-  {id:"athkar", ph:"morning",t:"05:20",n:"أذكار الصباح + صفحة قرآن",d:"عشر دقائق تكفي",dr:"deen"},
-  {id:"sport",  ph:"morning",t:"05:45",n:"تمرين اليوم",            d:"من تحدي الـ٩٠ يوم",dr:"body"},
-  {id:"bfast",  ph:"morning",t:"06:40",n:"فطور بروتين + سجّلي سعراتك",d:"بيشبعك لين الغدا",dr:"body"},
+  {id:"fajr",   ph:"morning",t:"05:00",n:"صلاة الفجر في وقتها",   d:"أول خطوة في اليوم",dr:"deen",why:"أساس اليوم كله — كل شي بعدها يمشي"},
+  {id:"athkar", ph:"morning",t:"05:20",n:"أذكار الصباح + صفحة قرآن",d:"عشر دقائق تكفي",dr:"deen",why:"عشر دقائق تضبط مزاجك لين المغرب"},
+  {id:"sport",  ph:"morning",t:"05:45",n:"تمرين اليوم",            d:"من تحدي الـ٩٠ يوم",dr:"body",why:"تمرين واحد = نصف كيلو كل أسبوع"},
+  {id:"bfast",  ph:"morning",t:"06:40",n:"فطور بروتين + سجّلي سعراتك",d:"بيشبعك لين الغدا",dr:"body",why:"البروتين يمنع جوع الظهر والانهيار"},
 
-  {id:"uxmini", ph:"work",t:"09:30",n:"جرعة UX سريعة",        d:"مقال أو نقد واجهة · ١٥ دقيقة وقت الفراغ",dr:"ux",off:true},
-  {id:"walk",   ph:"work",t:"11:00",n:"مشي ١٠ دقايق + كوبين ماء",d:"قومي من الكرسي",dr:"body",off:true},
-  {id:"diploma",ph:"work",t:"13:00",n:"درس من الدبلوم",         d:"نصف ساعة · درس واحد يكفي",dr:"dip",off:true},
-  {id:"clients",ph:"work",t:"15:00",n:"ردّي على العملاء",        d:"رسائل وعروض أسعار · ١٥ دقيقة",dr:"money",off:true},
+  {id:"uxmini", ph:"work",t:"09:30",n:"جرعة UX سريعة",        d:"مقال أو نقد واجهة · ١٥ دقيقة وقت الفراغ",dr:"ux",off:true,why:"١٥ دقيقة × ٢٥٠ يوم = ٦٢ ساعة تعلّم"},
+  {id:"walk",   ph:"work",t:"11:00",n:"مشي ١٠ دقايق + كوبين ماء",d:"قومي من الكرسي",dr:"body",off:true,why:"١٠ دقايق × ٥ أيام = ٤٣ ساعة مشي بالسنة"},
+  {id:"diploma",ph:"work",t:"13:00",n:"درس من الدبلوم",         d:"نصف ساعة · درس واحد يكفي",dr:"dip",off:true,why:"درس واحد × ٢٤٠ يوم = الدبلوم خلص"},
+  {id:"clients",ph:"work",t:"15:00",n:"ردّي على العملاء",        d:"رسائل وعروض أسعار · ١٥ دقيقة",dr:"money",off:true,why:"الردّ بنفس اليوم هو اللي يقفل الصفقة"},
 
   {id:"break",  ph:"after",t:"16:30",n:"بريك ساعة",             d:"ارتاحي بدون ذنب"},
-  {id:"design", ph:"after",t:"17:30",n:"تصميم مشاريع عملائي",    d:"ساعة ونص تركيز كامل",dr:"cli"},
-  {id:"uxdeep", ph:"after",t:"19:15",n:"ساعة UX تطبيقية",       d:"تصميم أو كيس ستدي لبيهانس",dr:"ux"},
+  {id:"design", ph:"after",t:"17:30",n:"تصميم مشاريع عملائي",    d:"ساعة ونص تركيز كامل",dr:"cli",why:"ساعة ونص × ٢٥٠ يوم = ٢٤ مشروع"},
+  {id:"uxdeep", ph:"after",t:"19:15",n:"ساعة UX تطبيقية",       d:"تصميم أو كيس ستدي لبيهانس",dr:"ux",why:"ساعة تطبيق يوميًا = كيس ستدي كل شهر"},
   {id:"course", ph:"after",t:"20:20",n:"درس من دورتي",          d:"٣٠ دقيقة · ٣ أيام بالأسبوع",dr:"course",wk:true},
 
-  {id:"book",   ph:"night",t:"21:00",n:"قراءة كتاب",            d:"نصف ساعة قبل النوم"},
-  {id:"market", ph:"night",t:"21:40",n:"أسوّق لنفسي",            d:"بوست أو ريل أو تواصل مع عميل",dr:"money",off:true},
-  {id:"evath",  ph:"night",t:"22:10",n:"أذكار المساء ومحاسبة اليوم",d:"دقيقتين مع نفسك",dr:"deen"}
+  {id:"book",   ph:"night",t:"21:00",n:"قراءة كتاب",            d:"نصف ساعة قبل النوم",why:"٣٠ صفحة في اليوم = ٢٠ كتاب بالسنة"},
+  {id:"market", ph:"night",t:"21:40",n:"أسوّق لنفسي",            d:"بوست أو ريل أو تواصل مع عميل",dr:"money",off:true,why:"بوست × ١٥٠ = العملاء يجونك بدون ما تدورين"},
+  {id:"evath",  ph:"night",t:"22:10",n:"أذكار المساء ومحاسبة اليوم",d:"دقيقتين مع نفسك",dr:"deen",why:"دقيقتين محاسبة تثبّت كل اللي فوق"}
 ];
 const ALLDAY=[{id:"diet",n:"الالتزام بالنظام الغذائي",d:"طول اليوم، بلا استثناءات",dr:"body"}];
 const PRAYERS=["الفجر","الظهر","العصر","المغرب","العشاء"];
@@ -1523,7 +1561,7 @@ function renderDay(){
   $("#dayRing").setAttribute("stroke-dashoffset",String(233*(1-sc.pct/100)));
   if(document.activeElement!==$("#dayNote"))$("#dayNote").value=v.note||"";
   $("#taskPill").textContent=sc.yes+"/"+(tasksFor(d).length+ALLDAY.length);
-  renderWater(v);renderIncome(v);renderPillars(d,v);
+  renderWater(v);renderIncome(v);renderPillars(d,v);renderSystem();
   renderBuddy();
 }
 
@@ -1586,7 +1624,8 @@ function renderRoad(d,v,isT){
       if(t.wk)sub=t.d+" · هذا الأسبوع "+weekCount(sel,t.id)+"/"+(t.id==="sport"?(S.settings.sportWeek||4):3);
       const dm=t.dr&&DR[t.dr];
       inner.appendChild(el("div","txt","<b>"+t.n+"</b><small>"+sub+"</small><span class='tm'>"+t.t+"</span>"+
-        (dm?"<span class='dchip' style='--dc:"+dm.c+"'>"+dm.em+" "+dm.n+"</span>":"")));
+        (dm?"<span class='dchip' style='--dc:"+dm.c+"'>"+dm.em+" "+dm.n+"</span>":"")+
+        (t.why&&!st?"<em class='why'>"+t.why+"</em>":"")));
       inner.appendChild(stateButtons(v,t.id,()=>{
         keepY(()=>{renderDay();renderVision()});
         const s2=dayScore(sel);
@@ -1690,6 +1729,44 @@ function renderIncome(v){
     "<div style='display:flex;align-items:baseline;gap:8px'><b class='tnum' style='font-family:var(--font-display);font-weight:900;font-size:27px'>"+nf(tot)+"</b><span style='color:var(--ink-muted);font-size:13px'>من "+nf(goal)+" ريال</span></div>"+
     "<div class='bar' style='height:8px;border-radius:99px;background:var(--mist);margin:11px 0 9px;overflow:hidden'><span style='display:block;height:100%;width:"+p+"%;border-radius:99px;background:var(--gold)'></span></div>"+
     "<div style='display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-muted)'><span>هذا الشهر: <b class='tnum'>"+nf(mon)+"</b> ريال</span><span>اليوم: <b class='tnum'>"+nf(+v.inc||0)+"</b> ريال</span></div>";
+}
+/* ===== نظام السنة ===== */
+const PLAN27={
+ deen:{hb:"الفجر في وقته + أذكار الصباح والمساء",dose:"كل يوم · ٧ أيام بالأسبوع",
+   mt:"٣٦٥ فجر في وقته = سنة كاملة بدايتها صح",id:"fajr",target:300},
+ body:{hb:"تمرين التحدي + التزام بالسعرات + ٨ أكواب",dose:"٦ أيام تمرين + نظام يومي",
+   mt:"نصف كيلو بالأسبوع = تنزلين حوالي ٢٤ كجم",id:"sport",target:260},
+ ux:{hb:"جرعة UX في الدوام + ساعة تطبيقية بالمساء",dose:"٥ أيام بالأسبوع",
+   mt:"٢٥٠ ساعة تطبيق + كيس ستدي كل شهر في بيهانس",id:"uxdeep",target:250},
+ dip:{hb:"درس واحد من الدبلوم كل يوم دوام",dose:"٥ أيام بالأسبوع",
+   mt:"٢٤٠ درس = الدبلوم خلص قبل نهاية السنة",id:"diploma",target:240},
+ cli:{hb:"ساعة ونص تصميم لمشاريع العملاء",dose:"٥ أيام بالأسبوع",
+   mt:"٣٧٥ ساعة تصميم = حوالي ٢٤ مشروع",id:"design",target:250},
+ money:{hb:"ردّ العملاء يوميًا + بوست تسويقي",dose:"٥ أيام ردّ + ٣ بوستات",
+   mt:"مشروعين بالشهر × ٦,٢٥٠ = ١٥٠ ألف",money:true,target:150000},
+ course:{hb:"درس من دورتي التدريبية",dose:"٣ أيام بالأسبوع",
+   mt:"١٥٦ جلسة = دورة كاملة جاهزة للبيع",id:"course",target:150}
+};
+function yearCount(id){
+  const y=String(new Date().getFullYear());
+  return Object.keys(S.days).filter(k=>k.startsWith(y)&&S.days[k].h&&S.days[k].h[id]===1).length;
+}
+function renderSystem(){
+  const host=$("#sysRows");if(!host)return;
+  host.innerHTML="";
+  DREAMS.forEach(dm=>{
+    const p=PLAN27[dm.id];if(!p)return;
+    const done=p.money?incomeTotal():yearCount(p.id);
+    const pct=Math.min(100,done/p.target*100);
+    const r=el("div","sysrow",
+      "<div class='dm'><i>"+dm.em+"</i><b>"+dm.n+"</b></div>"+
+      "<div class='hb'>"+p.hb+"<small>"+p.dose+"</small></div>"+
+      "<div class='mt'>"+p.mt+"</div>"+
+      "<div class='pg'><b class='tnum'>"+ad(nf(done))+"</b><span>من "+ad(nf(p.target))+(p.money?" ريال":" مرة")+"</span>"+
+      "<div class='bar'><i style='width:"+pct.toFixed(1)+"%'></i></div></div>");
+    r.style.setProperty("--dc",dm.c);
+    host.appendChild(r);
+  });
 }
 /* ===== أحلامي اليوم ===== */
 function dreamStat(id,v,d){
@@ -2465,6 +2542,21 @@ setInterval(()=>{
   if(k!==LASTDAY){LASTDAY=k;sel=k;renderAll()}
   renderBuddy();checkReminders();
 },30000);
+</script>
+<script>
+/* تحديث تلقائي: لو فيه نسخة أحدث على الخادم، نعيد التحميل مرة وحدة */
+(function(){
+  try{
+    var cur=document.querySelector('meta[name="app-version"]').content;
+    fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():null}).then(function(t){
+      if(!t)return; t=t.trim();
+      if(t&&t!==cur&&sessionStorage.getItem("vr")!==t){
+        sessionStorage.setItem("vr",t);
+        location.replace(location.pathname+"?v="+t+location.hash);
+      }
+    }).catch(function(){});
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
